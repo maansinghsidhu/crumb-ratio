@@ -1,8 +1,15 @@
-CrumbRatio is an open-source, offline-first Android app built for speed, clarity, and privacy.
+CrumbRatio is the ultimate offline sourdough baker percentage calculator, bread hydration calculator, fermentation timer, and DDT water temperature planner designed for artisan bread makers. 
 
-Features:
-- Works 100% offline with zero account required
-- Zero ads, zero analytics, zero tracking
-- Modern Material 3 design with dark mode
+Whether you bake country boules, ciabatta, Neapolitan pizza dough, focaccia, or whole rye bread, CrumbRatio gives you precise culinary math without ads, pop-ups, or mandatory sign-up walls.
 
-Open source under an OSI-approved license.
+KEY FEATURES:
+- True Baker's Percentage Engine: Calculate multi-flour blends (bread flour, whole wheat, rye, spelt, emmer), active sourdough starter/levain hydration, salt, water, and inclusions.
+- Instant Dough Scaling: Scale any recipe instantly by total weight, target loaf count, or baking pan/banneton size.
+- Desired Dough Temperature (DDT) Calculator: Precise water temperature formulas factoring in ambient kitchen temp, flour temp, starter temp, and machine friction factor for consistent bulk fermentation.
+- 25+ Bundled Offline Formulas: Tested artisan recipes ready to use instantly offline.
+- Bulk Fermentation & Fold Scheduler: Step-by-step stretch-and-fold countdown timer with local notifications and home screen Glance widgets.
+- Pro Preview Tier (Local Switcher): Reverse-Time Bake Planner ('I want bread out of the oven at 8:00 AM'), ambient fermentation rate estimator, crumb journal with photo timeline, and printable recipe card PDF/PNG export.
+- AI Sourdough Troubleshooter: Diagnose fermentation timing, hydration adjustments, and crumb structure (Gemini via Firebase AI Logic in play flavor, 100% offline rule engine in foss flavor).
+
+PRIVACY & OPEN SOURCE GUARANTEE:
+CrumbRatio is 100% open source. The FOSS flavor contains zero analytics, zero trackers, and requires no account or internet connection. Your baking journal and recipes remain strictly private on your device.

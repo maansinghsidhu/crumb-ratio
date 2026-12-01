@@ -1,1 +1,1 @@
-Initial release of CrumbRatio.
+Initial v1.0.0 release of CrumbRatio! Multi-flour baker percentage engine, DDT water math, fold scheduler & offline journal.

@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">CrumbRatio</string>
+    <string name="shortcut_quick_scale_short">Quick Scale</string>
+    <string name="shortcut_quick_scale_long">Quick Scale Dough Formula</string>
+    <string name="shortcut_ddt_short">DDT Water Temp</string>
+    <string name="shortcut_ddt_long">Desired Dough Temp Water Calculator</string>
+    <string name="shortcut_start_bake_short">Start Bake</string>
+    <string name="shortcut_start_bake_long">Open Fold &amp; Bulk Fermentation Timer</string>
+    <string name="widget_active_bake_description">Active Bake Stage &amp; Next Fold Timer</string>
 </resources>

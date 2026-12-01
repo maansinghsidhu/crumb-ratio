@@ -1,20 +1,35 @@
 package io.appfactory.crumbratio
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import io.appfactory.crumbratio.ui.AppRoot
-import io.appfactory.crumbratio.ui.theme.AppFactoryTheme
+import androidx.activity.viewModels
+import io.appfactory.crumbratio.ui.CrumbRatioApp
+import io.appfactory.crumbratio.ui.CrumbRatioViewModel
 
 class MainActivity : ComponentActivity() {
+    private val viewModel: CrumbRatioViewModel by viewModels {
+        val app = application as CrumbRatioApplication
+        CrumbRatioViewModel.Factory(app.container)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        viewModel.handleDeepLinkTab(intent?.getStringExtra(EXTRA_START_TAB))
         setContent {
-            AppFactoryTheme {
-                AppRoot()
-            }
+            CrumbRatioApp(viewModel = viewModel)
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        viewModel.handleDeepLinkTab(intent.getStringExtra(EXTRA_START_TAB))
+    }
+
+    companion object {
+        const val EXTRA_START_TAB = "extra_start_tab"
     }
 }

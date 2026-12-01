@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="quick_scale"
+        android:enabled="true"
+        android:shortcutShortLabel="@string/shortcut_quick_scale_short"
+        android:shortcutLongLabel="@string/shortcut_quick_scale_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="io.appfactory.crumbratio"
+            android:targetClass="io.appfactory.crumbratio.MainActivity">
+            <extra android:name="extra_start_tab" android:value="scale" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="ddt_water_temp"
+        android:enabled="true"
+        android:shortcutShortLabel="@string/shortcut_ddt_short"
+        android:shortcutLongLabel="@string/shortcut_ddt_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="io.appfactory.crumbratio"
+            android:targetClass="io.appfactory.crumbratio.MainActivity">
+            <extra android:name="extra_start_tab" android:value="ddt" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="start_bake"
+        android:enabled="true"
+        android:shortcutShortLabel="@string/shortcut_start_bake_short"
+        android:shortcutLongLabel="@string/shortcut_start_bake_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="io.appfactory.crumbratio"
+            android:targetClass="io.appfactory.crumbratio.MainActivity">
+            <extra android:name="extra_start_tab" android:value="timer" />
+        </intent>
+    </shortcut>
+</shortcuts>

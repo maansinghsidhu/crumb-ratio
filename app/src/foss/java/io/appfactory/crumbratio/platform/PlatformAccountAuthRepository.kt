@@ -1,6 +1,7 @@
 package io.appfactory.crumbratio.platform
 
 import android.app.Activity
+import android.content.Context
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -8,7 +9,8 @@ import kotlinx.coroutines.flow.asStateFlow
 /**
  * Zero-GMS, 100% FOSS local account repository for F-Droid and GitHub Releases.
  */
-class PlatformAccountAuthRepository : AccountAuthRepository {
+@Suppress("UNUSED_PARAMETER")
+class PlatformAccountAuthRepository(context: Context) : AccountAuthRepository {
     private val _accountState = MutableStateFlow<AccountState>(AccountState.SignedOut)
     override val accountState: StateFlow<AccountState> = _accountState.asStateFlow()
     override val isFirebaseConfigured: Boolean = false
@@ -17,7 +19,7 @@ class PlatformAccountAuthRepository : AccountAuthRepository {
         val local =
             AccountState.SignedIn(
                 uid = "foss-local",
-                displayName = "Local Profile",
+                displayName = "Local Baker Profile",
                 email = "offline@local.device",
                 provider = "Local (FOSS)",
                 isPreviewSession = true,

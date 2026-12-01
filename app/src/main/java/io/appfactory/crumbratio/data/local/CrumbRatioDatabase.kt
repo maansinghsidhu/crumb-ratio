@@ -28,15 +28,14 @@ abstract class CrumbRatioDatabase : RoomDatabase() {
         @Volatile
         private var instance: CrumbRatioDatabase? = null
 
-        fun getInstance(context: Context): CrumbRatioDatabase =
-            instance ?: synchronized(this) {
-                instance ?: Room
-                    .databaseBuilder(
-                        context.applicationContext,
-                        CrumbRatioDatabase::class.java,
-                        "crumb_ratio.db",
-                    ).build()
-                    .also { instance = it }
-            }
+        fun getInstance(context: Context): CrumbRatioDatabase = instance ?: synchronized(this) {
+            instance ?: Room
+                .databaseBuilder(
+                    context.applicationContext,
+                    CrumbRatioDatabase::class.java,
+                    "crumb_ratio.db",
+                ).build()
+                .also { instance = it }
+        }
     }
 }

@@ -14,81 +14,71 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import java.util.UUID
 
-class CrumbRatioRepository(
-    private val database: CrumbRatioDatabase,
-) {
+class CrumbRatioRepository(private val database: CrumbRatioDatabase) {
     val formulas: Flow<List<BreadFormula>> =
         database.formulaDao().observeAll().map { list -> list.map { it.toDomain() } }
 
     val activeBake: Flow<ActiveBakeSession?> =
         database.activeBakeDao().observeLatest().map { it?.toDomain() }
 
-    suspend fun ensureBundledFormulasSeeded() =
-        withContext(Dispatchers.IO) {
-            val entities = BundledFormulasCatalog.all().map { it.toEntity() }
-            database.formulaDao().insertAllIgnore(entities)
-        }
+    suspend fun ensureBundledFormulasSeeded() = withContext(Dispatchers.IO) {
+        val entities = BundledFormulasCatalog.all().map { it.toEntity() }
+        database.formulaDao().insertAllIgnore(entities)
+    }
 
-    suspend fun saveFormula(formula: BreadFormula) =
-        withContext(Dispatchers.IO) {
-            database.formulaDao().upsert(formula.toEntity())
-        }
+    suspend fun saveFormula(formula: BreadFormula) = withContext(Dispatchers.IO) {
+        database.formulaDao().upsert(formula.toEntity())
+    }
 
-    suspend fun importFormulas(formulas: List<BreadFormula>): Int =
-        withContext(Dispatchers.IO) {
-            var imported = 0
-            formulas.forEach { formula ->
-                val clean =
-                    if (formula.id.isBlank()) {
-                        formula.copy(id = "custom-${UUID.randomUUID()}", isBundled = false)
-                    } else {
-                        formula.copy(isBundled = false)
-                    }
-                database.formulaDao().upsert(clean.toEntity())
-                imported++
-            }
-            imported
+    suspend fun importFormulas(formulas: List<BreadFormula>): Int = withContext(Dispatchers.IO) {
+        var imported = 0
+        formulas.forEach { formula ->
+            val clean =
+                if (formula.id.isBlank()) {
+                    formula.copy(id = "custom-${UUID.randomUUID()}", isBundled = false)
+                } else {
+                    formula.copy(isBundled = false)
+                }
+            database.formulaDao().upsert(clean.toEntity())
+            imported++
         }
+        imported
+    }
 
-    suspend fun toggleFavorite(
-        id: String,
-        favorite: Boolean,
-    ) = withContext(Dispatchers.IO) {
+    suspend fun toggleFavorite(id: String, favorite: Boolean) = withContext(Dispatchers.IO) {
         database.formulaDao().setFavorite(id, favorite)
     }
 
-    suspend fun deleteCustomFormula(id: String) =
-        withContext(Dispatchers.IO) {
-            database.formulaDao().deleteCustomById(id)
-        }
+    suspend fun deleteCustomFormula(id: String) = withContext(Dispatchers.IO) {
+        database.formulaDao().deleteCustomById(id)
+    }
 
     suspend fun startBakeSession(
         formula: BreadFormula,
         targetTotalWeightG: Double,
         ambientTempC: Double,
         nowMs: Long = System.currentTimeMillis(),
-    ): ActiveBakeSession =
-        withContext(Dispatchers.IO) {
-            val stages = FermentationScheduleEngine.buildBakeStages(formula, ambientTempC)
-            val firstDurationMs = (stages.firstOrNull()?.durationMinutes ?: 30) * 60_000L
-            val session =
-                ActiveBakeSession(
-                    id = "bake-${UUID.randomUUID()}",
-                    formulaId = formula.id,
-                    formulaName = formula.name,
-                    startedAtMs = nowMs,
-                    targetTotalWeightG = targetTotalWeightG,
-                    ambientTempC = ambientTempC,
-                    stages = stages,
-                    currentStageIndex = 0,
-                    nextStageTriggerMs = nowMs + firstDurationMs,
-                    isPaused = false,
-                    remainingSecondsWhenPaused = 0,
-                )
-            database.activeBakeDao().clearAll()
-            database.activeBakeDao().upsert(session.toEntity())
-            session
-        }
+    ): ActiveBakeSession = withContext(Dispatchers.IO) {
+        val stages = FermentationScheduleEngine.buildBakeStages(formula, ambientTempC)
+        val firstDurationMs = (stages.firstOrNull()?.durationMinutes ?: 30) * 60_000L
+        val session =
+            ActiveBakeSession(
+                id = "bake-${UUID.randomUUID()}",
+                formulaId = formula.id,
+                formulaName = formula.name,
+                startedAtMs = nowMs,
+                targetTotalWeightG = targetTotalWeightG,
+                ambientTempC = ambientTempC,
+                stages = stages,
+                currentStageIndex = 0,
+                nextStageTriggerMs = nowMs + firstDurationMs,
+                isPaused = false,
+                remainingSecondsWhenPaused = 0,
+            )
+        database.activeBakeDao().clearAll()
+        database.activeBakeDao().upsert(session.toEntity())
+        session
+    }
 
     suspend fun markCurrentStageDone(nowMs: Long = System.currentTimeMillis()): ActiveBakeSession? =
         withContext(Dispatchers.IO) {
@@ -120,20 +110,19 @@ class CrumbRatioRepository(
     suspend fun snoozeActiveStageMinutes(
         minutes: Int = 15,
         nowMs: Long = System.currentTimeMillis(),
-    ): ActiveBakeSession? =
-        withContext(Dispatchers.IO) {
-            val current = database.activeBakeDao().getLatestSnapshot()?.toDomain() ?: return@withContext null
-            val addMs = minutes * 60_000L
-            val updated =
-                if (current.isPaused) {
-                    current.copy(remainingSecondsWhenPaused = current.remainingSecondsWhenPaused + minutes * 60)
-                } else {
-                    val base = maxOf(current.nextStageTriggerMs, nowMs)
-                    current.copy(nextStageTriggerMs = base + addMs)
-                }
-            database.activeBakeDao().upsert(updated.toEntity())
-            updated
-        }
+    ): ActiveBakeSession? = withContext(Dispatchers.IO) {
+        val current = database.activeBakeDao().getLatestSnapshot()?.toDomain() ?: return@withContext null
+        val addMs = minutes * 60_000L
+        val updated =
+            if (current.isPaused) {
+                current.copy(remainingSecondsWhenPaused = current.remainingSecondsWhenPaused + minutes * 60)
+            } else {
+                val base = maxOf(current.nextStageTriggerMs, nowMs)
+                current.copy(nextStageTriggerMs = base + addMs)
+            }
+        database.activeBakeDao().upsert(updated.toEntity())
+        updated
+    }
 
     suspend fun togglePauseActiveBake(nowMs: Long = System.currentTimeMillis()): ActiveBakeSession? =
         withContext(Dispatchers.IO) {
@@ -153,8 +142,7 @@ class CrumbRatioRepository(
             updated
         }
 
-    suspend fun clearActiveBake() =
-        withContext(Dispatchers.IO) {
-            database.activeBakeDao().clearAll()
-        }
+    suspend fun clearActiveBake() = withContext(Dispatchers.IO) {
+        database.activeBakeDao().clearAll()
+    }
 }

@@ -55,11 +55,7 @@ import io.appfactory.crumbratio.ui.components.MetricStepperRow
 import io.appfactory.crumbratio.ui.theme.MonoMetricStyle
 
 @Composable
-fun ScaleFormulaScreen(
-    state: CrumbRatioUiState,
-    onAction: (CrumbAction) -> Unit,
-    modifier: Modifier = Modifier,
-) {
+fun ScaleFormulaScreen(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit, modifier: Modifier = Modifier) {
     var showAddFlourDialog by remember { mutableStateOf(false) }
     var showSaveDialog by remember { mutableStateOf(false) }
 
@@ -163,11 +159,7 @@ private fun QuickStartBanner(onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun HeroFormulaWheelCard(
-    state: CrumbRatioUiState,
-    onAction: (CrumbAction) -> Unit,
-    onSaveClick: () -> Unit,
-) {
+private fun HeroFormulaWheelCard(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit, onSaveClick: () -> Unit) {
     HearthCard {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -177,8 +169,8 @@ private fun HeroFormulaWheelCard(
             Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                 Text(
                     text =
-                        state.activeFormula.category.label
-                            .uppercase(),
+                    state.activeFormula.category.label
+                        .uppercase(),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.secondary,
                     maxLines = 1,
@@ -242,11 +234,7 @@ private fun HeroFormulaWheelCard(
 }
 
 @Composable
-private fun SummaryStatPill(
-    label: String,
-    value: String,
-    modifier: Modifier = Modifier,
-) {
+private fun SummaryStatPill(label: String, value: String, modifier: Modifier = Modifier) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         shape = RoundedCornerShape(12.dp),
@@ -276,10 +264,7 @@ private fun SummaryStatPill(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ScalingControlsCard(
-    state: CrumbRatioUiState,
-    onAction: (CrumbAction) -> Unit,
-) {
+private fun ScalingControlsCard(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit) {
     HearthCard {
         EditorialSectionHeader(
             title = "Instant Dough Scaling",
@@ -309,10 +294,7 @@ private fun ScalingControlsCard(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ScalingModeBody(
-    state: CrumbRatioUiState,
-    onAction: (CrumbAction) -> Unit,
-) {
+private fun ScalingModeBody(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit) {
     when (state.scalingMode) {
         ScalingMode.TOTAL_WEIGHT -> {
             MetricStepperRow(
@@ -479,8 +461,8 @@ private fun WeightsLedgerCard(state: CrumbRatioUiState) {
         EditorialSectionHeader(
             title = "Baker's Weight Ledger",
             subtitle =
-                "Total Baker's %: ${state.breakdown.totalBakerPercent}% · " +
-                    "Whole Grain: ${state.breakdown.wholeGrainPercent.toInt()}%",
+            "Total Baker's %: ${state.breakdown.totalBakerPercent}% · " +
+                "Whole Grain: ${state.breakdown.wholeGrainPercent.toInt()}%",
         )
         Spacer(modifier = Modifier.height(8.dp))
         state.breakdown.rows.forEach { row ->
@@ -495,10 +477,7 @@ private fun WeightsLedgerCard(state: CrumbRatioUiState) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun AddFlourDialog(
-    onDismiss: () -> Unit,
-    onConfirm: (String, FlourType, Double) -> Unit,
-) {
+private fun AddFlourDialog(onDismiss: () -> Unit, onConfirm: (String, FlourType, Double) -> Unit) {
     var selectedType by remember { mutableStateOf(FlourType.WHOLE_WHEAT) }
     var customName by remember { mutableStateOf("") }
 

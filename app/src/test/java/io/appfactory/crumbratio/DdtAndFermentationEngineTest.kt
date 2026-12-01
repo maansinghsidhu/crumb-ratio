@@ -171,16 +171,16 @@ class DdtAndFermentationEngineTest {
             val report =
                 CrumbHeuristicAdvisorEngine.diagnose(
                     request =
-                        CrumbDiagnosticRequest(
-                            formulaName = "Country Sourdough Boule",
-                            trueHydrationPercent = 79.0,
-                            wholeGrainPercent = 30.0,
-                            ambientTempC = 21.0,
-                            bulkHours = 3.5,
-                            starterRatio = StarterRatioPreset.ONE_TWO_TWO,
-                            symptom = symptom,
-                            notes = "Test note",
-                        ),
+                    CrumbDiagnosticRequest(
+                        formulaName = "Country Sourdough Boule",
+                        trueHydrationPercent = 79.0,
+                        wholeGrainPercent = 30.0,
+                        ambientTempC = 21.0,
+                        bulkHours = 3.5,
+                        starterRatio = StarterRatioPreset.ONE_TWO_TWO,
+                        symptom = symptom,
+                        notes = "Test note",
+                    ),
                     engineSource = "Unit Test Heuristic",
                 )
             assertEquals("Unit Test Heuristic", report.engineSource)

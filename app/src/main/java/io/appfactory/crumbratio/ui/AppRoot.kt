@@ -41,10 +41,7 @@ import io.appfactory.crumbratio.ui.theme.CrumbRatioTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CrumbRatioApp(
-    viewModel: CrumbRatioViewModel,
-    modifier: Modifier = Modifier,
-) {
+fun CrumbRatioApp(viewModel: CrumbRatioViewModel, modifier: Modifier = Modifier) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
@@ -102,10 +99,10 @@ fun AppRoot(
                     )
                 },
                 colors =
-                    TopAppBarDefaults.centerAlignedTopAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surface,
-                        titleContentColor = MaterialTheme.colorScheme.onSurface,
-                    ),
+                TopAppBarDefaults.centerAlignedTopAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    titleContentColor = MaterialTheme.colorScheme.onSurface,
+                ),
             )
         },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
@@ -136,10 +133,7 @@ fun AppRoot(
 }
 
 @Composable
-private fun CrumbBottomBar(
-    activeTab: CrumbTab,
-    onSelectTab: (CrumbTab) -> Unit,
-) {
+private fun CrumbBottomBar(activeTab: CrumbTab, onSelectTab: (CrumbTab) -> Unit) {
     NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
         CrumbTab.entries.forEach { tab ->
             NavigationBarItem(
@@ -153,11 +147,10 @@ private fun CrumbBottomBar(
     }
 }
 
-private fun iconForTab(tab: CrumbTab): ImageVector =
-    when (tab) {
-        CrumbTab.SCALE -> Icons.Rounded.Scale
-        CrumbTab.FORMULAS -> Icons.AutoMirrored.Rounded.MenuBook
-        CrumbTab.BAKE -> Icons.Rounded.LocalFireDepartment
-        CrumbTab.JOURNAL -> Icons.Rounded.AutoStories
-        CrumbTab.SETTINGS -> Icons.Rounded.Tune
-    }
+private fun iconForTab(tab: CrumbTab): ImageVector = when (tab) {
+    CrumbTab.SCALE -> Icons.Rounded.Scale
+    CrumbTab.FORMULAS -> Icons.AutoMirrored.Rounded.MenuBook
+    CrumbTab.BAKE -> Icons.Rounded.LocalFireDepartment
+    CrumbTab.JOURNAL -> Icons.Rounded.AutoStories
+    CrumbTab.SETTINGS -> Icons.Rounded.Tune
+}

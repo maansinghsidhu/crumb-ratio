@@ -27,9 +27,7 @@ data class UserPreferences(
     val selectedFormulaId: String = "country-sourdough-boule",
 )
 
-class UserPreferencesRepository(
-    private val dataStore: DataStore<Preferences>,
-) {
+class UserPreferencesRepository(private val dataStore: DataStore<Preferences>) {
     constructor(context: Context) : this(context.applicationContext.crumbPrefsDataStore)
 
     private object Keys {
@@ -47,9 +45,9 @@ class UserPreferencesRepository(
                 useCelsius = prefs[Keys.useCelsius] ?: true,
                 dynamicColor = prefs[Keys.dynamicColor] ?: false,
                 themeMode =
-                    runCatching {
-                        ThemeMode.valueOf(prefs[Keys.themeMode] ?: ThemeMode.SYSTEM.name)
-                    }.getOrDefault(ThemeMode.SYSTEM),
+                runCatching {
+                    ThemeMode.valueOf(prefs[Keys.themeMode] ?: ThemeMode.SYSTEM.name)
+                }.getOrDefault(ThemeMode.SYSTEM),
                 onboardingDismissed = prefs[Keys.onboardingDismissed] ?: false,
                 notificationsEnabled = prefs[Keys.notificationsEnabled] ?: true,
                 selectedFormulaId = prefs[Keys.selectedFormulaId] ?: "country-sourdough-boule",

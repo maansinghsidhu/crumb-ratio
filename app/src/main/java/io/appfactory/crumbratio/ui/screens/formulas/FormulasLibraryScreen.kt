@@ -43,11 +43,7 @@ import io.appfactory.crumbratio.ui.components.HearthCard
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun FormulasLibraryScreen(
-    state: CrumbRatioUiState,
-    onAction: (CrumbAction) -> Unit,
-    modifier: Modifier = Modifier,
-) {
+fun FormulasLibraryScreen(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit, modifier: Modifier = Modifier) {
     val query = state.formulaSearchQuery.trim()
     val filtered =
         state.formulas.filter { formula ->
@@ -108,10 +104,7 @@ fun FormulasLibraryScreen(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun FormulaSearchAndFilterBar(
-    state: CrumbRatioUiState,
-    onAction: (CrumbAction) -> Unit,
-) {
+private fun FormulaSearchAndFilterBar(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedTextField(
             value = state.formulaSearchQuery,
@@ -233,11 +226,11 @@ private fun FormulaCardHeader(
                     imageVector = if (formula.isFavorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
                     contentDescription = "Toggle favorite ${formula.name}",
                     tint =
-                        if (formula.isFavorite) {
-                            MaterialTheme.colorScheme.secondary
-                        } else {
-                            MaterialTheme.colorScheme.outline
-                        },
+                    if (formula.isFavorite) {
+                        MaterialTheme.colorScheme.secondary
+                    } else {
+                        MaterialTheme.colorScheme.outline
+                    },
                 )
             }
             if (!formula.isBundled) {

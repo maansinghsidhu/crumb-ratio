@@ -64,10 +64,7 @@ import kotlin.math.sin
  * Signature interactive Canvas Hydration & Flour-Blend Radial Composition Wheel.
  */
 @Composable
-fun HydrationCompositionWheel(
-    breakdown: ScaledFormulaBreakdown,
-    modifier: Modifier = Modifier,
-) {
+fun HydrationCompositionWheel(breakdown: ScaledFormulaBreakdown, modifier: Modifier = Modifier) {
     val haptic = LocalHapticFeedback.current
     var selectedSliceIndex by remember(breakdown.flourSlices.size) { mutableIntStateOf(-1) }
     val latestSlices by rememberUpdatedState(breakdown.flourSlices)
@@ -86,19 +83,19 @@ fun HydrationCompositionWheel(
     ) {
         Box(
             modifier =
-                Modifier
-                    .size(220.dp)
-                    .semantics {
-                        contentDescription =
-                            "Hydration wheel ${breakdown.trueHydrationPercent}% across " +
-                            "${breakdown.flourSlices.size} flours"
-                    }.pointerInput(Unit) {
-                        detectTapGestures { offset ->
-                            val hit = hitTestSlice(offset, size.width / 2f, size.height / 2f, latestSlices)
-                            selectedSliceIndex = if (selectedSliceIndex == hit) -1 else hit
-                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        }
-                    },
+            Modifier
+                .size(220.dp)
+                .semantics {
+                    contentDescription =
+                        "Hydration wheel ${breakdown.trueHydrationPercent}% across " +
+                        "${breakdown.flourSlices.size} flours"
+                }.pointerInput(Unit) {
+                    detectTapGestures { offset ->
+                        val hit = hitTestSlice(offset, size.width / 2f, size.height / 2f, latestSlices)
+                        selectedSliceIndex = if (selectedSliceIndex == hit) -1 else hit
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    }
+                },
             contentAlignment = Alignment.Center,
         ) {
             WheelCanvas(
@@ -124,11 +121,7 @@ fun HydrationCompositionWheel(
 }
 
 @Composable
-private fun WheelCanvas(
-    breakdown: ScaledFormulaBreakdown,
-    selectedSliceIndex: Int,
-    animatedHydrationSweep: Float,
-) {
+private fun WheelCanvas(breakdown: ScaledFormulaBreakdown, selectedSliceIndex: Int, animatedHydrationSweep: Float) {
     val trackColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f)
     val primaryColor = MaterialTheme.colorScheme.primary
     val secondaryColor = MaterialTheme.colorScheme.secondary
@@ -193,10 +186,7 @@ private fun WheelCanvas(
 }
 
 @Composable
-private fun WheelCenterReadout(
-    breakdown: ScaledFormulaBreakdown,
-    inspectedSlice: FlourWheelSlice?,
-) {
+private fun WheelCenterReadout(breakdown: ScaledFormulaBreakdown, inspectedSlice: FlourWheelSlice?) {
     AnimatedContent(targetState = inspectedSlice, label = "wheelCenter") { slice ->
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -247,12 +237,7 @@ private fun WheelCenterReadout(
     }
 }
 
-private fun hitTestSlice(
-    offset: Offset,
-    cx: Float,
-    cy: Float,
-    slices: List<FlourWheelSlice>,
-): Int {
+private fun hitTestSlice(offset: Offset, cx: Float, cy: Float, slices: List<FlourWheelSlice>): Int {
     val rawDeg = Math.toDegrees(atan2((offset.y - cy).toDouble(), (offset.x - cx).toDouble()))
     val angleDeg = (rawDeg + 90.0 + 360.0) % 360.0
     var running = 0.0
@@ -266,11 +251,7 @@ private fun hitTestSlice(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun FlourSliceLegend(
-    slices: List<FlourWheelSlice>,
-    selectedIndex: Int,
-    onSelect: (Int) -> Unit,
-) {
+private fun FlourSliceLegend(slices: List<FlourWheelSlice>, selectedIndex: Int, onSelect: (Int) -> Unit) {
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
         verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -282,16 +263,16 @@ private fun FlourSliceLegend(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 modifier =
-                    Modifier
-                        .clip(RoundedCornerShape(20.dp))
-                        .background(
-                            if (selected) {
-                                MaterialTheme.colorScheme.primaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.surfaceContainerLow
-                            },
-                        ).clickable { onSelect(idx) }
-                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                Modifier
+                    .clip(RoundedCornerShape(20.dp))
+                    .background(
+                        if (selected) {
+                            MaterialTheme.colorScheme.primaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.surfaceContainerLow
+                        },
+                    ).clickable { onSelect(idx) }
+                    .padding(horizontal = 10.dp, vertical = 6.dp),
             ) {
                 Box(
                     modifier = Modifier.size(9.dp).clip(CircleShape).background(swatchForFlour(slice.flourType)),
@@ -308,13 +289,12 @@ private fun FlourSliceLegend(
     }
 }
 
-fun swatchForFlour(flourType: FlourType): Color =
-    when (flourType) {
-        FlourType.BREAD -> FlourSwatchBread
-        FlourType.WHOLE_WHEAT -> FlourSwatchWholeWheat
-        FlourType.RYE -> FlourSwatchRye
-        FlourType.SPELT_EINKORN -> FlourSwatchSpelt
-        FlourType.TIPO_00 -> FlourSwatchTipo00
-        FlourType.ALL_PURPOSE -> FlourSwatchAllPurpose
-        FlourType.SEMOLINA -> FlourSwatchSemolina
-    }
+fun swatchForFlour(flourType: FlourType): Color = when (flourType) {
+    FlourType.BREAD -> FlourSwatchBread
+    FlourType.WHOLE_WHEAT -> FlourSwatchWholeWheat
+    FlourType.RYE -> FlourSwatchRye
+    FlourType.SPELT_EINKORN -> FlourSwatchSpelt
+    FlourType.TIPO_00 -> FlourSwatchTipo00
+    FlourType.ALL_PURPOSE -> FlourSwatchAllPurpose
+    FlourType.SEMOLINA -> FlourSwatchSemolina
+}

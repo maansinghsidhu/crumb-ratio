@@ -94,10 +94,7 @@ fun SettingsScreen(
 }
 
 @Composable
-private fun TierPreviewCard(
-    state: CrumbRatioUiState,
-    onAction: (CrumbAction) -> Unit,
-) {
+private fun TierPreviewCard(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit) {
     HearthCard {
         EditorialSectionHeader(
             title = "Free ↔ Pro Preview Switcher",
@@ -198,10 +195,7 @@ private fun ExportAndBackupCard(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun PreferencesCard(
-    state: CrumbRatioUiState,
-    onAction: (CrumbAction) -> Unit,
-) {
+private fun PreferencesCard(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit) {
     HearthCard {
         EditorialSectionHeader(title = "Bench Preferences")
         Spacer(modifier = Modifier.height(10.dp))
@@ -330,10 +324,7 @@ private fun AccountAndDistributionCard(
 }
 
 @Composable
-private fun ImportJsonDialog(
-    onDismiss: () -> Unit,
-    onImport: (String) -> Unit,
-) {
+private fun ImportJsonDialog(onDismiss: () -> Unit, onImport: (String) -> Unit) {
     var rawJson by remember { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,

@@ -53,89 +53,89 @@ val MonoHeroMetricStyle =
 val CrumbTypography =
     Typography(
         displaySmall =
-            TextStyle(
-                fontFamily = EditorialSerifFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 32.sp,
-                lineHeight = 38.sp,
-            ),
+        TextStyle(
+            fontFamily = EditorialSerifFamily,
+            fontWeight = FontWeight.Bold,
+            fontSize = 32.sp,
+            lineHeight = 38.sp,
+        ),
         headlineMedium =
-            TextStyle(
-                fontFamily = EditorialSerifFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 26.sp,
-                lineHeight = 32.sp,
-            ),
+        TextStyle(
+            fontFamily = EditorialSerifFamily,
+            fontWeight = FontWeight.Bold,
+            fontSize = 26.sp,
+            lineHeight = 32.sp,
+        ),
         headlineSmall =
-            TextStyle(
-                fontFamily = EditorialSerifFamily,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 22.sp,
-                lineHeight = 28.sp,
-            ),
+        TextStyle(
+            fontFamily = EditorialSerifFamily,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 22.sp,
+            lineHeight = 28.sp,
+        ),
         titleLarge =
-            TextStyle(
-                fontFamily = EditorialSerifFamily,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 20.sp,
-                lineHeight = 26.sp,
-            ),
+        TextStyle(
+            fontFamily = EditorialSerifFamily,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 20.sp,
+            lineHeight = 26.sp,
+        ),
         titleMedium =
-            TextStyle(
-                fontFamily = HearthSansFamily,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 16.sp,
-                lineHeight = 22.sp,
-            ),
+        TextStyle(
+            fontFamily = HearthSansFamily,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 16.sp,
+            lineHeight = 22.sp,
+        ),
         titleSmall =
-            TextStyle(
-                fontFamily = HearthSansFamily,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 14.sp,
-                lineHeight = 20.sp,
-            ),
+        TextStyle(
+            fontFamily = HearthSansFamily,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 14.sp,
+            lineHeight = 20.sp,
+        ),
         bodyLarge =
-            TextStyle(
-                fontFamily = HearthSansFamily,
-                fontWeight = FontWeight.Normal,
-                fontSize = 15.sp,
-                lineHeight = 22.sp,
-            ),
+        TextStyle(
+            fontFamily = HearthSansFamily,
+            fontWeight = FontWeight.Normal,
+            fontSize = 15.sp,
+            lineHeight = 22.sp,
+        ),
         bodyMedium =
-            TextStyle(
-                fontFamily = HearthSansFamily,
-                fontWeight = FontWeight.Normal,
-                fontSize = 13.5.sp,
-                lineHeight = 20.sp,
-            ),
+        TextStyle(
+            fontFamily = HearthSansFamily,
+            fontWeight = FontWeight.Normal,
+            fontSize = 13.5.sp,
+            lineHeight = 20.sp,
+        ),
         bodySmall =
-            TextStyle(
-                fontFamily = HearthSansFamily,
-                fontWeight = FontWeight.Normal,
-                fontSize = 12.sp,
-                lineHeight = 16.sp,
-            ),
+        TextStyle(
+            fontFamily = HearthSansFamily,
+            fontWeight = FontWeight.Normal,
+            fontSize = 12.sp,
+            lineHeight = 16.sp,
+        ),
         labelLarge =
-            TextStyle(
-                fontFamily = HearthSansFamily,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 13.sp,
-                lineHeight = 18.sp,
-            ),
+        TextStyle(
+            fontFamily = HearthSansFamily,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 13.sp,
+            lineHeight = 18.sp,
+        ),
         labelMedium =
-            TextStyle(
-                fontFamily = BakerMonoFamily,
-                fontWeight = FontWeight.Medium,
-                fontSize = 11.5.sp,
-                lineHeight = 16.sp,
-                fontFeatureSettings = "tnum",
-            ),
+        TextStyle(
+            fontFamily = BakerMonoFamily,
+            fontWeight = FontWeight.Medium,
+            fontSize = 11.5.sp,
+            lineHeight = 16.sp,
+            fontFeatureSettings = "tnum",
+        ),
         labelSmall =
-            TextStyle(
-                fontFamily = BakerMonoFamily,
-                fontWeight = FontWeight.Normal,
-                fontSize = 10.5.sp,
-                lineHeight = 14.sp,
-                fontFeatureSettings = "tnum",
-            ),
+        TextStyle(
+            fontFamily = BakerMonoFamily,
+            fontWeight = FontWeight.Normal,
+            fontSize = 10.5.sp,
+            lineHeight = 14.sp,
+            fontFeatureSettings = "tnum",
+        ),
     )

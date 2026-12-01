@@ -61,11 +61,7 @@ import io.appfactory.crumbratio.ui.components.ProPreviewGateCard
 import io.appfactory.crumbratio.ui.theme.MonoMetricStyle
 
 @Composable
-fun JournalAdvisorScreen(
-    state: CrumbRatioUiState,
-    onAction: (CrumbAction) -> Unit,
-    modifier: Modifier = Modifier,
-) {
+fun JournalAdvisorScreen(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit, modifier: Modifier = Modifier) {
     Column(modifier = modifier.fillMaxSize().testTag("journal_advisor_screen")) {
         SingleChoiceSegmentedButtonRow(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
@@ -89,8 +85,8 @@ fun JournalAdvisorScreen(
                     ProPreviewGateCard(
                         featureTitle = "Crumb Journal, Comparison & AI Crumb Lab",
                         featureSummary =
-                            "Log crumb ratings, kitchen temp/humidity, compare formulas side-by-side, and run the " +
-                                "AI Sourdough & Crumb Troubleshooter (${state.aiBackendLabel}).",
+                        "Log crumb ratings, kitchen temp/humidity, compare formulas side-by-side, and run the " +
+                            "AI Sourdough & Crumb Troubleshooter (${state.aiBackendLabel}).",
                         onUnlockProPreview = { onAction(CrumbAction.SetPreviewTier(AppTier.PRO)) },
                     )
                 }
@@ -106,10 +102,7 @@ fun JournalAdvisorScreen(
 }
 
 @Composable
-private fun BakeJournalSection(
-    state: CrumbRatioUiState,
-    onAction: (CrumbAction) -> Unit,
-) {
+private fun BakeJournalSection(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit) {
     var showAddDialog by remember { mutableStateOf(false) }
 
     LazyColumn(
@@ -148,8 +141,8 @@ private fun BakeJournalSection(
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text =
-                            "Record your first bake above to build a searchable timeline of " +
-                                "hydration, crumb & ambient conditions.",
+                        "Record your first bake above to build a searchable timeline of " +
+                            "hydration, crumb & ambient conditions.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -179,11 +172,7 @@ private fun BakeJournalSection(
 }
 
 @Composable
-private fun JournalEntryCard(
-    entry: BakeJournalEntry,
-    useCelsius: Boolean,
-    onDelete: () -> Unit,
-) {
+private fun JournalEntryCard(entry: BakeJournalEntry, useCelsius: Boolean, onDelete: () -> Unit) {
     HearthCard {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -199,9 +188,9 @@ private fun JournalEntryCard(
                 )
                 Text(
                     text =
-                        "${entry.trueHydrationPercent}% hyd · ${entry.totalWeightG.toInt()}g · " +
-                            "${DdtCalculatorEngine.formatTemp(entry.ambientTempC, useCelsius)} · " +
-                            "${entry.humidityPercent}% RH",
+                    "${entry.trueHydrationPercent}% hyd · ${entry.totalWeightG.toInt()}g · " +
+                        "${DdtCalculatorEngine.formatTemp(entry.ambientTempC, useCelsius)} · " +
+                        "${entry.humidityPercent}% RH",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary,
                     maxLines = 1,
@@ -245,10 +234,7 @@ private fun JournalEntryCard(
 }
 
 @Composable
-private fun FormulaComparisonCard(
-    state: CrumbRatioUiState,
-    onAction: (CrumbAction) -> Unit,
-) {
+private fun FormulaComparisonCard(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit) {
     val formulaA = state.formulas.find { it.id == state.compareFormulaIdA } ?: state.activeFormula
     val formulaB =
         state.formulas.find { it.id == state.compareFormulaIdB }
@@ -294,11 +280,7 @@ private fun FormulaComparisonCard(
 }
 
 @Composable
-private fun FormulaCycleChip(
-    label: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
+private fun FormulaCycleChip(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     FilterChip(
         selected = true,
         onClick = onClick,
@@ -308,11 +290,7 @@ private fun FormulaCycleChip(
 }
 
 @Composable
-private fun CompareMetricRow(
-    metric: String,
-    valA: String,
-    valB: String,
-) {
+private fun CompareMetricRow(metric: String, valA: String, valB: String) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -331,10 +309,7 @@ private fun CompareMetricRow(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun AiCrumbLabSection(
-    state: CrumbRatioUiState,
-    onAction: (CrumbAction) -> Unit,
-) {
+private fun AiCrumbLabSection(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit) {
     LazyColumn(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),

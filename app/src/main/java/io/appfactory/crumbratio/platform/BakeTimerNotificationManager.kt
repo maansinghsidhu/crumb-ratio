@@ -45,10 +45,7 @@ object BakeTimerNotificationManager {
         }
     }
 
-    fun postActiveStageNotification(
-        context: Context,
-        session: ActiveBakeSession,
-    ): Boolean {
+    fun postActiveStageNotification(context: Context, session: ActiveBakeSession): Boolean {
         ensureChannel(context)
         if (!hasNotificationPermission(context)) return false
 
@@ -117,17 +114,13 @@ object BakeTimerNotificationManager {
         runCatching { NotificationManagerCompat.from(context).cancel(NOTIF_ID) }
     }
 
-    fun hasNotificationPermission(context: Context): Boolean =
-        Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
-            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
-            PackageManager.PERMISSION_GRANTED
+    fun hasNotificationPermission(context: Context): Boolean = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
+        PackageManager.PERMISSION_GRANTED
 }
 
 class BakeNotificationActionReceiver : BroadcastReceiver() {
-    override fun onReceive(
-        context: Context,
-        intent: Intent,
-    ) {
+    override fun onReceive(context: Context, intent: Intent) {
         val action = intent.action ?: return
         val pendingResult = goAsync()
         CoroutineScope(Dispatchers.IO).launch {

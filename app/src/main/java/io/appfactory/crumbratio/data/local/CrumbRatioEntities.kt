@@ -92,148 +92,140 @@ data class StarterFeedEntity(
     val notes: String,
 )
 
-fun BreadFormula.toEntity(): FormulaEntity =
-    FormulaEntity(
-        id = id,
-        name = name,
-        category = category.name,
-        description = description,
-        floursJson = roomJson.encodeToString(flours),
-        waterPercent = waterPercent,
-        prefermentJson = roomJson.encodeToString(preferment),
-        saltPercent = saltPercent,
-        instantYeastPercent = instantYeastPercent,
-        oilButterPercent = oilButterPercent,
-        sugarHoneyPercent = sugarHoneyPercent,
-        inclusionsJson = roomJson.encodeToString(inclusions),
-        defaultTotalWeightG = defaultTotalWeightG,
-        defaultLoafCount = defaultLoafCount,
-        defaultBulkMinutes = defaultBulkMinutes,
-        defaultFoldCount = defaultFoldCount,
-        defaultFoldIntervalMinutes = defaultFoldIntervalMinutes,
-        defaultColdRetardHours = defaultColdRetardHours,
-        targetDdtC = targetDdtC,
-        bakeTempC = bakeTempC,
-        isBundled = isBundled,
-        isFavorite = isFavorite,
-        createdAtMs = createdAtMs,
-    )
+fun BreadFormula.toEntity(): FormulaEntity = FormulaEntity(
+    id = id,
+    name = name,
+    category = category.name,
+    description = description,
+    floursJson = roomJson.encodeToString(flours),
+    waterPercent = waterPercent,
+    prefermentJson = roomJson.encodeToString(preferment),
+    saltPercent = saltPercent,
+    instantYeastPercent = instantYeastPercent,
+    oilButterPercent = oilButterPercent,
+    sugarHoneyPercent = sugarHoneyPercent,
+    inclusionsJson = roomJson.encodeToString(inclusions),
+    defaultTotalWeightG = defaultTotalWeightG,
+    defaultLoafCount = defaultLoafCount,
+    defaultBulkMinutes = defaultBulkMinutes,
+    defaultFoldCount = defaultFoldCount,
+    defaultFoldIntervalMinutes = defaultFoldIntervalMinutes,
+    defaultColdRetardHours = defaultColdRetardHours,
+    targetDdtC = targetDdtC,
+    bakeTempC = bakeTempC,
+    isBundled = isBundled,
+    isFavorite = isFavorite,
+    createdAtMs = createdAtMs,
+)
 
-fun FormulaEntity.toDomain(): BreadFormula =
-    BreadFormula(
-        id = id,
-        name = name,
-        category = runCatching { FormulaCategory.valueOf(category) }.getOrDefault(FormulaCategory.SOURDOUGH),
-        description = description,
-        flours = runCatching { roomJson.decodeFromString<List<FlourIngredient>>(floursJson) }.getOrDefault(emptyList()),
-        waterPercent = waterPercent,
-        preferment =
-            runCatching { roomJson.decodeFromString<PrefermentSpec>(prefermentJson) }
-                .getOrDefault(PrefermentSpec()),
-        saltPercent = saltPercent,
-        instantYeastPercent = instantYeastPercent,
-        oilButterPercent = oilButterPercent,
-        sugarHoneyPercent = sugarHoneyPercent,
-        inclusions =
-            runCatching { roomJson.decodeFromString<List<InclusionIngredient>>(inclusionsJson) }
-                .getOrDefault(emptyList()),
-        defaultTotalWeightG = defaultTotalWeightG,
-        defaultLoafCount = defaultLoafCount,
-        defaultBulkMinutes = defaultBulkMinutes,
-        defaultFoldCount = defaultFoldCount,
-        defaultFoldIntervalMinutes = defaultFoldIntervalMinutes,
-        defaultColdRetardHours = defaultColdRetardHours,
-        targetDdtC = targetDdtC,
-        bakeTempC = bakeTempC,
-        isBundled = isBundled,
-        isFavorite = isFavorite,
-        createdAtMs = createdAtMs,
-    )
+fun FormulaEntity.toDomain(): BreadFormula = BreadFormula(
+    id = id,
+    name = name,
+    category = runCatching { FormulaCategory.valueOf(category) }.getOrDefault(FormulaCategory.SOURDOUGH),
+    description = description,
+    flours = runCatching { roomJson.decodeFromString<List<FlourIngredient>>(floursJson) }.getOrDefault(emptyList()),
+    waterPercent = waterPercent,
+    preferment =
+    runCatching { roomJson.decodeFromString<PrefermentSpec>(prefermentJson) }
+        .getOrDefault(PrefermentSpec()),
+    saltPercent = saltPercent,
+    instantYeastPercent = instantYeastPercent,
+    oilButterPercent = oilButterPercent,
+    sugarHoneyPercent = sugarHoneyPercent,
+    inclusions =
+    runCatching { roomJson.decodeFromString<List<InclusionIngredient>>(inclusionsJson) }
+        .getOrDefault(emptyList()),
+    defaultTotalWeightG = defaultTotalWeightG,
+    defaultLoafCount = defaultLoafCount,
+    defaultBulkMinutes = defaultBulkMinutes,
+    defaultFoldCount = defaultFoldCount,
+    defaultFoldIntervalMinutes = defaultFoldIntervalMinutes,
+    defaultColdRetardHours = defaultColdRetardHours,
+    targetDdtC = targetDdtC,
+    bakeTempC = bakeTempC,
+    isBundled = isBundled,
+    isFavorite = isFavorite,
+    createdAtMs = createdAtMs,
+)
 
-fun ActiveBakeSession.toEntity(): ActiveBakeEntity =
-    ActiveBakeEntity(
-        id = id,
-        formulaId = formulaId,
-        formulaName = formulaName,
-        startedAtMs = startedAtMs,
-        targetTotalWeightG = targetTotalWeightG,
-        ambientTempC = ambientTempC,
-        stagesJson = roomJson.encodeToString(stages),
-        currentStageIndex = currentStageIndex,
-        nextStageTriggerMs = nextStageTriggerMs,
-        isPaused = isPaused,
-        remainingSecondsWhenPaused = remainingSecondsWhenPaused,
-    )
+fun ActiveBakeSession.toEntity(): ActiveBakeEntity = ActiveBakeEntity(
+    id = id,
+    formulaId = formulaId,
+    formulaName = formulaName,
+    startedAtMs = startedAtMs,
+    targetTotalWeightG = targetTotalWeightG,
+    ambientTempC = ambientTempC,
+    stagesJson = roomJson.encodeToString(stages),
+    currentStageIndex = currentStageIndex,
+    nextStageTriggerMs = nextStageTriggerMs,
+    isPaused = isPaused,
+    remainingSecondsWhenPaused = remainingSecondsWhenPaused,
+)
 
-fun ActiveBakeEntity.toDomain(): ActiveBakeSession =
-    ActiveBakeSession(
-        id = id,
-        formulaId = formulaId,
-        formulaName = formulaName,
-        startedAtMs = startedAtMs,
-        targetTotalWeightG = targetTotalWeightG,
-        ambientTempC = ambientTempC,
-        stages = runCatching { roomJson.decodeFromString<List<BakeStage>>(stagesJson) }.getOrDefault(emptyList()),
-        currentStageIndex = currentStageIndex,
-        nextStageTriggerMs = nextStageTriggerMs,
-        isPaused = isPaused,
-        remainingSecondsWhenPaused = remainingSecondsWhenPaused,
-    )
+fun ActiveBakeEntity.toDomain(): ActiveBakeSession = ActiveBakeSession(
+    id = id,
+    formulaId = formulaId,
+    formulaName = formulaName,
+    startedAtMs = startedAtMs,
+    targetTotalWeightG = targetTotalWeightG,
+    ambientTempC = ambientTempC,
+    stages = runCatching { roomJson.decodeFromString<List<BakeStage>>(stagesJson) }.getOrDefault(emptyList()),
+    currentStageIndex = currentStageIndex,
+    nextStageTriggerMs = nextStageTriggerMs,
+    isPaused = isPaused,
+    remainingSecondsWhenPaused = remainingSecondsWhenPaused,
+)
 
-fun BakeJournalEntry.toEntity(): BakeJournalEntity =
-    BakeJournalEntity(
-        id = id,
-        formulaId = formulaId,
-        formulaName = formulaName,
-        bakedAtMs = bakedAtMs,
-        totalWeightG = totalWeightG,
-        trueHydrationPercent = trueHydrationPercent,
-        ambientTempC = ambientTempC,
-        humidityPercent = humidityPercent,
-        crumbRating = crumbRating,
-        crustNotes = crustNotes,
-        crumbNotes = crumbNotes,
-        photoUri = photoUri,
-        formulaSnapshotJson = formulaSnapshotJson,
-    )
+fun BakeJournalEntry.toEntity(): BakeJournalEntity = BakeJournalEntity(
+    id = id,
+    formulaId = formulaId,
+    formulaName = formulaName,
+    bakedAtMs = bakedAtMs,
+    totalWeightG = totalWeightG,
+    trueHydrationPercent = trueHydrationPercent,
+    ambientTempC = ambientTempC,
+    humidityPercent = humidityPercent,
+    crumbRating = crumbRating,
+    crustNotes = crustNotes,
+    crumbNotes = crumbNotes,
+    photoUri = photoUri,
+    formulaSnapshotJson = formulaSnapshotJson,
+)
 
-fun BakeJournalEntity.toDomain(): BakeJournalEntry =
-    BakeJournalEntry(
-        id = id,
-        formulaId = formulaId,
-        formulaName = formulaName,
-        bakedAtMs = bakedAtMs,
-        totalWeightG = totalWeightG,
-        trueHydrationPercent = trueHydrationPercent,
-        ambientTempC = ambientTempC,
-        humidityPercent = humidityPercent,
-        crumbRating = crumbRating,
-        crustNotes = crustNotes,
-        crumbNotes = crumbNotes,
-        photoUri = photoUri,
-        formulaSnapshotJson = formulaSnapshotJson,
-    )
+fun BakeJournalEntity.toDomain(): BakeJournalEntry = BakeJournalEntry(
+    id = id,
+    formulaId = formulaId,
+    formulaName = formulaName,
+    bakedAtMs = bakedAtMs,
+    totalWeightG = totalWeightG,
+    trueHydrationPercent = trueHydrationPercent,
+    ambientTempC = ambientTempC,
+    humidityPercent = humidityPercent,
+    crumbRating = crumbRating,
+    crustNotes = crustNotes,
+    crumbNotes = crumbNotes,
+    photoUri = photoUri,
+    formulaSnapshotJson = formulaSnapshotJson,
+)
 
-fun StarterFeedLog.toEntity(): StarterFeedEntity =
-    StarterFeedEntity(
-        id = id,
-        fedAtMs = fedAtMs,
-        ratioName = ratio.name,
-        starterG = starterG,
-        flourG = flourG,
-        waterG = waterG,
-        ambientTempC = ambientTempC,
-        notes = notes,
-    )
+fun StarterFeedLog.toEntity(): StarterFeedEntity = StarterFeedEntity(
+    id = id,
+    fedAtMs = fedAtMs,
+    ratioName = ratio.name,
+    starterG = starterG,
+    flourG = flourG,
+    waterG = waterG,
+    ambientTempC = ambientTempC,
+    notes = notes,
+)
 
-fun StarterFeedEntity.toDomain(): StarterFeedLog =
-    StarterFeedLog(
-        id = id,
-        fedAtMs = fedAtMs,
-        ratio = runCatching { StarterRatioPreset.valueOf(ratioName) }.getOrDefault(StarterRatioPreset.ONE_TWO_TWO),
-        starterG = starterG,
-        flourG = flourG,
-        waterG = waterG,
-        ambientTempC = ambientTempC,
-        notes = notes,
-    )
+fun StarterFeedEntity.toDomain(): StarterFeedLog = StarterFeedLog(
+    id = id,
+    fedAtMs = fedAtMs,
+    ratio = runCatching { StarterRatioPreset.valueOf(ratioName) }.getOrDefault(StarterRatioPreset.ONE_TWO_TWO),
+    starterG = starterG,
+    flourG = flourG,
+    waterG = waterG,
+    ambientTempC = ambientTempC,
+    notes = notes,
+)

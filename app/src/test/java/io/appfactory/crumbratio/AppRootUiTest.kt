@@ -53,11 +53,11 @@ class AppRootUiTest {
             CrumbRatioTheme(darkTheme = false) {
                 AppRoot(
                     state =
-                        CrumbRatioUiState(
-                            activeTab = CrumbTab.BAKE,
-                            activeBakeSubTab = BakeSubTab.REVERSE,
-                            tier = AppTier.FREE,
-                        ),
+                    CrumbRatioUiState(
+                        activeTab = CrumbTab.BAKE,
+                        activeBakeSubTab = BakeSubTab.REVERSE,
+                        tier = AppTier.FREE,
+                    ),
                 )
             }
         }
@@ -72,11 +72,11 @@ class AppRootUiTest {
             CrumbRatioTheme(darkTheme = true) {
                 AppRoot(
                     state =
-                        CrumbRatioUiState(
-                            activeTab = CrumbTab.JOURNAL,
-                            activeJournalSubTab = JournalSubTab.AI_LAB,
-                            tier = AppTier.FREE,
-                        ),
+                    CrumbRatioUiState(
+                        activeTab = CrumbTab.JOURNAL,
+                        activeJournalSubTab = JournalSubTab.AI_LAB,
+                        tier = AppTier.FREE,
+                    ),
                 )
             }
         }
@@ -90,11 +90,11 @@ class AppRootUiTest {
             CrumbRatioTheme(darkTheme = false) {
                 AppRoot(
                     state =
-                        CrumbRatioUiState(
-                            activeTab = CrumbTab.BAKE,
-                            activeBakeSubTab = BakeSubTab.REVERSE,
-                            tier = AppTier.PRO,
-                        ),
+                    CrumbRatioUiState(
+                        activeTab = CrumbTab.BAKE,
+                        activeBakeSubTab = BakeSubTab.REVERSE,
+                        tier = AppTier.PRO,
+                    ),
                 )
             }
         }
@@ -113,12 +113,12 @@ class AppRootUiTest {
             CrumbRatioTheme(darkTheme = false) {
                 AppRoot(
                     state =
-                        CrumbRatioUiState(
-                            activeTab = CrumbTab.JOURNAL,
-                            activeJournalSubTab = JournalSubTab.AI_LAB,
-                            tier = AppTier.PRO,
-                            aiBackendLabel = "Offline Artisan Heuristic Engine",
-                        ),
+                    CrumbRatioUiState(
+                        activeTab = CrumbTab.JOURNAL,
+                        activeJournalSubTab = JournalSubTab.AI_LAB,
+                        tier = AppTier.PRO,
+                        aiBackendLabel = "Offline Artisan Heuristic Engine",
+                    ),
                 )
             }
         }

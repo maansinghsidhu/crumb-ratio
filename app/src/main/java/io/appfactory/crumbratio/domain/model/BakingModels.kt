@@ -3,10 +3,7 @@ package io.appfactory.crumbratio.domain.model
 import kotlinx.serialization.Serializable
 
 @Serializable
-enum class FlourType(
-    val displayName: String,
-    val absorptionBiasPercent: Double,
-) {
+enum class FlourType(val displayName: String, val absorptionBiasPercent: Double) {
     BREAD("Bread Flour", 0.0),
     ALL_PURPOSE("All-Purpose", -3.0),
     WHOLE_WHEAT("Whole Wheat", 6.0),
@@ -17,10 +14,7 @@ enum class FlourType(
 }
 
 @Serializable
-enum class PrefermentType(
-    val displayName: String,
-    val defaultHydrationPercent: Double,
-) {
+enum class PrefermentType(val displayName: String, val defaultHydrationPercent: Double) {
     NONE("Direct Dough (No Preferment)", 100.0),
     LEVAIN("Sourdough Levain", 100.0),
     POOLISH("Poolish", 100.0),
@@ -28,9 +22,7 @@ enum class PrefermentType(
 }
 
 @Serializable
-enum class FormulaCategory(
-    val label: String,
-) {
+enum class FormulaCategory(val label: String) {
     SOURDOUGH("Sourdough"),
     RUSTIC("Rustic"),
     PIZZA("Pizza"),
@@ -40,20 +32,14 @@ enum class FormulaCategory(
 }
 
 @Serializable
-enum class ScalingMode(
-    val label: String,
-) {
+enum class ScalingMode(val label: String) {
     TOTAL_WEIGHT("Total Weight"),
     LOAF_COUNT("Loaf Count"),
     PAN_BANNETON("Pan / Banneton"),
 }
 
 @Serializable
-enum class PanPreset(
-    val label: String,
-    val targetDoughG: Double,
-    val shapeNote: String,
-) {
+enum class PanPreset(val label: String, val targetDoughG: Double, val shapeNote: String) {
     BANNETON_9_ROUND("9\" Round Banneton", 850.0, "Classic country boule"),
     BANNETON_10_OVAL("10\" Oval Batard", 950.0, "Artisan batard basket"),
     LOAF_TIN_9X5("9x5\" Loaf Tin", 900.0, "Sandwich / whole-wheat tin"),
@@ -63,12 +49,7 @@ enum class PanPreset(
 }
 
 @Serializable
-data class FlourIngredient(
-    val id: String,
-    val name: String,
-    val flourType: FlourType,
-    val percentage: Double,
-)
+data class FlourIngredient(val id: String, val name: String, val flourType: FlourType, val percentage: Double)
 
 @Serializable
 data class PrefermentSpec(
@@ -78,11 +59,7 @@ data class PrefermentSpec(
 )
 
 @Serializable
-data class InclusionIngredient(
-    val id: String,
-    val name: String,
-    val percentage: Double,
-)
+data class InclusionIngredient(val id: String, val name: String, val percentage: Double)
 
 @Serializable
 data class BreadFormula(
@@ -111,19 +88,9 @@ data class BreadFormula(
     val createdAtMs: Long = 0L,
 )
 
-data class FlourWheelSlice(
-    val name: String,
-    val flourType: FlourType,
-    val sharePercent: Double,
-    val grams: Double,
-)
+data class FlourWheelSlice(val name: String, val flourType: FlourType, val sharePercent: Double, val grams: Double)
 
-data class IngredientTableRow(
-    val label: String,
-    val section: String,
-    val grams: Double,
-    val bakerPercent: Double,
-)
+data class IngredientTableRow(val label: String, val section: String, val grams: Double, val bakerPercent: Double)
 
 data class ScaledFormulaBreakdown(
     val totalDoughWeightG: Double,
@@ -149,19 +116,14 @@ data class ScaledFormulaBreakdown(
     val rows: List<IngredientTableRow>,
 )
 
-enum class MixerFrictionPreset(
-    val label: String,
-    val frictionC: Double,
-) {
+enum class MixerFrictionPreset(val label: String, val frictionC: Double) {
     HAND_MIX("Hand Mix / Rubaud", 1.0),
     SPIRAL_MIXER("Spiral Mixer", 4.5),
     PLANETARY_STAND("Stand Mixer (Hook)", 7.0),
     INTENSIVE_MIX("Intensive High-Speed", 10.0),
 }
 
-enum class WaterTempStatus(
-    val label: String,
-) {
+enum class WaterTempStatus(val label: String) {
     ICE_WATER("Use Ice Water"),
     CHILLED("Chilled Water"),
     COOL("Cool Tap Water"),
@@ -302,9 +264,7 @@ data class BakeJournalEntry(
 )
 
 @Serializable
-enum class CrumbSymptom(
-    val label: String,
-) {
+enum class CrumbSymptom(val label: String) {
     GUMMY_CRUMB("Gummy / Wet Crumb"),
     DENSE_FLAT("Dense & Flat Loaf"),
     FOOLS_CRUMB("Fool's Crumb (Big Tunnels + Dense Base)"),

@@ -36,10 +36,7 @@ import androidx.compose.ui.unit.dp
 import io.appfactory.crumbratio.ui.theme.MonoMetricStyle
 
 @Composable
-fun HearthCard(
-    modifier: Modifier = Modifier,
-    content: @Composable ColumnScope.() -> Unit,
-) {
+fun HearthCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Card(
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium,
@@ -55,11 +52,7 @@ fun HearthCard(
 }
 
 @Composable
-fun EditorialSectionHeader(
-    title: String,
-    subtitle: String? = null,
-    modifier: Modifier = Modifier,
-) {
+fun EditorialSectionHeader(title: String, subtitle: String? = null, modifier: Modifier = Modifier) {
     Column(modifier = modifier.fillMaxWidth()) {
         Text(
             text = title,
@@ -116,9 +109,9 @@ fun MetricStepperRow(
                     onDecrement()
                 },
                 modifier =
-                    Modifier
-                        .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
-                        .then(if (decrementTag.isNotEmpty()) Modifier.testTag(decrementTag) else Modifier),
+                Modifier
+                    .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                    .then(if (decrementTag.isNotEmpty()) Modifier.testTag(decrementTag) else Modifier),
             ) {
                 Icon(Icons.Rounded.Remove, contentDescription = "Decrease $label")
             }
@@ -135,9 +128,9 @@ fun MetricStepperRow(
                     onIncrement()
                 },
                 modifier =
-                    Modifier
-                        .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
-                        .then(if (incrementTag.isNotEmpty()) Modifier.testTag(incrementTag) else Modifier),
+                Modifier
+                    .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                    .then(if (incrementTag.isNotEmpty()) Modifier.testTag(incrementTag) else Modifier),
             ) {
                 Icon(Icons.Rounded.Add, contentDescription = "Increase $label")
             }
@@ -146,12 +139,7 @@ fun MetricStepperRow(
 }
 
 @Composable
-fun LedgerIngredientRow(
-    name: String,
-    grams: Double,
-    percent: Double,
-    modifier: Modifier = Modifier,
-) {
+fun LedgerIngredientRow(name: String, grams: Double, percent: Double, modifier: Modifier = Modifier) {
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
@@ -244,10 +232,10 @@ fun ProPreviewGateCard(
             onClick = onUnlockProPreview,
             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
             modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .sizeIn(minHeight = 48.dp)
-                    .testTag("unlock_pro_preview_button"),
+            Modifier
+                .fillMaxWidth()
+                .sizeIn(minHeight = 48.dp)
+                .testTag("unlock_pro_preview_button"),
         ) {
             Text(
                 text = "Enable Pro Preview (Free Local Toggle)",

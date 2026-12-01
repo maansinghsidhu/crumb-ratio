@@ -12,9 +12,7 @@ import io.appfactory.crumbratio.platform.LocalPreviewEntitlementRepository
 import io.appfactory.crumbratio.platform.PlatformAccountAuthRepository
 import io.appfactory.crumbratio.platform.PlatformAiAdvisorRepository
 
-class AppContainer(
-    val appContext: Context,
-) {
+class AppContainer(val appContext: Context) {
     val database: CrumbRatioDatabase by lazy { CrumbRatioDatabase.getInstance(appContext) }
     val repository: CrumbRatioRepository by lazy { CrumbRatioRepository(database) }
     val journalRepository: BakeJournalRepository by lazy { BakeJournalRepository(database) }

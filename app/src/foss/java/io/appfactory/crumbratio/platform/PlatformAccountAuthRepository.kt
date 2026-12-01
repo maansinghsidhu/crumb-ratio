@@ -10,9 +10,7 @@ import kotlinx.coroutines.flow.asStateFlow
  * Zero-GMS, 100% FOSS local account repository for F-Droid and GitHub Releases.
  */
 @Suppress("UNUSED_PARAMETER")
-class PlatformAccountAuthRepository(
-    context: Context,
-) : AccountAuthRepository {
+class PlatformAccountAuthRepository(context: Context) : AccountAuthRepository {
     private val _accountState = MutableStateFlow<AccountState>(AccountState.SignedOut)
     override val accountState: StateFlow<AccountState> = _accountState.asStateFlow()
     override val isFirebaseConfigured: Boolean = false

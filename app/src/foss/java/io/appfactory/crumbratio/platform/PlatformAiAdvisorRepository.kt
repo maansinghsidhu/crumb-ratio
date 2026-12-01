@@ -10,9 +10,7 @@ import io.appfactory.crumbratio.domain.model.CrumbDiagnosticRequest
  * Zero Firebase, GMS, or network calls.
  */
 @Suppress("UNUSED_PARAMETER")
-class PlatformAiAdvisorRepository(
-    context: Context,
-) : AiAdvisorRepository {
+class PlatformAiAdvisorRepository(context: Context) : AiAdvisorRepository {
     override val backendLabel: String = "Offline Artisan Heuristic Engine (FOSS)"
     override val isCloudAiConfigured: Boolean = false
 

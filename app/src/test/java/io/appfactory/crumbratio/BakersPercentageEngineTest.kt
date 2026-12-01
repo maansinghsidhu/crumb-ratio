@@ -56,11 +56,11 @@ class BakersPercentageEngineTest {
                 category = FormulaCategory.SOURDOUGH,
                 description = "Test normalization",
                 flours =
-                    listOf(
-                        FlourIngredient("1", "Bread", FlourType.BREAD, 60.0),
-                        FlourIngredient("2", "Whole Wheat", FlourType.WHOLE_WHEAT, 30.0),
-                        FlourIngredient("3", "Rye", FlourType.RYE, 30.0),
-                    ),
+                listOf(
+                    FlourIngredient("1", "Bread", FlourType.BREAD, 60.0),
+                    FlourIngredient("2", "Whole Wheat", FlourType.WHOLE_WHEAT, 30.0),
+                    FlourIngredient("3", "Rye", FlourType.RYE, 30.0),
+                ),
                 waterPercent = 76.0,
                 preferment = PrefermentSpec(PrefermentType.LEVAIN, 15.0, 100.0),
             )
@@ -106,11 +106,11 @@ class BakersPercentageEngineTest {
             BakersPercentageEngine.calculate(
                 formula = boule,
                 request =
-                    ScaleRequest(
-                        ScalingMode.PAN_BANNETON,
-                        loafCount = 4,
-                        panPreset = PanPreset.PIZZA_12_NEAPOLITAN,
-                    ),
+                ScaleRequest(
+                    ScalingMode.PAN_BANNETON,
+                    loafCount = 4,
+                    panPreset = PanPreset.PIZZA_12_NEAPOLITAN,
+                ),
             )
         assertEquals(1040.0, byPizzaPan.totalDoughWeightG, 0.1)
         assertEquals(260.0, byPizzaPan.weightPerLoafG, 0.1)
@@ -166,10 +166,10 @@ class BakersPercentageEngineTest {
                 preferment = PrefermentSpec(PrefermentType.LEVAIN, 10.0, 100.0),
                 saltPercent = 2.0,
                 inclusions =
-                    listOf(
-                        InclusionIngredient("i1", "Cheddar Cubes", 16.0),
-                        InclusionIngredient("i2", "Jalapenos", 8.0),
-                    ),
+                listOf(
+                    InclusionIngredient("i1", "Cheddar Cubes", 16.0),
+                    InclusionIngredient("i2", "Jalapenos", 8.0),
+                ),
             )
 
         val result = BakersPercentageEngine.calculate(jalapenoCheddar, ScaleRequest(ScalingMode.TOTAL_WEIGHT, 990.0))

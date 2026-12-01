@@ -69,11 +69,7 @@ import io.appfactory.crumbratio.ui.theme.MonoMetricStyle
 import kotlinx.coroutines.delay
 
 @Composable
-fun BakeToolsScreen(
-    state: CrumbRatioUiState,
-    onAction: (CrumbAction) -> Unit,
-    modifier: Modifier = Modifier,
-) {
+fun BakeToolsScreen(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit, modifier: Modifier = Modifier) {
     Column(modifier = modifier.fillMaxSize().testTag("bake_tools_screen")) {
         SingleChoiceSegmentedButtonRow(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
@@ -105,10 +101,7 @@ fun BakeToolsScreen(
 }
 
 @Composable
-private fun DdtCalculatorSection(
-    state: CrumbRatioUiState,
-    onAction: (CrumbAction) -> Unit,
-) {
+private fun DdtCalculatorSection(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit) {
     LazyColumn(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -172,10 +165,7 @@ private fun DdtResultCard(state: CrumbRatioUiState) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun DdtInputsCard(
-    state: CrumbRatioUiState,
-    onAction: (CrumbAction) -> Unit,
-) {
+private fun DdtInputsCard(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit) {
     val useC = state.preferences.useCelsius
     HearthCard {
         EditorialSectionHeader(
@@ -232,10 +222,7 @@ private fun DdtInputsCard(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun DdtStarterAndFrictionSection(
-    state: CrumbRatioUiState,
-    onAction: (CrumbAction) -> Unit,
-) {
+private fun DdtStarterAndFrictionSection(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit) {
     val useC = state.preferences.useCelsius
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -292,10 +279,7 @@ private fun DdtStarterAndFrictionSection(
 }
 
 @Composable
-private fun FoldTimerSection(
-    state: CrumbRatioUiState,
-    onAction: (CrumbAction) -> Unit,
-) {
+private fun FoldTimerSection(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit) {
     var nowMs by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(state.activeBake?.id, state.activeBake?.isPaused) {
         while (state.activeBake != null && !state.activeBake.isPaused) {
@@ -328,10 +312,7 @@ private fun FoldTimerSection(
 }
 
 @Composable
-private fun EmptyFoldTimerCard(
-    formulaName: String,
-    onStart: () -> Unit,
-) {
+private fun EmptyFoldTimerCard(formulaName: String, onStart: () -> Unit) {
     HearthCard {
         EditorialSectionHeader(
             title = "Bulk Fermentation & Fold Timer",
@@ -349,11 +330,7 @@ private fun EmptyFoldTimerCard(
 }
 
 @Composable
-private fun ActiveFoldTimerCard(
-    session: ActiveBakeSession,
-    nowMs: Long,
-    onAction: (CrumbAction) -> Unit,
-) {
+private fun ActiveFoldTimerCard(session: ActiveBakeSession, nowMs: Long, onAction: (CrumbAction) -> Unit) {
     val activeStage = session.stages.getOrNull(session.currentStageIndex)
     val remainingSec =
         if (session.isPaused) {
@@ -410,10 +387,7 @@ private fun ActiveFoldTimerCard(
 }
 
 @Composable
-private fun ActiveFoldActionButtons(
-    isPaused: Boolean,
-    onAction: (CrumbAction) -> Unit,
-) {
+private fun ActiveFoldActionButtons(isPaused: Boolean, onAction: (CrumbAction) -> Unit) {
     val haptic = LocalHapticFeedback.current
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -464,18 +438,18 @@ private fun StageRailCard(stages: List<BakeStage>) {
             ) {
                 Icon(
                     imageVector =
-                        when (stage.status) {
-                            BakeStageStatus.DONE -> Icons.Rounded.CheckCircle
-                            BakeStageStatus.ACTIVE -> Icons.Rounded.Schedule
-                            BakeStageStatus.PENDING -> Icons.Rounded.RadioButtonUnchecked
-                        },
+                    when (stage.status) {
+                        BakeStageStatus.DONE -> Icons.Rounded.CheckCircle
+                        BakeStageStatus.ACTIVE -> Icons.Rounded.Schedule
+                        BakeStageStatus.PENDING -> Icons.Rounded.RadioButtonUnchecked
+                    },
                     contentDescription = stage.status.name,
                     tint =
-                        when (stage.status) {
-                            BakeStageStatus.DONE -> MaterialTheme.colorScheme.tertiary
-                            BakeStageStatus.ACTIVE -> MaterialTheme.colorScheme.primary
-                            BakeStageStatus.PENDING -> MaterialTheme.colorScheme.outline
-                        },
+                    when (stage.status) {
+                        BakeStageStatus.DONE -> MaterialTheme.colorScheme.tertiary
+                        BakeStageStatus.ACTIVE -> MaterialTheme.colorScheme.primary
+                        BakeStageStatus.PENDING -> MaterialTheme.colorScheme.outline
+                    },
                 )
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
@@ -504,10 +478,7 @@ private fun StageRailCard(stages: List<BakeStage>) {
 }
 
 @Composable
-private fun ReverseScheduleSection(
-    state: CrumbRatioUiState,
-    onAction: (CrumbAction) -> Unit,
-) {
+private fun ReverseScheduleSection(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit) {
     LazyColumn(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -518,8 +489,8 @@ private fun ReverseScheduleSection(
                 ProPreviewGateCard(
                     featureTitle = "Reverse-Time Bake Planner & Fermentation Kinetics",
                     featureSummary =
-                        "Pick when you want warm bread out of the oven (e.g. 8:00 AM) to auto-compute " +
-                            "starter feed, autolyse, folds, cold retard, and fermentation rate.",
+                    "Pick when you want warm bread out of the oven (e.g. 8:00 AM) to auto-compute " +
+                        "starter feed, autolyse, folds, cold retard, and fermentation rate.",
                     onUnlockProPreview = { onAction(CrumbAction.SetPreviewTier(AppTier.PRO)) },
                 )
             }
@@ -532,10 +503,7 @@ private fun ReverseScheduleSection(
 }
 
 @Composable
-private fun ReverseInputsCard(
-    state: CrumbRatioUiState,
-    onAction: (CrumbAction) -> Unit,
-) {
+private fun ReverseInputsCard(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit) {
     val lead = state.reversePlan.totalLeadHours
     val bulkH = state.fermentationEstimate.estimatedBulkHours
     val outLabel = "%02d:%02d".format(state.reverseInput.ovenOutHour, state.reverseInput.ovenOutMinute)
@@ -645,10 +613,7 @@ private fun ReverseTimelineCard(state: CrumbRatioUiState) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun StarterTrackerCard(
-    state: CrumbRatioUiState,
-    onAction: (CrumbAction) -> Unit,
-) {
+private fun StarterTrackerCard(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit) {
     var selectedFeedRatio by remember { mutableStateOf(state.reverseInput.starterRatio) }
     val flourG = 25 * selectedFeedRatio.flourParts
     val waterG = 25 * selectedFeedRatio.waterParts

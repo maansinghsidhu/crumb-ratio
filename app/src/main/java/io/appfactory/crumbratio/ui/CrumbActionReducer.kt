@@ -21,45 +21,38 @@ internal object CrumbActionReducer {
             BakersPercentageEngine.calculate(
                 formula = state.activeFormula,
                 request =
-                    ScaleRequest(
-                        scalingMode = state.scalingMode,
-                        targetTotalWeightG = state.targetTotalWeightG,
-                        loafCount = state.loafCount,
-                        weightPerLoafG = state.weightPerLoafG,
-                        panPreset = state.selectedPanPreset,
-                    ),
+                ScaleRequest(
+                    scalingMode = state.scalingMode,
+                    targetTotalWeightG = state.targetTotalWeightG,
+                    loafCount = state.loafCount,
+                    weightPerLoafG = state.weightPerLoafG,
+                    panPreset = state.selectedPanPreset,
+                ),
             )
         return state.copy(breakdown = breakdown)
     }
 
-    fun reduceScaling(
-        state: CrumbRatioUiState,
-        action: CrumbAction,
-    ): CrumbRatioUiState =
-        when (action) {
-            is CrumbAction.SetScalingMode -> recalculate(state.copy(scalingMode = action.mode))
-            is CrumbAction.AdjustTotalWeight -> {
-                val nextWeight = (state.targetTotalWeightG + action.deltaG).coerceIn(200.0, 20000.0)
-                recalculate(state.copy(targetTotalWeightG = nextWeight))
-            }
-            is CrumbAction.SetTotalWeight -> {
-                recalculate(state.copy(targetTotalWeightG = action.weightG.coerceIn(200.0, 20000.0)))
-            }
-            is CrumbAction.AdjustLoafCount -> {
-                recalculate(state.copy(loafCount = (state.loafCount + action.delta).coerceIn(1, 24)))
-            }
-            is CrumbAction.AdjustWeightPerLoaf -> {
-                val nextPer = (state.weightPerLoafG + action.deltaG).coerceIn(100.0, 3000.0)
-                recalculate(state.copy(weightPerLoafG = nextPer))
-            }
-            is CrumbAction.SelectPanPreset -> recalculate(state.copy(selectedPanPreset = action.preset))
-            else -> reduceFormulaComposition(state, action)
+    fun reduceScaling(state: CrumbRatioUiState, action: CrumbAction): CrumbRatioUiState = when (action) {
+        is CrumbAction.SetScalingMode -> recalculate(state.copy(scalingMode = action.mode))
+        is CrumbAction.AdjustTotalWeight -> {
+            val nextWeight = (state.targetTotalWeightG + action.deltaG).coerceIn(200.0, 20000.0)
+            recalculate(state.copy(targetTotalWeightG = nextWeight))
         }
+        is CrumbAction.SetTotalWeight -> {
+            recalculate(state.copy(targetTotalWeightG = action.weightG.coerceIn(200.0, 20000.0)))
+        }
+        is CrumbAction.AdjustLoafCount -> {
+            recalculate(state.copy(loafCount = (state.loafCount + action.delta).coerceIn(1, 24)))
+        }
+        is CrumbAction.AdjustWeightPerLoaf -> {
+            val nextPer = (state.weightPerLoafG + action.deltaG).coerceIn(100.0, 3000.0)
+            recalculate(state.copy(weightPerLoafG = nextPer))
+        }
+        is CrumbAction.SelectPanPreset -> recalculate(state.copy(selectedPanPreset = action.preset))
+        else -> reduceFormulaComposition(state, action)
+    }
 
-    private fun reduceFormulaComposition(
-        state: CrumbRatioUiState,
-        action: CrumbAction,
-    ): CrumbRatioUiState {
+    private fun reduceFormulaComposition(state: CrumbRatioUiState, action: CrumbAction): CrumbRatioUiState {
         val updated: BreadFormula =
             when (action) {
                 is CrumbAction.AdjustHydration ->
@@ -74,11 +67,11 @@ internal object CrumbActionReducer {
                     val share = if (action.type == PrefermentType.NONE) 0.0 else 12.0
                     state.activeFormula.copy(
                         preferment =
-                            state.activeFormula.preferment.copy(
-                                type = action.type,
-                                flourPercentOfTotal = share,
-                                hydrationPercent = action.type.defaultHydrationPercent,
-                            ),
+                        state.activeFormula.preferment.copy(
+                            type = action.type,
+                            flourPercentOfTotal = share,
+                            hydrationPercent = action.type.defaultHydrationPercent,
+                        ),
                     )
                 }
                 is CrumbAction.AdjustPrefermentPercent -> {
@@ -111,10 +104,7 @@ internal object CrumbActionReducer {
         return recalculate(state.copy(activeFormula = updated))
     }
 
-    private fun reduceFlourShare(
-        formula: BreadFormula,
-        action: CrumbAction.AdjustFlourShare,
-    ): BreadFormula {
+    private fun reduceFlourShare(formula: BreadFormula, action: CrumbAction.AdjustFlourShare): BreadFormula {
         val updated =
             formula.flours.map { flour ->
                 if (flour.id == action.flourId) {
@@ -126,47 +116,40 @@ internal object CrumbActionReducer {
         return formula.copy(flours = updated)
     }
 
-    fun reduceBakeMath(
-        state: CrumbRatioUiState,
-        action: CrumbAction,
-    ): CrumbRatioUiState =
-        when (action) {
-            is CrumbAction.UpdateDdt -> {
-                val next = action.transform(state.ddtInput)
-                state.copy(ddtInput = next, ddtResult = DdtCalculatorEngine.calculate(next))
-            }
-            is CrumbAction.ApplyMixerPreset -> {
-                val next = state.ddtInput.copy(frictionFactorC = action.preset.frictionC)
-                state.copy(ddtInput = next, ddtResult = DdtCalculatorEngine.calculate(next))
-            }
-            is CrumbAction.UpdateReverseSchedule -> {
-                val next = action.transform(state.reverseInput)
-                val plan = FermentationScheduleEngine.computeReverseSchedule(next)
-                val est =
-                    FermentationScheduleEngine.estimateFermentationRate(
-                        ambientTempC = next.ambientTempC,
-                        inoculationPercent = next.inoculationPercent,
-                        starterRatio = next.starterRatio,
-                    )
-                state.copy(reverseInput = next, reversePlan = plan, fermentationEstimate = est)
-            }
-            is CrumbAction.SetSearchQuery -> state.copy(formulaSearchQuery = action.query)
-            is CrumbAction.SetCategoryFilter -> state.copy(selectedCategory = action.category)
-            is CrumbAction.SetCompareFormulas ->
-                state.copy(compareFormulaIdA = action.idA, compareFormulaIdB = action.idB)
-            is CrumbAction.SelectSymptom -> state.copy(selectedSymptom = action.symptom)
-            is CrumbAction.AdjustDiagnosticBulkHours -> {
-                val raw = (state.diagnosticBulkHours + action.deltaHours).coerceIn(1.0, 18.0)
-                state.copy(diagnosticBulkHours = BakersPercentageEngine.round1(raw))
-            }
-            is CrumbAction.SetDiagnosticNotes -> state.copy(diagnosticNotes = action.notes)
-            else -> state
+    fun reduceBakeMath(state: CrumbRatioUiState, action: CrumbAction): CrumbRatioUiState = when (action) {
+        is CrumbAction.UpdateDdt -> {
+            val next = action.transform(state.ddtInput)
+            state.copy(ddtInput = next, ddtResult = DdtCalculatorEngine.calculate(next))
         }
+        is CrumbAction.ApplyMixerPreset -> {
+            val next = state.ddtInput.copy(frictionFactorC = action.preset.frictionC)
+            state.copy(ddtInput = next, ddtResult = DdtCalculatorEngine.calculate(next))
+        }
+        is CrumbAction.UpdateReverseSchedule -> {
+            val next = action.transform(state.reverseInput)
+            val plan = FermentationScheduleEngine.computeReverseSchedule(next)
+            val est =
+                FermentationScheduleEngine.estimateFermentationRate(
+                    ambientTempC = next.ambientTempC,
+                    inoculationPercent = next.inoculationPercent,
+                    starterRatio = next.starterRatio,
+                )
+            state.copy(reverseInput = next, reversePlan = plan, fermentationEstimate = est)
+        }
+        is CrumbAction.SetSearchQuery -> state.copy(formulaSearchQuery = action.query)
+        is CrumbAction.SetCategoryFilter -> state.copy(selectedCategory = action.category)
+        is CrumbAction.SetCompareFormulas ->
+            state.copy(compareFormulaIdA = action.idA, compareFormulaIdB = action.idB)
+        is CrumbAction.SelectSymptom -> state.copy(selectedSymptom = action.symptom)
+        is CrumbAction.AdjustDiagnosticBulkHours -> {
+            val raw = (state.diagnosticBulkHours + action.deltaHours).coerceIn(1.0, 18.0)
+            state.copy(diagnosticBulkHours = BakersPercentageEngine.round1(raw))
+        }
+        is CrumbAction.SetDiagnosticNotes -> state.copy(diagnosticNotes = action.notes)
+        else -> state
+    }
 
-    fun buildCustomFormula(
-        state: CrumbRatioUiState,
-        action: CrumbAction.SaveCustomFormula,
-    ): BreadFormula {
+    fun buildCustomFormula(state: CrumbRatioUiState, action: CrumbAction.SaveCustomFormula): BreadFormula {
         val base = state.activeFormula
         return base.copy(
             id = "custom-${UUID.randomUUID().toString().take(8)}",
@@ -181,10 +164,7 @@ internal object CrumbActionReducer {
         )
     }
 
-    fun buildJournalEntry(
-        state: CrumbRatioUiState,
-        action: CrumbAction.AddJournalEntry,
-    ): BakeJournalEntry =
+    fun buildJournalEntry(state: CrumbRatioUiState, action: CrumbAction.AddJournalEntry): BakeJournalEntry =
         BakeJournalEntry(
             id = "journal-${UUID.randomUUID().toString().take(8)}",
             formulaId = state.activeFormula.id,

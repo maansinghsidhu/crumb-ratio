@@ -21,17 +21,14 @@ object RecipePackCodec {
             encodeDefaults = true
         }
 
-    fun encodePack(
-        formulas: List<BreadFormula>,
-        exportedAtMs: Long,
-    ): String = json.encodeToString(CrumbRecipePack(exportedAtMs = exportedAtMs, formulas = formulas))
+    fun encodePack(formulas: List<BreadFormula>, exportedAtMs: Long): String =
+        json.encodeToString(CrumbRecipePack(exportedAtMs = exportedAtMs, formulas = formulas))
 
-    fun decodePack(rawJson: String): Result<CrumbRecipePack> =
-        runCatching {
-            val pack = json.decodeFromString<CrumbRecipePack>(rawJson.trim())
-            require(pack.formulas.isNotEmpty()) { "Recipe pack contains no formulas." }
-            pack
-        }
+    fun decodePack(rawJson: String): Result<CrumbRecipePack> = runCatching {
+        val pack = json.decodeFromString<CrumbRecipePack>(rawJson.trim())
+        require(pack.formulas.isNotEmpty()) { "Recipe pack contains no formulas." }
+        pack
+    }
 
     fun encodeFormula(formula: BreadFormula): String = json.encodeToString(formula)
 

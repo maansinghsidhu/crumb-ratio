@@ -16,9 +16,7 @@ import kotlinx.coroutines.withContext
  * Compiles cleanly without `google-services.json` and automatically falls back to the
  * deterministic [CrumbHeuristicAdvisorEngine] when Firebase is unprovisioned or offline.
  */
-class PlatformAiAdvisorRepository(
-    private val context: Context,
-) : AiAdvisorRepository {
+class PlatformAiAdvisorRepository(private val context: Context) : AiAdvisorRepository {
     override val isCloudAiConfigured: Boolean
         get() = runCatching { FirebaseApp.getApps(context).isNotEmpty() }.getOrDefault(false)
 
@@ -78,10 +76,7 @@ class PlatformAiAdvisorRepository(
         NEXT: ... (semicolon-separated 2-3 next-bake adjustments)
         """.trimIndent()
 
-    private fun parseGeminiResponse(
-        request: CrumbDiagnosticRequest,
-        rawText: String,
-    ): CrumbDiagnosticReport {
+    private fun parseGeminiResponse(request: CrumbDiagnosticRequest, rawText: String): CrumbDiagnosticReport {
         val lines = rawText.lines().map { it.trim() }.filter { it.isNotEmpty() }
         val headline =
             lines

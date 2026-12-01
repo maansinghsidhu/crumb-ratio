@@ -107,10 +107,7 @@ object BakersPercentageEngine {
         )
     }
 
-    private fun computeWeights(
-        formula: BreadFormula,
-        clampedTotalG: Double,
-    ): ComputedWeights {
+    private fun computeWeights(formula: BreadFormula, clampedTotalG: Double): ComputedWeights {
         val inclusionsPct = formula.inclusions.sumOf { it.percentage.coerceAtLeast(0.0) }
         val waterPct = formula.waterPercent.coerceIn(35.0, 125.0)
         val saltPct = formula.saltPercent.coerceIn(0.0, 5.0)
@@ -192,11 +189,7 @@ object BakersPercentageEngine {
         return rows
     }
 
-    private fun appendEnrichments(
-        rows: MutableList<IngredientTableRow>,
-        formula: BreadFormula,
-        w: ComputedWeights,
-    ) {
+    private fun appendEnrichments(rows: MutableList<IngredientTableRow>, formula: BreadFormula, w: ComputedWeights) {
         if (w.saltG > 0.0) {
             rows += IngredientTableRow("Fine Sea Salt", "Seasoning", round1(w.saltG), round1(formula.saltPercent))
         }

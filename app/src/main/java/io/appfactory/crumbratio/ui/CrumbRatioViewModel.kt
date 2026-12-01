@@ -20,9 +20,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.util.UUID
 
-class CrumbRatioViewModel(
-    private val container: AppContainer,
-) : ViewModel() {
+class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
     private val _uiState =
         MutableStateFlow(
             CrumbRatioUiState(
@@ -277,10 +275,7 @@ class CrumbRatioViewModel(
         }
     }
 
-    fun exportCard(
-        context: Context,
-        format: String,
-    ) {
+    fun exportCard(context: Context, format: String) {
         val state = _uiState.value
         viewModelScope.launch {
             runCatching {
@@ -328,19 +323,13 @@ class CrumbRatioViewModel(
         }
     }
 
-    class Factory(
-        private val container: AppContainer,
-    ) : ViewModelProvider.Factory {
+    class Factory(private val container: AppContainer) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T = CrumbRatioViewModel(container) as T
     }
 }
 
-private suspend fun applySettingsAction(
-    container: AppContainer,
-    action: CrumbAction,
-    onStatus: (String) -> Unit,
-) {
+private suspend fun applySettingsAction(container: AppContainer, action: CrumbAction, onStatus: (String) -> Unit) {
     when (action) {
         is CrumbAction.SetPreviewTier -> {
             container.entitlementRepository.setPreviewTier(action.tier)

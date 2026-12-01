@@ -297,61 +297,70 @@ private fun ScalingControlsCard(
             }
         }
         Spacer(modifier = Modifier.height(10.dp))
-        when (state.scalingMode) {
-            ScalingMode.TOTAL_WEIGHT -> {
-                MetricStepperRow(
-                    label = "Target Total Dough",
-                    valueText = "${state.breakdown.totalDoughWeightG.toInt()} g",
-                    onDecrement = { onAction(CrumbAction.AdjustTotalWeight(-50.0)) },
-                    onIncrement = { onAction(CrumbAction.AdjustTotalWeight(50.0)) },
-                    decrementTag = "weight_decrement_btn",
-                    incrementTag = "weight_increment_btn",
-                    valueTag = "scaled_total_weight_value",
-                )
-            }
-            ScalingMode.LOAF_COUNT -> {
-                MetricStepperRow(
-                    label = "Loaf / Ball Count",
-                    valueText = "${state.loafCount}",
-                    onDecrement = { onAction(CrumbAction.AdjustLoafCount(-1)) },
-                    onIncrement = { onAction(CrumbAction.AdjustLoafCount(1)) },
-                    decrementTag = "loaf_count_dec",
-                    incrementTag = "loaf_count_inc",
-                    valueTag = "loaf_count_value",
-                )
-                Spacer(modifier = Modifier.height(6.dp))
-                MetricStepperRow(
-                    label = "Weight per Loaf",
-                    valueText = "${state.weightPerLoafG.toInt()} g",
-                    onDecrement = { onAction(CrumbAction.AdjustWeightPerLoaf(-50.0)) },
-                    onIncrement = { onAction(CrumbAction.AdjustWeightPerLoaf(50.0)) },
-                )
-            }
-            ScalingMode.PAN_BANNETON -> {
-                MetricStepperRow(
-                    label = "Number of Pans",
-                    valueText = "${state.loafCount}",
-                    onDecrement = { onAction(CrumbAction.AdjustLoafCount(-1)) },
-                    onIncrement = { onAction(CrumbAction.AdjustLoafCount(1)) },
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    PanPreset.entries.forEach { preset ->
-                        FilterChip(
-                            selected = state.selectedPanPreset == preset,
-                            onClick = { onAction(CrumbAction.SelectPanPreset(preset)) },
-                            label = {
-                                Text(
-                                    "${preset.label} (${preset.targetDoughG.toInt()}g)",
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            },
-                        )
-                    }
+        ScalingModeBody(state = state, onAction = onAction)
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ScalingModeBody(
+    state: CrumbRatioUiState,
+    onAction: (CrumbAction) -> Unit,
+) {
+    when (state.scalingMode) {
+        ScalingMode.TOTAL_WEIGHT -> {
+            MetricStepperRow(
+                label = "Target Total Dough",
+                valueText = "${state.breakdown.totalDoughWeightG.toInt()} g",
+                onDecrement = { onAction(CrumbAction.AdjustTotalWeight(-50.0)) },
+                onIncrement = { onAction(CrumbAction.AdjustTotalWeight(50.0)) },
+                decrementTag = "weight_decrement_btn",
+                incrementTag = "weight_increment_btn",
+                valueTag = "scaled_total_weight_value",
+            )
+        }
+        ScalingMode.LOAF_COUNT -> {
+            MetricStepperRow(
+                label = "Loaf / Ball Count",
+                valueText = "${state.loafCount}",
+                onDecrement = { onAction(CrumbAction.AdjustLoafCount(-1)) },
+                onIncrement = { onAction(CrumbAction.AdjustLoafCount(1)) },
+                decrementTag = "loaf_count_dec",
+                incrementTag = "loaf_count_inc",
+                valueTag = "loaf_count_value",
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            MetricStepperRow(
+                label = "Weight per Loaf",
+                valueText = "${state.weightPerLoafG.toInt()} g",
+                onDecrement = { onAction(CrumbAction.AdjustWeightPerLoaf(-50.0)) },
+                onIncrement = { onAction(CrumbAction.AdjustWeightPerLoaf(50.0)) },
+            )
+        }
+        ScalingMode.PAN_BANNETON -> {
+            MetricStepperRow(
+                label = "Number of Pans",
+                valueText = "${state.loafCount}",
+                onDecrement = { onAction(CrumbAction.AdjustLoafCount(-1)) },
+                onIncrement = { onAction(CrumbAction.AdjustLoafCount(1)) },
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                PanPreset.entries.forEach { preset ->
+                    FilterChip(
+                        selected = state.selectedPanPreset == preset,
+                        onClick = { onAction(CrumbAction.SelectPanPreset(preset)) },
+                        label = {
+                            Text(
+                                "${preset.label} (${preset.targetDoughG.toInt()}g)",
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
+                    )
                 }
             }
         }
@@ -413,39 +422,48 @@ private fun HydrationAndFlourCard(
             )
         }
         Spacer(modifier = Modifier.height(12.dp))
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
+        FlourBlendEditorSection(state = state, onAction = onAction, onAddFlourClick = onAddFlourClick)
+    }
+}
+
+@Composable
+private fun FlourBlendEditorSection(
+    state: CrumbRatioUiState,
+    onAction: (CrumbAction) -> Unit,
+    onAddFlourClick: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Text(
+            text = "Flour Blend (${state.activeFormula.flours.size})",
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+        OutlinedButton(
+            onClick = onAddFlourClick,
+            modifier = Modifier.sizeIn(minHeight = 40.dp),
         ) {
-            Text(
-                text = "Flour Blend (${state.activeFormula.flours.size})",
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-            OutlinedButton(
-                onClick = onAddFlourClick,
-                modifier = Modifier.sizeIn(minHeight = 40.dp),
-            ) {
-                Icon(Icons.Rounded.Add, contentDescription = null)
-                Text(" Add Flour", maxLines = 1)
-            }
+            Icon(Icons.Rounded.Add, contentDescription = null)
+            Text(" Add Flour", maxLines = 1)
         }
-        Spacer(modifier = Modifier.height(6.dp))
-        state.activeFormula.flours.forEach { flour ->
-            MetricStepperRow(
-                label = flour.name,
-                valueText = "${flour.percentage.toInt()}%",
-                onDecrement = {
-                    if (flour.percentage <= 5.0 && state.activeFormula.flours.size > 1) {
-                        onAction(CrumbAction.RemoveFlourFromBlend(flour.id))
-                    } else {
-                        onAction(CrumbAction.AdjustFlourShare(flour.id, -5.0))
-                    }
-                },
-                onIncrement = { onAction(CrumbAction.AdjustFlourShare(flour.id, 5.0)) },
-            )
-        }
+    }
+    Spacer(modifier = Modifier.height(6.dp))
+    state.activeFormula.flours.forEach { flour ->
+        MetricStepperRow(
+            label = flour.name,
+            valueText = "${flour.percentage.toInt()}%",
+            onDecrement = {
+                if (flour.percentage <= 5.0 && state.activeFormula.flours.size > 1) {
+                    onAction(CrumbAction.RemoveFlourFromBlend(flour.id))
+                } else {
+                    onAction(CrumbAction.AdjustFlourShare(flour.id, -5.0))
+                }
+            },
+            onIncrement = { onAction(CrumbAction.AdjustFlourShare(flour.id, 5.0)) },
+        )
     }
 }
 

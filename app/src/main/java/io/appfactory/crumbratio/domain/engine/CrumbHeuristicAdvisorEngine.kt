@@ -221,7 +221,7 @@ object CrumbHeuristicAdvisorEngine {
     ): CrumbDiagnosticReport =
         CrumbDiagnosticReport(
             engineSource = source,
-            headline = "Hydration Exceeds Flour Absorption ($hyd%)",
+            headline = "Hydration Exceeds Flour Absorption (${req.formulaName}, $hyd%)",
             rootCause =
                 "At $hyd% hydration ($wg% whole grain), flour protein may be saturated " +
                     "before gluten has fully organized.",

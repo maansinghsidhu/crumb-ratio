@@ -136,6 +136,8 @@ object FermentationScheduleEngine {
         return stages
     }
 
+    private data class ScheduleBlock(val title: String, val detail: String, val durationMinutes: Int)
+
     /**
      * Reverse-Time Bake Planner (PRO): works backward from desired oven-out clock time.
      */
@@ -147,68 +149,7 @@ object FermentationScheduleEngine {
                 starterRatio = input.starterRatio,
             )
         val bulkMinutes = (estimate.estimatedBulkHours * 60.0).roundToInt().coerceAtLeast(90)
-        val starterMinutes = (estimate.estimatedStarterPeakHours * 60.0).roundToInt().coerceAtLeast(120)
-        val coldRetardMinutes = input.coldRetardHours.coerceIn(0, 48) * 60
-        val foldCount = input.foldCount.coerceIn(0, 6)
-        val foldInterval = input.foldIntervalMinutes.coerceIn(15, 60)
-        val foldTotalMinutes = foldCount * foldInterval
-        val remainingBulkMinutes = (bulkMinutes - foldTotalMinutes).coerceAtLeast(30)
-
-        // Ordered forward blocks with durations
-        data class Block(val title: String, val detail: String, val durationMinutes: Int)
-
-        val blocks = mutableListOf<Block>()
-        blocks +=
-            Block(
-                title = "Feed Starter (${input.starterRatio.label})",
-                detail =
-                    "Build active levain (~${estimate.estimatedStarterPeakHours}h to peak " +
-                        "at ${round1(input.ambientTempC)}°C)",
-                durationMinutes = starterMinutes,
-            )
-        if (input.autolyseMinutes > 0) {
-            blocks +=
-                Block(
-                    title = "Autolyse Flour & Water",
-                    detail = "Hydrate flour blend before adding levain",
-                    durationMinutes = input.autolyseMinutes,
-                )
-        }
-        blocks +=
-            Block(
-                title = "Mix Levain & Salt",
-                detail = "Target DDT water temp & incorporate evenly",
-                durationMinutes = 20,
-            )
-        repeat(foldCount) { index ->
-            val n = index + 1
-            blocks +=
-                Block(
-                    title = if (n <= 2) "Stretch & Fold #$n" else "Coil Fold #$n",
-                    detail = "Strengthen dough structure (${foldInterval}m interval)",
-                    durationMinutes = foldInterval,
-                )
-        }
-        blocks +=
-            Block(
-                title = "Finish Bulk & Shape",
-                detail = "Wait for aerated dome, preshape & stitch into banneton",
-                durationMinutes = remainingBulkMinutes,
-            )
-        if (coldRetardMinutes > 0) {
-            blocks +=
-                Block(
-                    title = "Cold Retard (4°C Fridge)",
-                    detail = "Develop blistered crust & complex organic acids (${input.coldRetardHours}h)",
-                    durationMinutes = coldRetardMinutes,
-                )
-        }
-        blocks +=
-            Block(
-                title = "Preheat Dutch Oven & Bake",
-                detail = "Preheat 30m, score cold dough, bake covered + uncovered",
-                durationMinutes = input.preheatAndBakeMinutes.coerceIn(30, 120),
-            )
+        val blocks = buildReverseBlocks(input, estimate, bulkMinutes)
 
         val targetMinuteOnDay0 = input.ovenOutHour.coerceIn(0, 23) * 60 + input.ovenOutMinute.coerceIn(0, 59)
         val totalLeadMinutes = blocks.sumOf { it.durationMinutes }
@@ -247,6 +188,67 @@ object FermentationScheduleEngine {
             estimatedBulkMinutes = bulkMinutes,
             estimatedStarterPeakHours = estimate.estimatedStarterPeakHours,
         )
+    }
+
+    private fun buildReverseBlocks(
+        input: ReverseScheduleInput,
+        estimate: FermentationEstimate,
+        bulkMinutes: Int,
+    ): List<ScheduleBlock> {
+        val starterMinutes = (estimate.estimatedStarterPeakHours * 60.0).roundToInt().coerceAtLeast(120)
+        val coldRetardMinutes = input.coldRetardHours.coerceIn(0, 48) * 60
+        val foldCount = input.foldCount.coerceIn(0, 6)
+        val foldInterval = input.foldIntervalMinutes.coerceIn(15, 60)
+        val remainingBulkMinutes = (bulkMinutes - foldCount * foldInterval).coerceAtLeast(30)
+
+        val blocks = mutableListOf<ScheduleBlock>()
+        blocks +=
+            ScheduleBlock(
+                title = "Feed Starter (${input.starterRatio.label})",
+                detail =
+                    "Build active levain (~${estimate.estimatedStarterPeakHours}h to peak " +
+                        "at ${round1(input.ambientTempC)}°C)",
+                durationMinutes = starterMinutes,
+            )
+        if (input.autolyseMinutes > 0) {
+            blocks +=
+                ScheduleBlock(
+                    title = "Autolyse Flour & Water",
+                    detail = "Hydrate flour blend before adding levain",
+                    durationMinutes = input.autolyseMinutes,
+                )
+        }
+        blocks += ScheduleBlock("Mix Levain & Salt", "Target DDT water temp & incorporate evenly", 20)
+        repeat(foldCount) { index ->
+            val n = index + 1
+            blocks +=
+                ScheduleBlock(
+                    title = if (n <= 2) "Stretch & Fold #$n" else "Coil Fold #$n",
+                    detail = "Strengthen dough structure (${foldInterval}m interval)",
+                    durationMinutes = foldInterval,
+                )
+        }
+        blocks +=
+            ScheduleBlock(
+                title = "Finish Bulk & Shape",
+                detail = "Wait for aerated dome, preshape & stitch into banneton",
+                durationMinutes = remainingBulkMinutes,
+            )
+        if (coldRetardMinutes > 0) {
+            blocks +=
+                ScheduleBlock(
+                    title = "Cold Retard (4°C Fridge)",
+                    detail = "Develop blistered crust & complex organic acids (${input.coldRetardHours}h)",
+                    durationMinutes = coldRetardMinutes,
+                )
+        }
+        blocks +=
+            ScheduleBlock(
+                title = "Preheat Dutch Oven & Bake",
+                detail = "Preheat 30m, score cold dough, bake covered + uncovered",
+                durationMinutes = input.preheatAndBakeMinutes.coerceIn(30, 120),
+            )
+        return blocks
     }
 
     fun formatStepTime(step: ReverseScheduleStep): String {

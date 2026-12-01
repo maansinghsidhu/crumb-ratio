@@ -226,57 +226,67 @@ private fun DdtInputsCard(
             },
         )
         Spacer(modifier = Modifier.height(8.dp))
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Text("Include Levain / Starter", style = MaterialTheme.typography.bodyMedium)
-            Switch(
-                checked = state.ddtInput.includeStarter,
-                onCheckedChange = { checked ->
-                    onAction(CrumbAction.UpdateDdt { it.copy(includeStarter = checked) })
-                },
-            )
-        }
-        if (state.ddtInput.includeStarter) {
-            MetricStepperRow(
-                label = "Starter / Levain Temp",
-                valueText = DdtCalculatorEngine.formatTemp(state.ddtInput.starterTempC, useC),
-                onDecrement = {
-                    onAction(
-                        CrumbAction.UpdateDdt {
-                            it.copy(starterTempC = (it.starterTempC - 1.0).coerceIn(4.0, 35.0))
-                        },
-                    )
-                },
-                onIncrement = {
-                    onAction(
-                        CrumbAction.UpdateDdt {
-                            it.copy(starterTempC = (it.starterTempC + 1.0).coerceIn(4.0, 35.0))
-                        },
-                    )
-                },
-            )
-        }
-        Spacer(modifier = Modifier.height(10.dp))
-        Text(
-            text = "Mixer Friction Factor (+${state.ddtInput.frictionFactorC}°C)",
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        DdtStarterAndFrictionSection(state = state, onAction = onAction)
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun DdtStarterAndFrictionSection(
+    state: CrumbRatioUiState,
+    onAction: (CrumbAction) -> Unit,
+) {
+    val useC = state.preferences.useCelsius
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Text("Include Levain / Starter", style = MaterialTheme.typography.bodyMedium)
+        Switch(
+            checked = state.ddtInput.includeStarter,
+            onCheckedChange = { checked ->
+                onAction(CrumbAction.UpdateDdt { it.copy(includeStarter = checked) })
+            },
         )
-        Spacer(modifier = Modifier.height(6.dp))
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            MixerFrictionPreset.entries.forEach { preset ->
-                FilterChip(
-                    selected = state.ddtInput.frictionFactorC == preset.frictionC,
-                    onClick = { onAction(CrumbAction.ApplyMixerPreset(preset)) },
-                    label = { Text(preset.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+    }
+    if (state.ddtInput.includeStarter) {
+        MetricStepperRow(
+            label = "Starter / Levain Temp",
+            valueText = DdtCalculatorEngine.formatTemp(state.ddtInput.starterTempC, useC),
+            onDecrement = {
+                onAction(
+                    CrumbAction.UpdateDdt {
+                        it.copy(starterTempC = (it.starterTempC - 1.0).coerceIn(4.0, 35.0))
+                    },
                 )
-            }
+            },
+            onIncrement = {
+                onAction(
+                    CrumbAction.UpdateDdt {
+                        it.copy(starterTempC = (it.starterTempC + 1.0).coerceIn(4.0, 35.0))
+                    },
+                )
+            },
+        )
+    }
+    Spacer(modifier = Modifier.height(10.dp))
+    Text(
+        text = "Mixer Friction Factor (+${state.ddtInput.frictionFactorC}°C)",
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    Spacer(modifier = Modifier.height(6.dp))
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        MixerFrictionPreset.entries.forEach { preset ->
+            FilterChip(
+                selected = state.ddtInput.frictionFactorC == preset.frictionC,
+                onClick = { onAction(CrumbAction.ApplyMixerPreset(preset)) },
+                label = { Text(preset.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            )
         }
     }
 }
@@ -341,7 +351,6 @@ private fun ActiveFoldTimerCard(
     nowMs: Long,
     onAction: (CrumbAction) -> Unit,
 ) {
-    val haptic = LocalHapticFeedback.current
     val activeStage = session.stages.getOrNull(session.currentStageIndex)
     val remainingSec =
         if (session.isPaused) {
@@ -384,40 +393,7 @@ private fun ActiveFoldTimerCard(
                 )
             }
             Spacer(modifier = Modifier.height(12.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Button(
-                    onClick = {
-                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                        onAction(CrumbAction.MarkFoldDone)
-                    },
-                    modifier = Modifier.weight(1f).sizeIn(minHeight = 48.dp).testTag("mark_fold_done_btn"),
-                ) {
-                    Text("Mark Fold Done", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-                OutlinedButton(
-                    onClick = { onAction(CrumbAction.SnoozeFold15Min) },
-                    modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("snooze_15_min_btn"),
-                ) {
-                    Text("+15m", maxLines = 1)
-                }
-            }
-            Spacer(modifier = Modifier.height(6.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                TextButton(onClick = { onAction(CrumbAction.TogglePauseBake) }) {
-                    val icon = if (session.isPaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause
-                    Icon(imageVector = icon, contentDescription = null)
-                    Text(if (session.isPaused) " Resume" else " Pause")
-                }
-                TextButton(onClick = { onAction(CrumbAction.ClearActiveBake) }) {
-                    Text("End Bake", color = MaterialTheme.colorScheme.error)
-                }
-            }
+            ActiveFoldActionButtons(isPaused = session.isPaused, onAction = onAction)
         } else {
             Spacer(modifier = Modifier.height(10.dp))
             Button(
@@ -426,6 +402,48 @@ private fun ActiveFoldTimerCard(
             ) {
                 Text("Finish & Clear Active Bake")
             }
+        }
+    }
+}
+
+@Composable
+private fun ActiveFoldActionButtons(
+    isPaused: Boolean,
+    onAction: (CrumbAction) -> Unit,
+) {
+    val haptic = LocalHapticFeedback.current
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Button(
+            onClick = {
+                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                onAction(CrumbAction.MarkFoldDone)
+            },
+            modifier = Modifier.weight(1f).sizeIn(minHeight = 48.dp).testTag("mark_fold_done_btn"),
+        ) {
+            Text("Mark Fold Done", maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        OutlinedButton(
+            onClick = { onAction(CrumbAction.SnoozeFold15Min) },
+            modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("snooze_15_min_btn"),
+        ) {
+            Text("+15m", maxLines = 1)
+        }
+    }
+    Spacer(modifier = Modifier.height(6.dp))
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        TextButton(onClick = { onAction(CrumbAction.TogglePauseBake) }) {
+            val icon = if (isPaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause
+            Icon(imageVector = icon, contentDescription = null)
+            Text(if (isPaused) " Resume" else " Pause")
+        }
+        TextButton(onClick = { onAction(CrumbAction.ClearActiveBake) }) {
+            Text("End Bake", color = MaterialTheme.colorScheme.error)
         }
     }
 }

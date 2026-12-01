@@ -3,6 +3,7 @@ package io.appfactory.crumbratio
 import android.content.Context
 import io.appfactory.crumbratio.data.local.CrumbRatioDatabase
 import io.appfactory.crumbratio.data.preferences.UserPreferencesRepository
+import io.appfactory.crumbratio.data.repository.BakeJournalRepository
 import io.appfactory.crumbratio.data.repository.CrumbRatioRepository
 import io.appfactory.crumbratio.platform.AccountAuthRepository
 import io.appfactory.crumbratio.platform.AiAdvisorRepository
@@ -16,6 +17,7 @@ class AppContainer(
 ) {
     val database: CrumbRatioDatabase by lazy { CrumbRatioDatabase.getInstance(appContext) }
     val repository: CrumbRatioRepository by lazy { CrumbRatioRepository(database) }
+    val journalRepository: BakeJournalRepository by lazy { BakeJournalRepository(database) }
     val preferencesRepository: UserPreferencesRepository by lazy { UserPreferencesRepository(appContext) }
     val entitlementRepository: EntitlementRepository by lazy { LocalPreviewEntitlementRepository(appContext) }
     val accountAuthRepository: AccountAuthRepository by lazy { PlatformAccountAuthRepository(appContext) }

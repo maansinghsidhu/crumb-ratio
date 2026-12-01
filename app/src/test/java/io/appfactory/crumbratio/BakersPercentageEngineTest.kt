@@ -2,6 +2,7 @@ package io.appfactory.crumbratio
 
 import io.appfactory.crumbratio.domain.catalog.BundledFormulasCatalog
 import io.appfactory.crumbratio.domain.engine.BakersPercentageEngine
+import io.appfactory.crumbratio.domain.engine.ScaleRequest
 import io.appfactory.crumbratio.domain.model.BreadFormula
 import io.appfactory.crumbratio.domain.model.FlourIngredient
 import io.appfactory.crumbratio.domain.model.FlourType
@@ -19,7 +20,7 @@ class BakersPercentageEngineTest {
     @Test
     fun multiFlourBlendAndLevainDecomposesTrueHydration() {
         val boule = BundledFormulasCatalog.all().first { it.id == "country-sourdough-boule" }
-        val result = BakersPercentageEngine.calculate(boule, ScalingMode.TOTAL_WEIGHT, 900.0)
+        val result = BakersPercentageEngine.calculate(boule, ScaleRequest(ScalingMode.TOTAL_WEIGHT, 900.0))
 
         val flourShareSum = result.flourSlices.sumOf { it.sharePercent }
         assertEquals(100.0, flourShareSum, 0.2)
@@ -35,7 +36,7 @@ class BakersPercentageEngineTest {
     @Test
     fun stiffBigaPrefermentUses55PercentHydrationAndPreservesTotalWater() {
         val ciabatta = BundledFormulasCatalog.all().first { it.id == "ciabatta-biga-82" }
-        val result = BakersPercentageEngine.calculate(ciabatta, ScalingMode.TOTAL_WEIGHT, 1000.0)
+        val result = BakersPercentageEngine.calculate(ciabatta, ScaleRequest(ScalingMode.TOTAL_WEIGHT, 1000.0))
 
         assertEquals(82.0, result.trueHydrationPercent, 0.1)
         assertEquals(100.0, result.flourSlices.sumOf { it.sharePercent }, 0.2)
@@ -79,9 +80,7 @@ class BakersPercentageEngineTest {
         val byTotal =
             BakersPercentageEngine.calculate(
                 formula = boule,
-                scalingMode = ScalingMode.TOTAL_WEIGHT,
-                targetTotalWeightG = 1800.0,
-                loafCount = 2,
+                request = ScaleRequest(ScalingMode.TOTAL_WEIGHT, targetTotalWeightG = 1800.0, loafCount = 2),
             )
         assertEquals(1800.0, byTotal.totalDoughWeightG, 0.1)
         assertEquals(900.0, byTotal.weightPerLoafG, 0.1)
@@ -89,9 +88,7 @@ class BakersPercentageEngineTest {
         val byCount =
             BakersPercentageEngine.calculate(
                 formula = boule,
-                scalingMode = ScalingMode.LOAF_COUNT,
-                loafCount = 3,
-                weightPerLoafG = 350.0,
+                request = ScaleRequest(ScalingMode.LOAF_COUNT, loafCount = 3, weightPerLoafG = 350.0),
             )
         assertEquals(1050.0, byCount.totalDoughWeightG, 0.1)
         assertEquals(3, byCount.loafCount)
@@ -100,9 +97,7 @@ class BakersPercentageEngineTest {
         val byBanneton =
             BakersPercentageEngine.calculate(
                 formula = boule,
-                scalingMode = ScalingMode.PAN_BANNETON,
-                loafCount = 2,
-                panPreset = PanPreset.BANNETON_9_ROUND,
+                request = ScaleRequest(ScalingMode.PAN_BANNETON, loafCount = 2, panPreset = PanPreset.BANNETON_9_ROUND),
             )
         assertEquals(1700.0, byBanneton.totalDoughWeightG, 0.1)
         assertEquals(850.0, byBanneton.weightPerLoafG, 0.1)
@@ -110,9 +105,12 @@ class BakersPercentageEngineTest {
         val byPizzaPan =
             BakersPercentageEngine.calculate(
                 formula = boule,
-                scalingMode = ScalingMode.PAN_BANNETON,
-                loafCount = 4,
-                panPreset = PanPreset.PIZZA_12_NEAPOLITAN,
+                request =
+                    ScaleRequest(
+                        ScalingMode.PAN_BANNETON,
+                        loafCount = 4,
+                        panPreset = PanPreset.PIZZA_12_NEAPOLITAN,
+                    ),
             )
         assertEquals(1040.0, byPizzaPan.totalDoughWeightG, 0.1)
         assertEquals(260.0, byPizzaPan.weightPerLoafG, 0.1)
@@ -132,7 +130,7 @@ class BakersPercentageEngineTest {
                 saltPercent = 2.0,
             )
 
-        val result = BakersPercentageEngine.calculate(directEmptyFlour, ScalingMode.TOTAL_WEIGHT, 860.0)
+        val result = BakersPercentageEngine.calculate(directEmptyFlour, ScaleRequest(ScalingMode.TOTAL_WEIGHT, 860.0))
         assertEquals(1, result.flourSlices.size)
         assertEquals("Bread Flour", result.flourSlices.first().name)
         assertEquals(100.0, result.flourSlices.first().sharePercent, 0.1)
@@ -148,10 +146,10 @@ class BakersPercentageEngineTest {
     fun doughWeightsClampToMinAndMaxBounds() {
         val boule = BundledFormulasCatalog.all().first()
 
-        val minResult = BakersPercentageEngine.calculate(boule, ScalingMode.TOTAL_WEIGHT, 15.0)
+        val minResult = BakersPercentageEngine.calculate(boule, ScaleRequest(ScalingMode.TOTAL_WEIGHT, 15.0))
         assertEquals(100.0, minResult.totalDoughWeightG, 0.1)
 
-        val maxResult = BakersPercentageEngine.calculate(boule, ScalingMode.TOTAL_WEIGHT, 120000.0)
+        val maxResult = BakersPercentageEngine.calculate(boule, ScaleRequest(ScalingMode.TOTAL_WEIGHT, 120000.0))
         assertEquals(50000.0, maxResult.totalDoughWeightG, 0.1)
     }
 
@@ -174,7 +172,7 @@ class BakersPercentageEngineTest {
                     ),
             )
 
-        val result = BakersPercentageEngine.calculate(jalapenoCheddar, ScalingMode.TOTAL_WEIGHT, 990.0)
+        val result = BakersPercentageEngine.calculate(jalapenoCheddar, ScaleRequest(ScalingMode.TOTAL_WEIGHT, 990.0))
         assertEquals(198.0, result.totalBakerPercent, 0.1)
         assertEquals(500.0, result.totalFlourG, 0.1)
         assertEquals(120.0, result.inclusionsG, 0.1)

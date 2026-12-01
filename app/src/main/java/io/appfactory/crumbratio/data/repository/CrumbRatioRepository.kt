@@ -6,10 +6,8 @@ import io.appfactory.crumbratio.data.local.toEntity
 import io.appfactory.crumbratio.domain.catalog.BundledFormulasCatalog
 import io.appfactory.crumbratio.domain.engine.FermentationScheduleEngine
 import io.appfactory.crumbratio.domain.model.ActiveBakeSession
-import io.appfactory.crumbratio.domain.model.BakeJournalEntry
 import io.appfactory.crumbratio.domain.model.BakeStageStatus
 import io.appfactory.crumbratio.domain.model.BreadFormula
-import io.appfactory.crumbratio.domain.model.StarterFeedLog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -24,12 +22,6 @@ class CrumbRatioRepository(
 
     val activeBake: Flow<ActiveBakeSession?> =
         database.activeBakeDao().observeLatest().map { it?.toDomain() }
-
-    val journalEntries: Flow<List<BakeJournalEntry>> =
-        database.bakeJournalDao().observeAll().map { list -> list.map { it.toDomain() } }
-
-    val starterFeedLogs: Flow<List<StarterFeedLog>> =
-        database.starterFeedDao().observeRecent().map { list -> list.map { it.toDomain() } }
 
     suspend fun ensureBundledFormulasSeeded() = withContext(Dispatchers.IO) {
         val entities = BundledFormulasCatalog.all().map { it.toEntity() }
@@ -154,21 +146,5 @@ class CrumbRatioRepository(
 
     suspend fun clearActiveBake() = withContext(Dispatchers.IO) {
         database.activeBakeDao().clearAll()
-    }
-
-    suspend fun addJournalEntry(entry: BakeJournalEntry) = withContext(Dispatchers.IO) {
-        database.bakeJournalDao().upsert(entry.toEntity())
-    }
-
-    suspend fun deleteJournalEntry(id: String) = withContext(Dispatchers.IO) {
-        database.bakeJournalDao().deleteById(id)
-    }
-
-    suspend fun addStarterFeedLog(log: StarterFeedLog) = withContext(Dispatchers.IO) {
-        database.starterFeedDao().upsert(log.toEntity())
-    }
-
-    suspend fun deleteStarterFeedLog(id: String) = withContext(Dispatchers.IO) {
-        database.starterFeedDao().deleteById(id)
     }
 }

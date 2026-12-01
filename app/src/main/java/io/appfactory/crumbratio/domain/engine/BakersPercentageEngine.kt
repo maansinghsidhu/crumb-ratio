@@ -207,7 +207,12 @@ object BakersPercentageEngine {
         }
         if (w.sweetenerG > 0.0) {
             rows +=
-                IngredientTableRow("Honey / Sugar", "Seasoning", round1(w.sweetenerG), round1(formula.sugarHoneyPercent))
+                IngredientTableRow(
+                    "Honey / Sugar",
+                    "Seasoning",
+                    round1(w.sweetenerG),
+                    round1(formula.sugarHoneyPercent),
+                )
         }
         formula.inclusions.filter { it.percentage > 0.0 }.forEach { inclusion ->
             val grams = round1(w.totalFlourG * (inclusion.percentage / 100.0))

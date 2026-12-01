@@ -25,6 +25,13 @@ private data class CardViewport(
     val scale: Float,
 )
 
+private data class CardDrawContext(
+    val canvas: Canvas,
+    val vp: CardViewport,
+    val margin: Float,
+    val paints: CardPaints,
+)
+
 private class CardPaints(scale: Float) {
     val bg = Paint().apply { color = Color.rgb(250, 245, 236) }
     val headerBg = Paint().apply { color = Color.rgb(31, 23, 19) }
@@ -156,72 +163,75 @@ object RecipeCardExporter {
         breakdown: ScaledFormulaBreakdown,
         schedule: ReverseSchedulePlan?,
     ) {
-        val paints = CardPaints(vp.scale)
-        canvas.drawRect(0f, 0f, vp.width, vp.height, paints.bg)
-        val margin = 32f * vp.scale
-        val headerBottom = drawHeader(canvas, vp, margin, formula, breakdown, paints)
-        val afterRowsY = drawFormulaRows(canvas, vp, margin, headerBottom + 30f * vp.scale, breakdown, paints)
+        val ctx = CardDrawContext(canvas, vp, 32f * vp.scale, CardPaints(vp.scale))
+        canvas.drawRect(0f, 0f, vp.width, vp.height, ctx.paints.bg)
+        val headerBottom = drawHeader(ctx, formula, breakdown)
+        val afterRowsY = drawFormulaRows(ctx, headerBottom + 30f * vp.scale, breakdown)
         if (schedule != null && afterRowsY < vp.height - 160f * vp.scale) {
-            drawScheduleRows(canvas, vp, margin, afterRowsY + 14f * vp.scale, schedule, paints)
+            drawScheduleRows(ctx, afterRowsY + 14f * vp.scale, schedule)
         }
     }
 
     private fun drawHeader(
-        canvas: Canvas,
-        vp: CardViewport,
-        margin: Float,
+        ctx: CardDrawContext,
         formula: BreadFormula,
         breakdown: ScaledFormulaBreakdown,
-        paints: CardPaints,
     ): Float {
-        val headerHeight = 96f * vp.scale
-        canvas.drawRect(0f, 0f, vp.width, headerHeight, paints.headerBg)
-        canvas.drawRect(0f, headerHeight, vp.width, headerHeight + 4f * vp.scale, paints.amber)
-        canvas.drawText("CRUMBRATIO · KITCHEN BENCH CARD", margin, 28f * vp.scale, paints.sub)
-        canvas.drawText(formula.name, margin, 58f * vp.scale, paints.title)
+        val s = ctx.vp.scale
+        val headerHeight = 96f * s
+        ctx.canvas.drawRect(0f, 0f, ctx.vp.width, headerHeight, ctx.paints.headerBg)
+        ctx.canvas.drawRect(0f, headerHeight, ctx.vp.width, headerHeight + 4f * s, ctx.paints.amber)
+        ctx.canvas.drawText("CRUMBRATIO · KITCHEN BENCH CARD", ctx.margin, 28f * s, ctx.paints.sub)
+        ctx.canvas.drawText(formula.name, ctx.margin, 58f * s, ctx.paints.title)
         val metrics =
             "HYDRATION ${breakdown.trueHydrationPercent}% · TOTAL ${breakdown.totalDoughWeightG.toInt()}g · " +
                 "${breakdown.loafCount}x ${breakdown.weightPerLoafG.toInt()}g · BAKE ${formula.bakeTempC}°C"
-        canvas.drawText(metrics, margin, 80f * vp.scale, paints.sub)
+        ctx.canvas.drawText(metrics, ctx.margin, 80f * s, ctx.paints.sub)
         return headerHeight
     }
 
     private fun drawFormulaRows(
-        canvas: Canvas,
-        vp: CardViewport,
-        margin: Float,
+        ctx: CardDrawContext,
         startY: Float,
         breakdown: ScaledFormulaBreakdown,
-        paints: CardPaints,
     ): Float {
+        val s = ctx.vp.scale
         var y = startY
-        canvas.drawText("Baker's Formula Weights", margin, y, paints.section)
-        y += 16f * vp.scale
+        ctx.canvas.drawText("Baker's Formula Weights", ctx.margin, y, ctx.paints.section)
+        y += 16f * s
         breakdown.rows.take(14).forEach { row ->
-            canvas.drawLine(margin, y - 10f * vp.scale, vp.width - margin, y - 10f * vp.scale, paints.divider)
-            canvas.drawText(row.label, margin, y + 4f * vp.scale, paints.body)
-            canvas.drawText("${row.grams} g  (${row.bakerPercent}%)", vp.width - margin, y + 4f * vp.scale, paints.mono)
-            y += 22f * vp.scale
+            ctx.canvas.drawLine(ctx.margin, y - 10f * s, ctx.vp.width - ctx.margin, y - 10f * s, ctx.paints.divider)
+            ctx.canvas.drawText(row.label, ctx.margin, y + 4f * s, ctx.paints.body)
+            ctx.canvas.drawText(
+                "${row.grams} g  (${row.bakerPercent}%)",
+                ctx.vp.width - ctx.margin,
+                y + 4f * s,
+                ctx.paints.mono,
+            )
+            y += 22f * s
         }
         return y
     }
 
     private fun drawScheduleRows(
-        canvas: Canvas,
-        vp: CardViewport,
-        margin: Float,
+        ctx: CardDrawContext,
         startY: Float,
         schedule: ReverseSchedulePlan,
-        paints: CardPaints,
     ) {
+        val s = ctx.vp.scale
         var y = startY
-        canvas.drawText("Reverse Bake Timeline", margin, y, paints.section)
-        y += 18f * vp.scale
+        ctx.canvas.drawText("Reverse Bake Timeline", ctx.margin, y, ctx.paints.section)
+        y += 18f * s
         schedule.steps.take(9).forEach { step ->
-            if (y < vp.height - 42f * vp.scale) {
-                canvas.drawText(step.title, margin, y, paints.body)
-                canvas.drawText(FermentationScheduleEngine.formatStepTime(step), vp.width - margin, y, paints.mono)
-                y += 20f * vp.scale
+            if (y < ctx.vp.height - 42f * s) {
+                ctx.canvas.drawText(step.title, ctx.margin, y, ctx.paints.body)
+                ctx.canvas.drawText(
+                    FermentationScheduleEngine.formatStepTime(step),
+                    ctx.vp.width - ctx.margin,
+                    y,
+                    ctx.paints.mono,
+                )
+                y += 20f * s
             }
         }
     }

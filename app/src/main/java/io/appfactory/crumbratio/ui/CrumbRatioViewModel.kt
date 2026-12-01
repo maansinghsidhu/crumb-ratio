@@ -7,18 +7,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import io.appfactory.crumbratio.AppContainer
-import io.appfactory.crumbratio.data.preferences.UserPreferencesRepository
-import io.appfactory.crumbratio.data.repository.BakeJournalRepository
-import io.appfactory.crumbratio.data.repository.CrumbRatioRepository
 import io.appfactory.crumbratio.domain.backup.RecipePackCodec
-import io.appfactory.crumbratio.domain.engine.BakersPercentageEngine
 import io.appfactory.crumbratio.domain.model.CrumbDiagnosticRequest
 import io.appfactory.crumbratio.domain.model.StarterFeedLog
-import io.appfactory.crumbratio.platform.AccountAuthRepository
 import io.appfactory.crumbratio.platform.ActiveBakeGlanceWidget
-import io.appfactory.crumbratio.platform.AiAdvisorRepository
 import io.appfactory.crumbratio.platform.BakeTimerNotificationManager
-import io.appfactory.crumbratio.platform.EntitlementRepository
 import io.appfactory.crumbratio.platform.RecipeCardExporter
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -28,42 +21,36 @@ import kotlinx.coroutines.launch
 import java.util.UUID
 
 class CrumbRatioViewModel(
-    private val appContext: Context,
-    private val repository: CrumbRatioRepository,
-    private val journalRepository: BakeJournalRepository,
-    private val preferencesRepository: UserPreferencesRepository,
-    private val entitlementRepository: EntitlementRepository,
-    private val accountAuthRepository: AccountAuthRepository,
-    private val aiAdvisorRepository: AiAdvisorRepository,
+    private val container: AppContainer,
 ) : ViewModel() {
     private val _uiState =
         MutableStateFlow(
             CrumbRatioUiState(
-                isBillingLive = entitlementRepository.isBillingLive,
-                isFirebaseConfigured = accountAuthRepository.isFirebaseConfigured,
-                aiBackendLabel = aiAdvisorRepository.backendLabel,
+                isBillingLive = container.entitlementRepository.isBillingLive,
+                isFirebaseConfigured = container.accountAuthRepository.isFirebaseConfigured,
+                aiBackendLabel = container.aiAdvisorRepository.backendLabel,
             ),
         )
     val uiState: StateFlow<CrumbRatioUiState> = _uiState.asStateFlow()
 
     init {
-        viewModelScope.launch { repository.ensureBundledFormulasSeeded() }
+        viewModelScope.launch { container.repository.ensureBundledFormulasSeeded() }
         observeFlows()
     }
 
     private fun observeFlows() {
-        viewModelScope.launch { entitlementRepository.tier.collect { t -> _uiState.update { it.copy(tier = t) } } }
+        viewModelScope.launch { container.entitlementRepository.tier.collect { t -> _uiState.update { it.copy(tier = t) } } }
         viewModelScope.launch {
-            entitlementRepository.source.collect { s -> _uiState.update { it.copy(entitlementSource = s) } }
+            container.entitlementRepository.source.collect { s -> _uiState.update { it.copy(entitlementSource = s) } }
         }
         viewModelScope.launch {
-            accountAuthRepository.accountState.collect { a -> _uiState.update { it.copy(accountState = a) } }
+            container.accountAuthRepository.accountState.collect { a -> _uiState.update { it.copy(accountState = a) } }
         }
         viewModelScope.launch {
-            preferencesRepository.preferences.collect { p -> _uiState.update { it.copy(preferences = p) } }
+            container.preferencesRepository.preferences.collect { p -> _uiState.update { it.copy(preferences = p) } }
         }
         viewModelScope.launch {
-            repository.formulas.collect { formulas ->
+            container.repository.formulas.collect { formulas ->
                 if (formulas.isNotEmpty()) {
                     _uiState.update { state ->
                         val active =
@@ -75,12 +62,12 @@ class CrumbRatioViewModel(
                 }
             }
         }
-        viewModelScope.launch { repository.activeBake.collect { b -> _uiState.update { it.copy(activeBake = b) } } }
+        viewModelScope.launch { container.repository.activeBake.collect { b -> _uiState.update { it.copy(activeBake = b) } } }
         viewModelScope.launch {
-            journalRepository.journalEntries.collect { j -> _uiState.update { it.copy(journalEntries = j) } }
+            container.journalRepository.journalEntries.collect { j -> _uiState.update { it.copy(journalEntries = j) } }
         }
         viewModelScope.launch {
-            journalRepository.starterFeedLogs.collect { l -> _uiState.update { it.copy(starterFeedLogs = l) } }
+            container.journalRepository.starterFeedLogs.collect { l -> _uiState.update { it.copy(starterFeedLogs = l) } }
         }
     }
 
@@ -117,6 +104,12 @@ class CrumbRatioViewModel(
             is CrumbAction.UpdateDdt,
             is CrumbAction.ApplyMixerPreset,
             is CrumbAction.UpdateReverseSchedule,
+            is CrumbAction.SetSearchQuery,
+            is CrumbAction.SetCategoryFilter,
+            is CrumbAction.SetCompareFormulas,
+            is CrumbAction.SelectSymptom,
+            is CrumbAction.AdjustDiagnosticBulkHours,
+            is CrumbAction.SetDiagnosticNotes,
             -> _uiState.update { CrumbActionReducer.reduceBakeMath(it, action) }
             is CrumbAction.StartActiveBake,
             is CrumbAction.MarkFoldDone,
@@ -125,7 +118,7 @@ class CrumbRatioViewModel(
             is CrumbAction.ClearActiveBake,
             is CrumbAction.LogStarterFeed,
             -> handleBakeSessionAction(action)
-            else -> handleAsyncAction(action)
+            else -> handlePersistenceAndSettings(action)
         }
     }
 
@@ -143,7 +136,7 @@ class CrumbRatioViewModel(
                 )
             CrumbActionReducer.recalculate(next)
         }
-        viewModelScope.launch { preferencesRepository.setSelectedFormulaId(found.id) }
+        viewModelScope.launch { container.preferencesRepository.setSelectedFormulaId(found.id) }
     }
 
     private fun handleBakeSessionAction(action: CrumbAction) {
@@ -152,13 +145,13 @@ class CrumbRatioViewModel(
             when (action) {
                 is CrumbAction.StartActiveBake -> {
                     val session =
-                        repository.startBakeSession(
+                        container.repository.startBakeSession(
                             formula = state.activeFormula,
                             targetTotalWeightG = state.breakdown.totalDoughWeightG,
                             ambientTempC = state.ddtInput.ambientTempC,
                         )
                     if (state.preferences.notificationsEnabled) {
-                        BakeTimerNotificationManager.postActiveStageNotification(appContext, session)
+                        BakeTimerNotificationManager.postActiveStageNotification(container.appContext, session)
                     }
                     _uiState.update {
                         it.copy(
@@ -169,22 +162,22 @@ class CrumbRatioViewModel(
                     }
                 }
                 is CrumbAction.MarkFoldDone -> {
-                    val updated = repository.markCurrentStageDone()
+                    val updated = container.repository.markCurrentStageDone()
                     if (updated != null && state.preferences.notificationsEnabled) {
-                        BakeTimerNotificationManager.postActiveStageNotification(appContext, updated)
+                        BakeTimerNotificationManager.postActiveStageNotification(container.appContext, updated)
                     }
                 }
                 is CrumbAction.SnoozeFold15Min -> {
-                    val updated = repository.snoozeActiveStageMinutes(15)
+                    val updated = container.repository.snoozeActiveStageMinutes(15)
                     if (updated != null && state.preferences.notificationsEnabled) {
-                        BakeTimerNotificationManager.postActiveStageNotification(appContext, updated)
+                        BakeTimerNotificationManager.postActiveStageNotification(container.appContext, updated)
                     }
                     _uiState.update { it.copy(statusMessage = "Extended active fold timer by +15 min.") }
                 }
-                is CrumbAction.TogglePauseBake -> repository.togglePauseActiveBake()
+                is CrumbAction.TogglePauseBake -> container.repository.togglePauseActiveBake()
                 is CrumbAction.ClearActiveBake -> {
-                    repository.clearActiveBake()
-                    BakeTimerNotificationManager.cancel(appContext)
+                    container.repository.clearActiveBake()
+                    BakeTimerNotificationManager.cancel(container.appContext)
                 }
                 is CrumbAction.LogStarterFeed -> {
                     val log =
@@ -198,104 +191,73 @@ class CrumbRatioViewModel(
                             ambientTempC = action.ambientTempC,
                             notes = action.notes.trim(),
                         )
-                    journalRepository.addStarterFeedLog(log)
+                    container.journalRepository.addStarterFeedLog(log)
                     _uiState.update { it.copy(statusMessage = "Logged ${action.ratio.label} starter feeding.") }
                 }
                 else -> Unit
             }
-            runCatching { ActiveBakeGlanceWidget().updateAll(appContext) }
+            runCatching { ActiveBakeGlanceWidget().updateAll(container.appContext) }
         }
     }
 
-    private fun handleAsyncAction(action: CrumbAction) {
-        when (action) {
-            is CrumbAction.SaveCustomFormula -> {
-                val custom = CrumbActionReducer.buildCustomFormula(_uiState.value, action)
-                viewModelScope.launch {
-                    repository.saveFormula(custom)
+    private fun handlePersistenceAndSettings(action: CrumbAction) {
+        viewModelScope.launch {
+            when (action) {
+                is CrumbAction.SaveCustomFormula -> {
+                    val custom = CrumbActionReducer.buildCustomFormula(_uiState.value, action)
+                    container.repository.saveFormula(custom)
                     _uiState.update { it.copy(statusMessage = "Saved '${custom.name}' to library.") }
                 }
-            }
-            is CrumbAction.ToggleFavorite ->
-                viewModelScope.launch { repository.toggleFavorite(action.formulaId, action.favorite) }
-            is CrumbAction.DeleteCustomFormula ->
-                viewModelScope.launch { repository.deleteCustomFormula(action.formulaId) }
-            is CrumbAction.SetSearchQuery -> _uiState.update { it.copy(formulaSearchQuery = action.query) }
-            is CrumbAction.SetCategoryFilter -> _uiState.update { it.copy(selectedCategory = action.category) }
-            is CrumbAction.ImportRecipePackJson ->
-                viewModelScope.launch {
+                is CrumbAction.ToggleFavorite ->
+                    container.repository.toggleFavorite(action.formulaId, action.favorite)
+                is CrumbAction.DeleteCustomFormula ->
+                    container.repository.deleteCustomFormula(action.formulaId)
+                is CrumbAction.ImportRecipePackJson ->
                     RecipePackCodec
                         .decodePack(action.rawJson)
                         .onSuccess { pack ->
-                            val count = repository.importFormulas(pack.formulas)
-                            _uiState.update { it.copy(statusMessage = "Imported $count formula(s) from recipe pack.") }
+                            val count = container.repository.importFormulas(pack.formulas)
+                            _uiState.update { it.copy(statusMessage = "Imported $count formula(s).") }
                         }.onFailure { err ->
                             _uiState.update { it.copy(statusMessage = "Import failed: ${err.message}") }
                         }
-                }
-            is CrumbAction.AddJournalEntry -> {
-                val entry = CrumbActionReducer.buildJournalEntry(_uiState.value, action)
-                viewModelScope.launch {
-                    journalRepository.addJournalEntry(entry)
+                is CrumbAction.AddJournalEntry -> {
+                    container.journalRepository.addJournalEntry(
+                        CrumbActionReducer.buildJournalEntry(_uiState.value, action),
+                    )
                     _uiState.update { it.copy(statusMessage = "Added bake to Crumb Journal.") }
                 }
-            }
-            is CrumbAction.DeleteJournalEntry ->
-                viewModelScope.launch { journalRepository.deleteJournalEntry(action.id) }
-            is CrumbAction.SetCompareFormulas ->
-                _uiState.update { it.copy(compareFormulaIdA = action.idA, compareFormulaIdB = action.idB) }
-            is CrumbAction.SelectSymptom -> _uiState.update { it.copy(selectedSymptom = action.symptom) }
-            is CrumbAction.AdjustDiagnosticBulkHours ->
-                _uiState.update {
-                    val raw = (it.diagnosticBulkHours + action.deltaHours).coerceIn(1.0, 18.0)
-                    it.copy(diagnosticBulkHours = BakersPercentageEngine.round1(raw))
-                }
-            is CrumbAction.SetDiagnosticNotes -> _uiState.update { it.copy(diagnosticNotes = action.notes) }
-            is CrumbAction.RunCrumbDiagnosis -> runDiagnosis()
-            else -> handleSettingsAction(action)
-        }
-    }
-
-    private fun handleSettingsAction(action: CrumbAction) {
-        viewModelScope.launch {
-            when (action) {
-                is CrumbAction.SetPreviewTier -> {
-                    entitlementRepository.setPreviewTier(action.tier)
-                    _uiState.update { it.copy(statusMessage = "Switched tier to ${action.tier.name}.") }
-                }
-                is CrumbAction.SetUseCelsius -> preferencesRepository.setUseCelsius(action.useCelsius)
-                is CrumbAction.SetDynamicColor -> preferencesRepository.setDynamicColor(action.enabled)
-                is CrumbAction.SetThemeMode -> preferencesRepository.setThemeMode(action.mode)
-                is CrumbAction.SetNotificationsEnabled -> preferencesRepository.setNotificationsEnabled(action.enabled)
-                is CrumbAction.DismissOnboarding -> preferencesRepository.setOnboardingDismissed(true)
-                else -> Unit
+                is CrumbAction.DeleteJournalEntry -> container.journalRepository.deleteJournalEntry(action.id)
+                is CrumbAction.RunCrumbDiagnosis -> runDiagnosis()
+                else ->
+                    applySettingsAction(container, action) { msg ->
+                        _uiState.update { it.copy(statusMessage = msg) }
+                    }
             }
         }
     }
 
-    private fun runDiagnosis() {
+    private suspend fun runDiagnosis() {
         val state = _uiState.value
         _uiState.update { it.copy(isDiagnosing = true) }
-        viewModelScope.launch {
-            val request =
-                CrumbDiagnosticRequest(
-                    formulaName = state.activeFormula.name,
-                    trueHydrationPercent = state.breakdown.trueHydrationPercent,
-                    wholeGrainPercent = state.breakdown.wholeGrainPercent,
-                    ambientTempC = state.ddtInput.ambientTempC,
-                    bulkHours = state.diagnosticBulkHours,
-                    starterRatio = state.reverseInput.starterRatio,
-                    symptom = state.selectedSymptom,
-                    notes = state.diagnosticNotes,
-                )
-            val report = aiAdvisorRepository.diagnose(request)
-            _uiState.update { it.copy(diagnosticReport = report, isDiagnosing = false) }
-        }
+        val request =
+            CrumbDiagnosticRequest(
+                formulaName = state.activeFormula.name,
+                trueHydrationPercent = state.breakdown.trueHydrationPercent,
+                wholeGrainPercent = state.breakdown.wholeGrainPercent,
+                ambientTempC = state.ddtInput.ambientTempC,
+                bulkHours = state.diagnosticBulkHours,
+                starterRatio = state.reverseInput.starterRatio,
+                symptom = state.selectedSymptom,
+                notes = state.diagnosticNotes,
+            )
+        val report = container.aiAdvisorRepository.diagnose(request)
+        _uiState.update { it.copy(diagnosticReport = report, isDiagnosing = false) }
     }
 
     fun signInAccount(activity: Activity?) {
         viewModelScope.launch {
-            accountAuthRepository
+            container.accountAuthRepository
                 .signIn(activity)
                 .onSuccess { s -> _uiState.update { it.copy(statusMessage = "Signed in as ${s.displayName}.") } }
                 .onFailure { e -> _uiState.update { it.copy(statusMessage = "Sign-in unavailable: ${e.message}") } }
@@ -304,7 +266,7 @@ class CrumbRatioViewModel(
 
     fun signOutAccount() {
         viewModelScope.launch {
-            accountAuthRepository.signOut()
+            container.accountAuthRepository.signOut()
             _uiState.update { it.copy(statusMessage = "Signed out.") }
         }
     }
@@ -338,7 +300,12 @@ class CrumbRatioViewModel(
                                 state.breakdown,
                                 state.reversePlan,
                             )
-                        RecipeCardExporter.shareFile(context, file, "image/png", "${state.activeFormula.name} PNG")
+                        RecipeCardExporter.shareFile(
+                            context,
+                            file,
+                            "image/png",
+                            "${state.activeFormula.name} PNG",
+                        )
                         "Exported printable PNG recipe card."
                     }
                     else -> {
@@ -356,15 +323,25 @@ class CrumbRatioViewModel(
         private val container: AppContainer,
     ) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
-        override fun <T : ViewModel> create(modelClass: Class<T>): T =
-            CrumbRatioViewModel(
-                appContext = container.appContext,
-                repository = container.repository,
-                journalRepository = container.journalRepository,
-                preferencesRepository = container.preferencesRepository,
-                entitlementRepository = container.entitlementRepository,
-                accountAuthRepository = container.accountAuthRepository,
-                aiAdvisorRepository = container.aiAdvisorRepository,
-            ) as T
+        override fun <T : ViewModel> create(modelClass: Class<T>): T = CrumbRatioViewModel(container) as T
+    }
+}
+
+private suspend fun applySettingsAction(
+    container: AppContainer,
+    action: CrumbAction,
+    onStatus: (String) -> Unit,
+) {
+    when (action) {
+        is CrumbAction.SetPreviewTier -> {
+            container.entitlementRepository.setPreviewTier(action.tier)
+            onStatus("Switched tier to ${action.tier.name}.")
+        }
+        is CrumbAction.SetUseCelsius -> container.preferencesRepository.setUseCelsius(action.useCelsius)
+        is CrumbAction.SetDynamicColor -> container.preferencesRepository.setDynamicColor(action.enabled)
+        is CrumbAction.SetThemeMode -> container.preferencesRepository.setThemeMode(action.mode)
+        is CrumbAction.SetNotificationsEnabled -> container.preferencesRepository.setNotificationsEnabled(action.enabled)
+        is CrumbAction.DismissOnboarding -> container.preferencesRepository.setOnboardingDismissed(true)
+        else -> Unit
     }
 }

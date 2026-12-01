@@ -138,6 +138,16 @@ internal object CrumbActionReducer {
                     )
                 state.copy(reverseInput = next, reversePlan = plan, fermentationEstimate = est)
             }
+            is CrumbAction.SetSearchQuery -> state.copy(formulaSearchQuery = action.query)
+            is CrumbAction.SetCategoryFilter -> state.copy(selectedCategory = action.category)
+            is CrumbAction.SetCompareFormulas ->
+                state.copy(compareFormulaIdA = action.idA, compareFormulaIdB = action.idB)
+            is CrumbAction.SelectSymptom -> state.copy(selectedSymptom = action.symptom)
+            is CrumbAction.AdjustDiagnosticBulkHours -> {
+                val raw = (state.diagnosticBulkHours + action.deltaHours).coerceIn(1.0, 18.0)
+                state.copy(diagnosticBulkHours = BakersPercentageEngine.round1(raw))
+            }
+            is CrumbAction.SetDiagnosticNotes -> state.copy(diagnosticNotes = action.notes)
             else -> state
         }
 

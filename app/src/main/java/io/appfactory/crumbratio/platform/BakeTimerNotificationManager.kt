@@ -105,15 +105,16 @@ object BakeTimerNotificationManager {
                 }.build()
 
         return try {
-            if (
+            val missingPerm =
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-                ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
-                PackageManager.PERMISSION_GRANTED
-            ) {
-                return false
+                    ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
+                    PackageManager.PERMISSION_GRANTED
+            if (missingPerm) {
+                false
+            } else {
+                NotificationManagerCompat.from(context).notify(NOTIF_ID, notification)
+                true
             }
-            NotificationManagerCompat.from(context).notify(NOTIF_ID, notification)
-            true
         } catch (_: SecurityException) {
             false
         }

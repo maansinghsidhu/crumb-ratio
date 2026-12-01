@@ -18,7 +18,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        viewModel.handleDeepLinkTab(intent?.getStringExtra(EXTRA_START_TAB))
+        if (savedInstanceState == null) {
+            viewModel.handleDeepLinkTab(intent?.getStringExtra(EXTRA_START_TAB))
+        }
         setContent {
             CrumbRatioApp(viewModel = viewModel)
         }

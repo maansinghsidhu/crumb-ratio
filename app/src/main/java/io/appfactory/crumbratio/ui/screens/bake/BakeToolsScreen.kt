@@ -414,13 +414,19 @@ private fun ActiveFoldActionButtons(isPaused: Boolean, onAction: (CrumbAction) -
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        TextButton(onClick = { onAction(CrumbAction.TogglePauseBake) }) {
+        TextButton(
+            onClick = { onAction(CrumbAction.TogglePauseBake) },
+            modifier = Modifier.sizeIn(minHeight = 48.dp),
+        ) {
             val icon = if (isPaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause
             Icon(imageVector = icon, contentDescription = null)
-            Text(if (isPaused) " Resume" else " Pause")
+            Text(if (isPaused) " Resume" else " Pause", maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        TextButton(onClick = { onAction(CrumbAction.ClearActiveBake) }) {
-            Text("End Bake", color = MaterialTheme.colorScheme.error)
+        TextButton(
+            onClick = { onAction(CrumbAction.ClearActiveBake) },
+            modifier = Modifier.sizeIn(minHeight = 48.dp),
+        ) {
+            Text("End Bake", color = MaterialTheme.colorScheme.error, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }

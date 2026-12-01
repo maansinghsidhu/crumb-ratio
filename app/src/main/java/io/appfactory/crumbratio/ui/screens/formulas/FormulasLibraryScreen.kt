@@ -137,6 +137,7 @@ private fun FormulaSearchAndFilterBar(state: CrumbRatioUiState, onAction: (Crumb
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FormulaLibraryCard(
     formula: BreadFormula,
@@ -163,7 +164,10 @@ private fun FormulaLibraryCard(
             overflow = TextOverflow.Ellipsis,
         )
         Spacer(modifier = Modifier.height(8.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
             MetricBadge("${formula.waterPercent.toInt()}% Hyd")
             MetricBadge("${formula.defaultTotalWeightG.toInt()}g")
             MetricBadge("${formula.bakeTempC}°C")

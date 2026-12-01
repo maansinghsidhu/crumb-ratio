@@ -19,11 +19,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -39,12 +41,14 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import io.appfactory.crumbratio.domain.model.FlourType
 import io.appfactory.crumbratio.domain.model.FlourWheelSlice
 import io.appfactory.crumbratio.domain.model.ScaledFormulaBreakdown
@@ -66,8 +70,12 @@ import kotlin.math.sin
 @Composable
 fun HydrationCompositionWheel(breakdown: ScaledFormulaBreakdown, modifier: Modifier = Modifier) {
     val haptic = LocalHapticFeedback.current
-    var selectedSliceIndex by remember(breakdown.flourSlices.size) { mutableIntStateOf(-1) }
+    var selectedSliceIndex by remember { mutableIntStateOf(-1) }
     val latestSlices by rememberUpdatedState(breakdown.flourSlices)
+
+    LaunchedEffect(breakdown.flourSlices.size) {
+        selectedSliceIndex = -1
+    }
 
     val targetHydrationSweep =
         ((breakdown.trueHydrationPercent.toFloat() - 40f) / 70f).coerceIn(0.08f, 1f) * 300f
@@ -187,17 +195,25 @@ private fun WheelCanvas(breakdown: ScaledFormulaBreakdown, selectedSliceIndex: I
 
 @Composable
 private fun WheelCenterReadout(breakdown: ScaledFormulaBreakdown, inspectedSlice: FlourWheelSlice?) {
+    val fontScale = LocalDensity.current.fontScale
+    val heroStyle =
+        if (fontScale > 1.25f) {
+            MonoHeroMetricStyle.copy(fontSize = 22.sp, lineHeight = 26.sp)
+        } else {
+            MonoHeroMetricStyle
+        }
     AnimatedContent(targetState = inspectedSlice, label = "wheelCenter") { slice ->
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.padding(horizontal = 24.dp),
+            modifier = Modifier.padding(horizontal = 28.dp),
         ) {
             if (slice == null) {
                 Text(
                     text = "${breakdown.trueHydrationPercent}%",
-                    style = MonoHeroMetricStyle,
+                    style = heroStyle,
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     text = "TRUE HYDRATION",
@@ -211,18 +227,20 @@ private fun WheelCenterReadout(breakdown: ScaledFormulaBreakdown, inspectedSlice
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             } else {
                 Text(
                     text = "${slice.sharePercent}%",
-                    style = MonoHeroMetricStyle,
-                    color = swatchForFlour(slice.flourType),
+                    style = heroStyle,
+                    color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     text = slice.name,
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = MaterialTheme.colorScheme.primary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -231,6 +249,7 @@ private fun WheelCenterReadout(breakdown: ScaledFormulaBreakdown, inspectedSlice
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
@@ -264,6 +283,7 @@ private fun FlourSliceLegend(slices: List<FlourWheelSlice>, selectedIndex: Int, 
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 modifier =
                 Modifier
+                    .sizeIn(minHeight = 48.dp)
                     .clip(RoundedCornerShape(20.dp))
                     .background(
                         if (selected) {
@@ -272,7 +292,7 @@ private fun FlourSliceLegend(slices: List<FlourWheelSlice>, selectedIndex: Int, 
                             MaterialTheme.colorScheme.surfaceContainerLow
                         },
                     ).clickable { onSelect(idx) }
-                    .padding(horizontal = 10.dp, vertical = 6.dp),
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
             ) {
                 Box(
                     modifier = Modifier.size(9.dp).clip(CircleShape).background(swatchForFlour(slice.flourType)),

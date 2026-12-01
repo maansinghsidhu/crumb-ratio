@@ -1,0 +1,38 @@
+appId: io.appfactory.crumbratio
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "nav_settings"
+- assertVisible:
+    id: "pro_preview_toggle_switch"
+- tapOn:
+    id: "pro_preview_toggle_switch"
+- assertVisible: "Active Tier: PRO PREVIEW"
+- takeScreenshot: "05-settings-pro-preview"
+- tapOn:
+    id: "nav_bake"
+- tapOn:
+    id: "bake_subtab_reverse"
+- assertVisible:
+    id: "reverse_oven_out_value"
+- tapOn:
+    id: "reverse_oven_hour_inc"
+- takeScreenshot: "06-reverse-schedule-pro"
+- tapOn:
+    id: "nav_journal"
+- tapOn:
+    id: "journal_subtab_ai"
+- scrollUntilVisible:
+    element:
+      id: "run_ai_diagnosis_btn"
+    direction: DOWN
+- tapOn:
+    id: "run_ai_diagnosis_btn"
+- scrollUntilVisible:
+    element:
+      id: "ai_diagnosis_report_card"
+    direction: DOWN
+- assertVisible:
+    id: "ai_diagnosis_report_card"
+- takeScreenshot: "07-ai-crumb-lab"

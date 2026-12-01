@@ -30,6 +30,8 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
             ),
         )
     val uiState: StateFlow<CrumbRatioUiState> = _uiState.asStateFlow()
+    private var hasRestoredSavedFormula = false
+    private var hasUserEditedFormula = false
 
     init {
         viewModelScope.launch { container.repository.ensureBundledFormulasSeeded() }
@@ -53,11 +55,28 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
             container.repository.formulas.collect { formulas ->
                 if (formulas.isNotEmpty()) {
                     _uiState.update { state ->
-                        val active =
-                            formulas.find { it.id == state.activeFormula.id }
-                                ?: formulas.find { it.id == state.preferences.selectedFormulaId }
-                                ?: formulas.first()
-                        CrumbActionReducer.recalculate(state.copy(formulas = formulas, activeFormula = active))
+                        if (!hasRestoredSavedFormula && !hasUserEditedFormula) {
+                            hasRestoredSavedFormula = true
+                            val restored =
+                                formulas.find { it.id == state.preferences.selectedFormulaId }
+                                    ?: formulas.first()
+                            CrumbActionReducer.recalculate(
+                                state.copy(
+                                    formulas = formulas,
+                                    activeFormula = restored,
+                                    targetTotalWeightG = restored.defaultTotalWeightG,
+                                    loafCount = restored.defaultLoafCount,
+                                    weightPerLoafG =
+                                    restored.defaultTotalWeightG / restored.defaultLoafCount.coerceAtLeast(1),
+                                    reverseInput = state.reverseInput.copy(formulaName = restored.name),
+                                ),
+                            )
+                        } else if (hasUserEditedFormula) {
+                            state.copy(formulas = formulas)
+                        } else {
+                            val active = formulas.find { it.id == state.activeFormula.id } ?: formulas.first()
+                            CrumbActionReducer.recalculate(state.copy(formulas = formulas, activeFormula = active))
+                        }
                     }
                 }
             }
@@ -104,7 +123,10 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
             is CrumbAction.AdjustFlourShare,
             is CrumbAction.AddFlourToBlend,
             is CrumbAction.RemoveFlourFromBlend,
-            -> _uiState.update { CrumbActionReducer.reduceScaling(it, action) }
+            -> {
+                hasUserEditedFormula = true
+                _uiState.update { CrumbActionReducer.reduceScaling(it, action) }
+            }
             is CrumbAction.UpdateDdt,
             is CrumbAction.ApplyMixerPreset,
             is CrumbAction.UpdateReverseSchedule,
@@ -128,6 +150,8 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
 
     private fun selectFormula(action: CrumbAction.SelectFormula) {
         val found = _uiState.value.formulas.find { it.id == action.formulaId } ?: return
+        hasRestoredSavedFormula = true
+        hasUserEditedFormula = false
         _uiState.update { state ->
             val next =
                 state.copy(

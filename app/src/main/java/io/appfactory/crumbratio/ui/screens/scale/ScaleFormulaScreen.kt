@@ -429,13 +429,16 @@ private fun FlourBlendEditorSection(
             text = "Flour Blend (${state.activeFormula.flours.size})",
             style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f).padding(end = 8.dp),
         )
         OutlinedButton(
             onClick = onAddFlourClick,
-            modifier = Modifier.sizeIn(minHeight = 40.dp),
+            modifier = Modifier.sizeIn(minHeight = 48.dp),
         ) {
             Icon(Icons.Rounded.Add, contentDescription = null)
-            Text(" Add Flour", maxLines = 1)
+            Text(" Add Flour", maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
     Spacer(modifier = Modifier.height(6.dp))

@@ -39,7 +39,9 @@ class CrumbRatioViewModel(
     }
 
     private fun observeFlows() {
-        viewModelScope.launch { container.entitlementRepository.tier.collect { t -> _uiState.update { it.copy(tier = t) } } }
+        viewModelScope.launch {
+            container.entitlementRepository.tier.collect { t -> _uiState.update { it.copy(tier = t) } }
+        }
         viewModelScope.launch {
             container.entitlementRepository.source.collect { s -> _uiState.update { it.copy(entitlementSource = s) } }
         }
@@ -62,12 +64,16 @@ class CrumbRatioViewModel(
                 }
             }
         }
-        viewModelScope.launch { container.repository.activeBake.collect { b -> _uiState.update { it.copy(activeBake = b) } } }
+        viewModelScope.launch {
+            container.repository.activeBake.collect { b -> _uiState.update { it.copy(activeBake = b) } }
+        }
         viewModelScope.launch {
             container.journalRepository.journalEntries.collect { j -> _uiState.update { it.copy(journalEntries = j) } }
         }
         viewModelScope.launch {
-            container.journalRepository.starterFeedLogs.collect { l -> _uiState.update { it.copy(starterFeedLogs = l) } }
+            container.journalRepository.starterFeedLogs.collect { l ->
+                _uiState.update { it.copy(starterFeedLogs = l) }
+            }
         }
     }
 
@@ -340,7 +346,8 @@ private suspend fun applySettingsAction(
         is CrumbAction.SetUseCelsius -> container.preferencesRepository.setUseCelsius(action.useCelsius)
         is CrumbAction.SetDynamicColor -> container.preferencesRepository.setDynamicColor(action.enabled)
         is CrumbAction.SetThemeMode -> container.preferencesRepository.setThemeMode(action.mode)
-        is CrumbAction.SetNotificationsEnabled -> container.preferencesRepository.setNotificationsEnabled(action.enabled)
+        is CrumbAction.SetNotificationsEnabled ->
+            container.preferencesRepository.setNotificationsEnabled(action.enabled)
         is CrumbAction.DismissOnboarding -> container.preferencesRepository.setOnboardingDismissed(true)
         else -> Unit
     }

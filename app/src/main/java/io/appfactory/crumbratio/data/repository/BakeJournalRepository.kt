@@ -19,15 +19,18 @@ class BakeJournalRepository(
     val starterFeedLogs: Flow<List<StarterFeedLog>> =
         database.starterFeedDao().observeRecent().map { list -> list.map { it.toDomain() } }
 
-    suspend fun addJournalEntry(entry: BakeJournalEntry) = withContext(Dispatchers.IO) {
-        database.bakeJournalDao().upsert(entry.toEntity())
-    }
+    suspend fun addJournalEntry(entry: BakeJournalEntry) =
+        withContext(Dispatchers.IO) {
+            database.bakeJournalDao().upsert(entry.toEntity())
+        }
 
-    suspend fun deleteJournalEntry(id: String) = withContext(Dispatchers.IO) {
-        database.bakeJournalDao().deleteById(id)
-    }
+    suspend fun deleteJournalEntry(id: String) =
+        withContext(Dispatchers.IO) {
+            database.bakeJournalDao().deleteById(id)
+        }
 
-    suspend fun addStarterFeedLog(log: StarterFeedLog) = withContext(Dispatchers.IO) {
-        database.starterFeedDao().upsert(log.toEntity())
-    }
+    suspend fun addStarterFeedLog(log: StarterFeedLog) =
+        withContext(Dispatchers.IO) {
+            database.starterFeedDao().upsert(log.toEntity())
+        }
 }

@@ -32,7 +32,10 @@ internal object CrumbActionReducer {
         return state.copy(breakdown = breakdown)
     }
 
-    fun reduceScaling(state: CrumbRatioUiState, action: CrumbAction): CrumbRatioUiState =
+    fun reduceScaling(
+        state: CrumbRatioUiState,
+        action: CrumbAction,
+    ): CrumbRatioUiState =
         when (action) {
             is CrumbAction.SetScalingMode -> recalculate(state.copy(scalingMode = action.mode))
             is CrumbAction.AdjustTotalWeight -> {
@@ -53,7 +56,10 @@ internal object CrumbActionReducer {
             else -> reduceFormulaComposition(state, action)
         }
 
-    private fun reduceFormulaComposition(state: CrumbRatioUiState, action: CrumbAction): CrumbRatioUiState {
+    private fun reduceFormulaComposition(
+        state: CrumbRatioUiState,
+        action: CrumbAction,
+    ): CrumbRatioUiState {
         val updated: BreadFormula =
             when (action) {
                 is CrumbAction.AdjustHydration ->
@@ -105,7 +111,10 @@ internal object CrumbActionReducer {
         return recalculate(state.copy(activeFormula = updated))
     }
 
-    private fun reduceFlourShare(formula: BreadFormula, action: CrumbAction.AdjustFlourShare): BreadFormula {
+    private fun reduceFlourShare(
+        formula: BreadFormula,
+        action: CrumbAction.AdjustFlourShare,
+    ): BreadFormula {
         val updated =
             formula.flours.map { flour ->
                 if (flour.id == action.flourId) {
@@ -117,7 +126,10 @@ internal object CrumbActionReducer {
         return formula.copy(flours = updated)
     }
 
-    fun reduceBakeMath(state: CrumbRatioUiState, action: CrumbAction): CrumbRatioUiState =
+    fun reduceBakeMath(
+        state: CrumbRatioUiState,
+        action: CrumbAction,
+    ): CrumbRatioUiState =
         when (action) {
             is CrumbAction.UpdateDdt -> {
                 val next = action.transform(state.ddtInput)
@@ -151,7 +163,10 @@ internal object CrumbActionReducer {
             else -> state
         }
 
-    fun buildCustomFormula(state: CrumbRatioUiState, action: CrumbAction.SaveCustomFormula): BreadFormula {
+    fun buildCustomFormula(
+        state: CrumbRatioUiState,
+        action: CrumbAction.SaveCustomFormula,
+    ): BreadFormula {
         val base = state.activeFormula
         return base.copy(
             id = "custom-${UUID.randomUUID().toString().take(8)}",
@@ -166,7 +181,10 @@ internal object CrumbActionReducer {
         )
     }
 
-    fun buildJournalEntry(state: CrumbRatioUiState, action: CrumbAction.AddJournalEntry): BakeJournalEntry =
+    fun buildJournalEntry(
+        state: CrumbRatioUiState,
+        action: CrumbAction.AddJournalEntry,
+    ): BakeJournalEntry =
         BakeJournalEntry(
             id = "journal-${UUID.randomUUID().toString().take(8)}",
             formulaId = state.activeFormula.id,

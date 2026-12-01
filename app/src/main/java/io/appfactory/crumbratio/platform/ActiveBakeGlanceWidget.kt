@@ -39,7 +39,10 @@ data class ActiveBakeWidgetSnapshot(
 )
 
 class ActiveBakeGlanceWidget : GlanceAppWidget() {
-    override suspend fun provideGlance(context: Context, id: GlanceId) {
+    override suspend fun provideGlance(
+        context: Context,
+        id: GlanceId,
+    ) {
         val snapshot = loadSnapshot(context)
         provideContent {
             GlanceTheme {
@@ -52,7 +55,11 @@ class ActiveBakeGlanceWidget : GlanceAppWidget() {
         withContext(Dispatchers.IO) {
             val session =
                 runCatching {
-                    CrumbRatioDatabase.getInstance(context).activeBakeDao().getLatestSnapshot()?.toDomain()
+                    CrumbRatioDatabase
+                        .getInstance(context)
+                        .activeBakeDao()
+                        .getLatestSnapshot()
+                        ?.toDomain()
                 }.getOrNull()
 
             if (session == null) {

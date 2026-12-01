@@ -59,7 +59,10 @@ object DdtCalculatorEngine {
 
     fun fahrenheitToCelsius(f: Double): Double = round1((f - 32.0) * 5.0 / 9.0)
 
-    fun formatTemp(tempC: Double, useCelsius: Boolean): String =
+    fun formatTemp(
+        tempC: Double,
+        useCelsius: Boolean,
+    ): String =
         if (useCelsius) {
             "${round1(tempC)}°C"
         } else {

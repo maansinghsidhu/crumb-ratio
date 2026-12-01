@@ -294,7 +294,11 @@ private fun FormulaComparisonCard(
 }
 
 @Composable
-private fun FormulaCycleChip(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun FormulaCycleChip(
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     FilterChip(
         selected = true,
         onClick = onClick,
@@ -304,7 +308,11 @@ private fun FormulaCycleChip(label: String, onClick: () -> Unit, modifier: Modif
 }
 
 @Composable
-private fun CompareMetricRow(metric: String, valA: String, valB: String) {
+private fun CompareMetricRow(
+    metric: String,
+    valA: String,
+    valB: String,
+) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp),
         horizontalArrangement = Arrangement.SpaceBetween,

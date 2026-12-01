@@ -19,11 +19,18 @@ object BundledFormulasCatalog {
             rusticSpecialty() +
             BundledFormulasExtra.allExtra()
 
-    internal fun flour(id: String, name: String, type: FlourType, pct: Double) =
-        FlourIngredient(id = id, name = name, flourType = type, percentage = pct)
+    internal fun flour(
+        id: String,
+        name: String,
+        type: FlourType,
+        pct: Double,
+    ) = FlourIngredient(id = id, name = name, flourType = type, percentage = pct)
 
-    internal fun inc(id: String, name: String, pct: Double) =
-        InclusionIngredient(id = id, name = name, percentage = pct)
+    internal fun inc(
+        id: String,
+        name: String,
+        pct: Double,
+    ) = InclusionIngredient(id = id, name = name, percentage = pct)
 
     private fun sourdoughCore(): List<BreadFormula> =
         listOf(

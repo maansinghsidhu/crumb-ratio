@@ -32,7 +32,9 @@ private data class CardDrawContext(
     val paints: CardPaints,
 )
 
-private class CardPaints(scale: Float) {
+private class CardPaints(
+    scale: Float,
+) {
     val bg = Paint().apply { color = Color.rgb(250, 245, 236) }
     val headerBg = Paint().apply { color = Color.rgb(31, 23, 19) }
     val amber = Paint().apply { color = Color.rgb(180, 83, 9) }
@@ -88,59 +90,67 @@ object RecipeCardExporter {
         formula: BreadFormula,
         breakdown: ScaledFormulaBreakdown,
         schedule: ReverseSchedulePlan?,
-    ): File = withContext(Dispatchers.IO) {
-        val doc = PdfDocument()
-        try {
-            val pageInfo = PdfDocument.PageInfo.Builder(PDF_WIDTH, PDF_HEIGHT, 1).create()
-            val page = doc.startPage(pageInfo)
-            val viewport = CardViewport(PDF_WIDTH.toFloat(), PDF_HEIGHT.toFloat(), 1f)
-            drawRecipeCard(page.canvas, viewport, formula, breakdown, schedule)
-            doc.finishPage(page)
+    ): File =
+        withContext(Dispatchers.IO) {
+            val doc = PdfDocument()
+            try {
+                val pageInfo = PdfDocument.PageInfo.Builder(PDF_WIDTH, PDF_HEIGHT, 1).create()
+                val page = doc.startPage(pageInfo)
+                val viewport = CardViewport(PDF_WIDTH.toFloat(), PDF_HEIGHT.toFloat(), 1f)
+                drawRecipeCard(page.canvas, viewport, formula, breakdown, schedule)
+                doc.finishPage(page)
 
-            val outFile = createExportFile(context, "${safeSlug(formula.name)}-card.pdf")
-            FileOutputStream(outFile).use { doc.writeTo(it) }
-            outFile
-        } finally {
-            doc.close()
+                val outFile = createExportFile(context, "${safeSlug(formula.name)}-card.pdf")
+                FileOutputStream(outFile).use { doc.writeTo(it) }
+                outFile
+            } finally {
+                doc.close()
+            }
         }
-    }
 
     suspend fun exportPngCard(
         context: Context,
         formula: BreadFormula,
         breakdown: ScaledFormulaBreakdown,
         schedule: ReverseSchedulePlan?,
-    ): File = withContext(Dispatchers.IO) {
-        val bitmap = Bitmap.createBitmap(PNG_WIDTH, PNG_HEIGHT, Bitmap.Config.ARGB_8888)
-        try {
-            val viewport =
-                CardViewport(
-                    width = PNG_WIDTH.toFloat(),
-                    height = PNG_HEIGHT.toFloat(),
-                    scale = PNG_WIDTH.toFloat() / PDF_WIDTH.toFloat(),
-                )
-            drawRecipeCard(Canvas(bitmap), viewport, formula, breakdown, schedule)
-            val outFile = createExportFile(context, "${safeSlug(formula.name)}-card.png")
-            FileOutputStream(outFile).use { stream ->
-                bitmap.compress(Bitmap.CompressFormat.PNG, 95, stream)
+    ): File =
+        withContext(Dispatchers.IO) {
+            val bitmap = Bitmap.createBitmap(PNG_WIDTH, PNG_HEIGHT, Bitmap.Config.ARGB_8888)
+            try {
+                val viewport =
+                    CardViewport(
+                        width = PNG_WIDTH.toFloat(),
+                        height = PNG_HEIGHT.toFloat(),
+                        scale = PNG_WIDTH.toFloat() / PDF_WIDTH.toFloat(),
+                    )
+                drawRecipeCard(Canvas(bitmap), viewport, formula, breakdown, schedule)
+                val outFile = createExportFile(context, "${safeSlug(formula.name)}-card.png")
+                FileOutputStream(outFile).use { stream ->
+                    bitmap.compress(Bitmap.CompressFormat.PNG, 95, stream)
+                }
+                outFile
+            } finally {
+                bitmap.recycle()
             }
-            outFile
-        } finally {
-            bitmap.recycle()
         }
-    }
 
     suspend fun exportJsonPack(
         context: Context,
         formulas: List<BreadFormula>,
         nowMs: Long = System.currentTimeMillis(),
-    ): File = withContext(Dispatchers.IO) {
-        val outFile = createExportFile(context, "crumbratio-recipe-pack.json")
-        outFile.writeText(RecipePackCodec.encodePack(formulas, nowMs))
-        outFile
-    }
+    ): File =
+        withContext(Dispatchers.IO) {
+            val outFile = createExportFile(context, "crumbratio-recipe-pack.json")
+            outFile.writeText(RecipePackCodec.encodePack(formulas, nowMs))
+            outFile
+        }
 
-    fun shareFile(context: Context, file: File, mimeType: String, title: String) {
+    fun shareFile(
+        context: Context,
+        file: File,
+        mimeType: String,
+        title: String,
+    ) {
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
         val shareIntent =
             Intent(Intent.ACTION_SEND).apply {
@@ -236,7 +246,10 @@ object RecipeCardExporter {
         }
     }
 
-    private fun createExportFile(context: Context, fileName: String): File {
+    private fun createExportFile(
+        context: Context,
+        fileName: String,
+    ): File {
         val dir = File(context.cacheDir, "exports").apply { mkdirs() }
         return File(dir, fileName)
     }

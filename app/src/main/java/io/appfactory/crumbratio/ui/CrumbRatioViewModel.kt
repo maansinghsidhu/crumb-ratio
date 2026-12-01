@@ -277,7 +277,10 @@ class CrumbRatioViewModel(
         }
     }
 
-    fun exportCard(context: Context, format: String) {
+    fun exportCard(
+        context: Context,
+        format: String,
+    ) {
         val state = _uiState.value
         viewModelScope.launch {
             runCatching {

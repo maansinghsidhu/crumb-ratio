@@ -328,7 +328,10 @@ private fun FoldTimerSection(
 }
 
 @Composable
-private fun EmptyFoldTimerCard(formulaName: String, onStart: () -> Unit) {
+private fun EmptyFoldTimerCard(
+    formulaName: String,
+    onStart: () -> Unit,
+) {
     HearthCard {
         EditorialSectionHeader(
             title = "Bulk Fermentation & Fold Timer",

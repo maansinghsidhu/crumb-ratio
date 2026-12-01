@@ -107,7 +107,10 @@ object BakersPercentageEngine {
         )
     }
 
-    private fun computeWeights(formula: BreadFormula, clampedTotalG: Double): ComputedWeights {
+    private fun computeWeights(
+        formula: BreadFormula,
+        clampedTotalG: Double,
+    ): ComputedWeights {
         val inclusionsPct = formula.inclusions.sumOf { it.percentage.coerceAtLeast(0.0) }
         val waterPct = formula.waterPercent.coerceIn(35.0, 125.0)
         val saltPct = formula.saltPercent.coerceIn(0.0, 5.0)

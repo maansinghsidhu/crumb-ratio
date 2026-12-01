@@ -45,7 +45,10 @@ object BakeTimerNotificationManager {
         }
     }
 
-    fun postActiveStageNotification(context: Context, session: ActiveBakeSession): Boolean {
+    fun postActiveStageNotification(
+        context: Context,
+        session: ActiveBakeSession,
+    ): Boolean {
         ensureChannel(context)
         if (!hasNotificationPermission(context)) return false
 
@@ -121,7 +124,10 @@ object BakeTimerNotificationManager {
 }
 
 class BakeNotificationActionReceiver : BroadcastReceiver() {
-    override fun onReceive(context: Context, intent: Intent) {
+    override fun onReceive(
+        context: Context,
+        intent: Intent,
+    ) {
         val action = intent.action ?: return
         val pendingResult = goAsync()
         CoroutineScope(Dispatchers.IO).launch {

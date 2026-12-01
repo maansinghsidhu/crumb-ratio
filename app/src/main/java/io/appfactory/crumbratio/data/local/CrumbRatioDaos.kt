@@ -27,7 +27,10 @@ interface FormulaDao {
     suspend fun insertAllIgnore(entities: List<FormulaEntity>)
 
     @Query("UPDATE formulas SET isFavorite = :favorite WHERE id = :id")
-    suspend fun setFavorite(id: String, favorite: Boolean)
+    suspend fun setFavorite(
+        id: String,
+        favorite: Boolean,
+    )
 
     @Query("DELETE FROM formulas WHERE id = :id AND isBundled = 0")
     suspend fun deleteCustomById(id: String)

@@ -176,7 +176,9 @@ private fun HeroFormulaWheelCard(
         ) {
             Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                 Text(
-                    text = state.activeFormula.category.label.uppercase(),
+                    text =
+                        state.activeFormula.category.label
+                            .uppercase(),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.secondary,
                     maxLines = 1,
@@ -240,7 +242,11 @@ private fun HeroFormulaWheelCard(
 }
 
 @Composable
-private fun SummaryStatPill(label: String, value: String, modifier: Modifier = Modifier) {
+private fun SummaryStatPill(
+    label: String,
+    value: String,
+    modifier: Modifier = Modifier,
+) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         shape = RoundedCornerShape(12.dp),

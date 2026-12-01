@@ -43,7 +43,7 @@ object CrumbHeuristicAdvisorEngine {
         val root =
             when {
                 shortBulk ->
-                    "Under-fermented starch gelatinization: ${bulk}h bulk at ${temp}°C left " +
+                    "Under-fermented starch gelatinization: ${bulk}h bulk at $temp°C left " +
                         "insufficient gas and enzymatic breakdown."
                 highHyd ->
                     "Excess free water ($hyd% hydration) combined with cutting the loaf too " +
@@ -85,7 +85,7 @@ object CrumbHeuristicAdvisorEngine {
             engineSource = source,
             headline = "Low Gas Retention & Weak Lift (${req.formulaName})",
             rootCause =
-                "Likely under-active levain or under-proofed bulk (${bulk}h at ${temp}°C) " +
+                "Likely under-active levain or under-proofed bulk (${bulk}h at $temp°C) " +
                     if (wg >= 30) "amplified by $wg% bran cutting gluten strands." else "limiting oven expansion.",
             immediateFixes =
                 listOf(
@@ -117,7 +117,7 @@ object CrumbHeuristicAdvisorEngine {
             headline = "Classic Under-Fermentation Tunneling (${req.formulaName})",
             rootCause =
                 "Large cavernous tunnels near the top crust with a dense, gummy bottom band is " +
-                    "the hallmark of cutting bulk short (${bulk}h at ${temp}°C).",
+                    "the hallmark of cutting bulk short (${bulk}h at $temp°C).",
             immediateFixes =
                 listOf(
                     "Do not judge bulk by clock alone — track a 50-70% volumetric rise in a straight-sided tub.",
@@ -125,7 +125,7 @@ object CrumbHeuristicAdvisorEngine {
                 ),
             nextBakeAdjustments =
                 listOf(
-                    "Extend bulk fermentation by +60 to +90 minutes at ${temp}°C.",
+                    "Extend bulk fermentation by +60 to +90 minutes at $temp°C.",
                     "Warm mix water via DDT calculator so dough enters bulk at 25.5°C.",
                 ),
             confidenceLabel = "Very High Confidence",
@@ -142,7 +142,7 @@ object CrumbHeuristicAdvisorEngine {
             engineSource = source,
             headline = "Gluten Proteolysis & Gas Collapse (${req.formulaName})",
             rootCause =
-                "Extended bulk (${bulk}h at ${temp}°C) and high acidity weakened the gluten " +
+                "Extended bulk (${bulk}h at $temp°C) and high acidity weakened the gluten " +
                     "network at $hyd% hydration, causing the loaf to spread horizontally.",
             immediateFixes =
                 listOf(
@@ -151,7 +151,7 @@ object CrumbHeuristicAdvisorEngine {
                 ),
             nextBakeAdjustments =
                 listOf(
-                    "Cut bulk time by 25-35% (shape around 35-40% rise when ambient is ${temp}°C).",
+                    "Cut bulk time by 25-35% (shape around 35-40% rise when ambient is $temp°C).",
                     "Reduce levain inoculation to 15% or lower water temperature via DDT.",
                     "Verify refrigerator shelf temperature is <= 4°C so cold retard halts yeast activity.",
                 ),
@@ -198,7 +198,7 @@ object CrumbHeuristicAdvisorEngine {
             engineSource = source,
             headline = "Excess Acetic Acid Accumulation (${req.formulaName})",
             rootCause =
-                "Long cool fermentation (${bulk}h at ${temp}°C) or using a past-peak starter " +
+                "Long cool fermentation (${bulk}h at $temp°C) or using a past-peak starter " +
                     "shifted lactic/acetic balance toward sharp tang.",
             immediateFixes =
                 listOf(

@@ -21,8 +21,10 @@ object RecipePackCodec {
             encodeDefaults = true
         }
 
-    fun encodePack(formulas: List<BreadFormula>, exportedAtMs: Long): String =
-        json.encodeToString(CrumbRecipePack(exportedAtMs = exportedAtMs, formulas = formulas))
+    fun encodePack(
+        formulas: List<BreadFormula>,
+        exportedAtMs: Long,
+    ): String = json.encodeToString(CrumbRecipePack(exportedAtMs = exportedAtMs, formulas = formulas))
 
     fun decodePack(rawJson: String): Result<CrumbRecipePack> =
         runCatching {

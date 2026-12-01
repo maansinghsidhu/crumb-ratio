@@ -91,7 +91,7 @@ fun HydrationCompositionWheel(
                     .semantics {
                         contentDescription =
                             "Hydration wheel ${breakdown.trueHydrationPercent}% across " +
-                                "${breakdown.flourSlices.size} flours"
+                            "${breakdown.flourSlices.size} flours"
                     }.pointerInput(Unit) {
                         detectTapGestures { offset ->
                             val hit = hitTestSlice(offset, size.width / 2f, size.height / 2f, latestSlices)

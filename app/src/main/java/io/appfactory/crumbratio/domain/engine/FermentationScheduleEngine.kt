@@ -59,7 +59,10 @@ object FermentationScheduleEngine {
         )
     }
 
-    fun buildBakeStages(formula: BreadFormula, ambientTempC: Double = 22.0): List<BakeStage> {
+    fun buildBakeStages(
+        formula: BreadFormula,
+        ambientTempC: Double = 22.0,
+    ): List<BakeStage> {
         val estimate =
             estimateFermentationRate(
                 ambientTempC = ambientTempC,
@@ -136,7 +139,11 @@ object FermentationScheduleEngine {
         return stages
     }
 
-    private data class ScheduleBlock(val title: String, val detail: String, val durationMinutes: Int)
+    private data class ScheduleBlock(
+        val title: String,
+        val detail: String,
+        val durationMinutes: Int,
+    )
 
     /**
      * Reverse-Time Bake Planner (PRO): works backward from desired oven-out clock time.

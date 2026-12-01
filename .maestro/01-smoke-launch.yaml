@@ -1,0 +1,7 @@
+appId: io.appfactory.crumbratio
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    text: ".*"
+- takeScreenshot: "01-home-launch"

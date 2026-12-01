@@ -104,10 +104,19 @@ object BakeTimerNotificationManager {
                     }
                 }.build()
 
-        return runCatching {
+        return try {
+            if (
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
+                PackageManager.PERMISSION_GRANTED
+            ) {
+                return false
+            }
             NotificationManagerCompat.from(context).notify(NOTIF_ID, notification)
             true
-        }.getOrDefault(false)
+        } catch (_: SecurityException) {
+            false
+        }
     }
 
     fun cancel(context: Context) {

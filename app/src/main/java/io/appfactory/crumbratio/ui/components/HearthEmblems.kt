@@ -100,12 +100,7 @@ fun HearthWheatEmblem(modifier: Modifier = Modifier, size: Dp = 96.dp) {
     }
 }
 
-private fun DrawScope.drawWheatEar(
-    start: Offset,
-    end: Offset,
-    color: Color,
-    grainRadius: Float,
-) {
+private fun DrawScope.drawWheatEar(start: Offset, end: Offset, color: Color, grainRadius: Float) {
     drawLine(
         color = color.copy(alpha = 0.85f),
         start = start,

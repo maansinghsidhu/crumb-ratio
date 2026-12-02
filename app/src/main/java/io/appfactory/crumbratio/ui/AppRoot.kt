@@ -144,10 +144,10 @@ fun AppRoot(
                         )
                     },
                     colors =
-                        TopAppBarDefaults.centerAlignedTopAppBarColors(
-                            containerColor = MaterialTheme.colorScheme.surface,
-                            titleContentColor = MaterialTheme.colorScheme.onSurface,
-                        ),
+                    TopAppBarDefaults.centerAlignedTopAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surface,
+                        titleContentColor = MaterialTheme.colorScheme.onSurface,
+                    ),
                 )
             },
             snackbarHost = { SnackbarHost(hostState = snackbarHostState) },

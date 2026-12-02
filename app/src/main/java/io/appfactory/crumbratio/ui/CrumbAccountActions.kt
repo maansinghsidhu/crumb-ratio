@@ -101,8 +101,8 @@ class CrumbAccountActions(
                     uiState.update {
                         it.copy(
                             statusMessage =
-                                "Cloud backup synced (${synced.syncedFormulaCount} custom, " +
-                                    "${synced.syncedJournalCount} journal).",
+                            "Cloud backup synced (${synced.syncedFormulaCount} custom, " +
+                                "${synced.syncedJournalCount} journal).",
                         )
                     }
                 }.onFailure { err ->

@@ -281,8 +281,8 @@ private fun PlayAccountAndSyncContent(
                 HearthWheatEmblem(size = 48.dp)
                 Text(
                     text =
-                        "CrumbRatio works offline without an account. Sign in anytime to back up " +
-                            "your custom recipes across devices.",
+                    "CrumbRatio works offline without an account. Sign in anytime to back up " +
+                        "your custom recipes across devices.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
@@ -332,10 +332,10 @@ private fun AccountIdentityRow(account: AccountState.SignedIn) {
     ) {
         Box(
             modifier =
-                Modifier
-                    .size(44.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.primaryContainer),
+            Modifier
+                .size(44.dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.primaryContainer),
             contentAlignment = Alignment.Center,
         ) {
             Text(
@@ -385,11 +385,11 @@ private fun CloudSyncStatusBanner(state: CrumbRatioUiState, onSyncNow: () -> Uni
                     imageVector = Icons.Rounded.CloudDone,
                     contentDescription = null,
                     tint =
-                        if (sync.status == CloudSyncStatus.ERROR) {
-                            MaterialTheme.colorScheme.error
-                        } else {
-                            MaterialTheme.colorScheme.tertiary
-                        },
+                    if (sync.status == CloudSyncStatus.ERROR) {
+                        MaterialTheme.colorScheme.error
+                    } else {
+                        MaterialTheme.colorScheme.tertiary
+                    },
                 )
                 val timeLabel =
                     sync.lastSyncedAtMs?.let { ts ->
@@ -467,11 +467,11 @@ private fun SubscriptionSummaryCard(state: CrumbRatioUiState, onOpenSubscription
                 )
                 Text(
                     text =
-                        if (state.isPro) {
-                            "Reverse bake planner, crumb journal, printable cards & AI crumb lab active."
-                        } else {
-                            "Compare Free vs Pro for reverse scheduling, crumb journal & printable bench cards."
-                        },
+                    if (state.isPro) {
+                        "Reverse bake planner, crumb journal, printable cards & AI crumb lab active."
+                    } else {
+                        "Compare Free vs Pro for reverse scheduling, crumb journal & printable bench cards."
+                    },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -701,12 +701,12 @@ private fun CollapsibleDeveloperPreviewCard(state: CrumbRatioUiState, onAction: 
     HearthCard {
         Row(
             modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .sizeIn(minHeight = 48.dp)
-                    .clickable { expanded = !expanded }
-                    .padding(vertical = 6.dp)
-                    .testTag("developer_preview_header"),
+            Modifier
+                .fillMaxWidth()
+                .sizeIn(minHeight = 48.dp)
+                .clickable { expanded = !expanded }
+                .padding(vertical = 6.dp)
+                .testTag("developer_preview_header"),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
@@ -735,11 +735,11 @@ private fun CollapsibleDeveloperPreviewCard(state: CrumbRatioUiState, onAction: 
                             text = if (state.isPro) "Active Tier: PRO PREVIEW" else "Active Tier: FREE",
                             style = MaterialTheme.typography.titleSmall,
                             color =
-                                if (state.isPro) {
-                                    MaterialTheme.colorScheme.secondary
-                                } else {
-                                    MaterialTheme.colorScheme.primary
-                                },
+                            if (state.isPro) {
+                                MaterialTheme.colorScheme.secondary
+                            } else {
+                                MaterialTheme.colorScheme.primary
+                            },
                             modifier = Modifier.testTag("active_tier_label"),
                         )
                         Text(

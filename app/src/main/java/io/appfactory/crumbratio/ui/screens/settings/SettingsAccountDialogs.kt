@@ -30,15 +30,15 @@ internal fun LogoutConfirmationDialog(onDismiss: () -> Unit, onConfirmLogout: ()
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier =
-            Modifier
-                .semantics { testTagsAsResourceId = true }
-                .testTag("logout_confirm_dialog"),
+        Modifier
+            .semantics { testTagsAsResourceId = true }
+            .testTag("logout_confirm_dialog"),
         title = { Text("Log Out of Cloud Sync?") },
         text = {
             Text(
                 text =
-                    "Your formulas, starter feed logs, and bake journal entries stay safely saved on this " +
-                        "device. Cloud backup will pause until you sign back in.",
+                "Your formulas, starter feed logs, and bake journal entries stay safely saved on this " +
+                    "device. Cloud backup will pause until you sign back in.",
                 style = MaterialTheme.typography.bodySmall,
             )
         },
@@ -64,9 +64,9 @@ internal fun DeleteAccountStep1Dialog(onDismiss: () -> Unit, onContinue: () -> U
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier =
-            Modifier
-                .semantics { testTagsAsResourceId = true }
-                .testTag("delete_account_step1_dialog"),
+        Modifier
+            .semantics { testTagsAsResourceId = true }
+            .testTag("delete_account_step1_dialog"),
         title = { Text("Delete Cloud Account?") },
         text = {
             Column(
@@ -75,8 +75,8 @@ internal fun DeleteAccountStep1Dialog(onDismiss: () -> Unit, onContinue: () -> U
             ) {
                 Text(
                     text =
-                        "This permanently deletes your CrumbRatio cloud account and removes all synced cloud " +
-                            "backups and preferences.",
+                    "This permanently deletes your CrumbRatio cloud account and removes all synced cloud " +
+                        "backups and preferences.",
                     style = MaterialTheme.typography.bodySmall,
                 )
                 Text(
@@ -105,19 +105,16 @@ internal fun DeleteAccountStep1Dialog(onDismiss: () -> Unit, onContinue: () -> U
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
-internal fun DeleteAccountStep2Dialog(
-    onDismiss: () -> Unit,
-    onConfirmPermanentDelete: () -> Unit,
-) {
+internal fun DeleteAccountStep2Dialog(onDismiss: () -> Unit, onConfirmPermanentDelete: () -> Unit) {
     var confirmPhrase by rememberSaveable { mutableStateOf("") }
     val isConfirmed = confirmPhrase.trim().equals("DELETE", ignoreCase = true)
 
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier =
-            Modifier
-                .semantics { testTagsAsResourceId = true }
-                .testTag("delete_account_step2_dialog"),
+        Modifier
+            .semantics { testTagsAsResourceId = true }
+            .testTag("delete_account_step2_dialog"),
         title = { Text("Final Confirmation") },
         text = {
             Column(
@@ -161,15 +158,15 @@ internal fun ClearCacheConfirmationDialog(onDismiss: () -> Unit, onConfirmClear:
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier =
-            Modifier
-                .semantics { testTagsAsResourceId = true }
-                .testTag("clear_cache_dialog"),
+        Modifier
+            .semantics { testTagsAsResourceId = true }
+            .testTag("clear_cache_dialog"),
         title = { Text("Clear Export Cache?") },
         text = {
             Text(
                 text =
-                    "Removes temporary PDF, PNG, and JSON export files from app cache. Your saved " +
-                        "formulas and journal entries are not affected.",
+                "Removes temporary PDF, PNG, and JSON export files from app cache. Your saved " +
+                    "formulas and journal entries are not affected.",
                 style = MaterialTheme.typography.bodySmall,
             )
         },

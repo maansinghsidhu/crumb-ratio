@@ -44,15 +44,15 @@ class SettingsAndSubscriptionUiTest {
             CrumbRatioTheme(darkTheme = false) {
                 SettingsScreen(
                     state =
-                        CrumbRatioUiState(
-                            authCapabilities =
-                                AuthCapabilities(
-                                    isSignInSupported = false,
-                                    isEmailAuthSupported = false,
-                                    isCloudSyncSupported = false,
-                                    isLiveFirebaseConfigured = false,
-                                ),
-                        ),
+                    CrumbRatioUiState(
+                        authCapabilities =
+                            AuthCapabilities(
+                                isSignInSupported = false,
+                                isEmailAuthSupported = false,
+                                isCloudSyncSupported = false,
+                                isLiveFirebaseConfigured = false,
+                            ),
+                    ),
                     onAction = {},
                     onSyncNow = {},
                     onSignOut = {},
@@ -73,16 +73,16 @@ class SettingsAndSubscriptionUiTest {
             CrumbRatioTheme(darkTheme = false) {
                 SettingsScreen(
                     state =
-                        CrumbRatioUiState(
-                            accountState = AccountState.SignedOut,
-                            authCapabilities =
-                                AuthCapabilities(
-                                    isSignInSupported = true,
-                                    isEmailAuthSupported = true,
-                                    isCloudSyncSupported = true,
-                                    isLiveFirebaseConfigured = false,
-                                ),
-                        ),
+                    CrumbRatioUiState(
+                        accountState = AccountState.SignedOut,
+                        authCapabilities =
+                            AuthCapabilities(
+                                isSignInSupported = true,
+                                isEmailAuthSupported = true,
+                                isCloudSyncSupported = true,
+                                isLiveFirebaseConfigured = false,
+                            ),
+                    ),
                     onAction = {},
                     onSyncNow = {},
                     onSignOut = {},
@@ -104,23 +104,23 @@ class SettingsAndSubscriptionUiTest {
             CrumbRatioTheme(darkTheme = false) {
                 SettingsScreen(
                     state =
-                        CrumbRatioUiState(
-                            accountState =
-                                AccountState.SignedIn(
-                                    uid = "uid-baker-1",
-                                    displayName = "Clara Hearth",
-                                    email = "clara@crumbratio.app",
-                                    provider = AuthProvider.GOOGLE,
-                                    isPreviewSession = false,
-                                ),
-                            authCapabilities =
-                                AuthCapabilities(
-                                    isSignInSupported = true,
-                                    isEmailAuthSupported = true,
-                                    isCloudSyncSupported = true,
-                                    isLiveFirebaseConfigured = true,
-                                ),
-                        ),
+                    CrumbRatioUiState(
+                        accountState =
+                            AccountState.SignedIn(
+                                uid = "uid-baker-1",
+                                displayName = "Clara Hearth",
+                                email = "clara@crumbratio.app",
+                                provider = AuthProvider.GOOGLE,
+                                isPreviewSession = false,
+                            ),
+                        authCapabilities =
+                            AuthCapabilities(
+                                isSignInSupported = true,
+                                isEmailAuthSupported = true,
+                                isCloudSyncSupported = true,
+                                isLiveFirebaseConfigured = true,
+                            ),
+                    ),
                     onAction = {},
                     onSyncNow = {},
                     onSignOut = {},
@@ -156,10 +156,10 @@ class SettingsAndSubscriptionUiTest {
             CrumbRatioTheme(darkTheme = false) {
                 SettingsScreen(
                     state =
-                        CrumbRatioUiState(
-                            tier = AppTier.FREE,
-                            aiBackendLabel = "Offline Artisan Heuristic Engine",
-                        ),
+                    CrumbRatioUiState(
+                        tier = AppTier.FREE,
+                        aiBackendLabel = "Offline Artisan Heuristic Engine",
+                    ),
                     onAction = {},
                     onSyncNow = {},
                     onSignOut = {},

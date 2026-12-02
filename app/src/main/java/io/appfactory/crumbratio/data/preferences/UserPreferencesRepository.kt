@@ -47,9 +47,9 @@ class UserPreferencesRepository(private val dataStore: DataStore<Preferences>) {
                 useCelsius = prefs[Keys.useCelsius] ?: true,
                 dynamicColor = prefs[Keys.dynamicColor] ?: false,
                 themeMode =
-                    runCatching {
-                        ThemeMode.valueOf(prefs[Keys.themeMode] ?: ThemeMode.SYSTEM.name)
-                    }.getOrDefault(ThemeMode.SYSTEM),
+                runCatching {
+                    ThemeMode.valueOf(prefs[Keys.themeMode] ?: ThemeMode.SYSTEM.name)
+                }.getOrDefault(ThemeMode.SYSTEM),
                 onboardingDismissed = prefs[Keys.onboardingDismissed] ?: false,
                 notificationsEnabled = prefs[Keys.notificationsEnabled] ?: true,
                 hapticsEnabled = prefs[Keys.hapticsEnabled] ?: true,

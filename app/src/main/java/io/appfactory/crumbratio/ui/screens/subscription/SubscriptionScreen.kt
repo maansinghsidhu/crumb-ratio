@@ -87,12 +87,12 @@ fun SubscriptionScreen(
     ) {
         Column(
             modifier =
-                Modifier
-                    .fillMaxSize()
-                    .statusBarsPadding()
-                    .navigationBarsPadding()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
+            Modifier
+                .fillMaxSize()
+                .statusBarsPadding()
+                .navigationBarsPadding()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             SubscriptionTopBar(onBack = onBack)
@@ -156,22 +156,22 @@ private fun PlanStatusHeroCard(state: CrumbRatioUiState) {
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Surface(
                     color =
-                        if (state.isPro) {
-                            MaterialTheme.colorScheme.secondaryContainer
-                        } else {
-                            MaterialTheme.colorScheme.primaryContainer
-                        },
+                    if (state.isPro) {
+                        MaterialTheme.colorScheme.secondaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.primaryContainer
+                    },
                     shape = RoundedCornerShape(8.dp),
                 ) {
                     Text(
                         text = if (state.isPro) "ACTIVE PLAN: PRO" else "ACTIVE PLAN: FREE",
                         style = MaterialTheme.typography.labelSmall,
                         color =
-                            if (state.isPro) {
-                                MaterialTheme.colorScheme.onSecondaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.onPrimaryContainer
-                            },
+                        if (state.isPro) {
+                            MaterialTheme.colorScheme.onSecondaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.onPrimaryContainer
+                        },
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                         maxLines = 1,
                     )
@@ -184,12 +184,12 @@ private fun PlanStatusHeroCard(state: CrumbRatioUiState) {
                 )
                 Text(
                     text =
-                        if (DistributionInfo.IS_FOSS) {
-                            "FOSS builds include full local Pro preview testing offline."
-                        } else {
-                            "Unlock reverse-time bake planning, crumb journal analytics, printable cards, " +
-                                "and AI crumb diagnostics."
-                        },
+                    if (DistributionInfo.IS_FOSS) {
+                        "FOSS builds include full local Pro preview testing offline."
+                    } else {
+                        "Unlock reverse-time bake planning, crumb journal analytics, printable cards, " +
+                            "and AI crumb diagnostics."
+                    },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -266,10 +266,7 @@ private fun FeatureComparisonCard() {
 }
 
 @Composable
-private fun PricingPreviewSection(
-    selectedPlan: BillingPlanOption,
-    onSelectPlan: (BillingPlanOption) -> Unit,
-) {
+private fun PricingPreviewSection(selectedPlan: BillingPlanOption, onSelectPlan: (BillingPlanOption) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
             text = "Plan Options (Preview)",
@@ -280,30 +277,30 @@ private fun PricingPreviewSection(
             val selected = selectedPlan == option
             Card(
                 modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .clickable { onSelectPlan(option) }
-                        .testTag("plan_card_${option.id}"),
+                Modifier
+                    .fillMaxWidth()
+                    .clickable { onSelectPlan(option) }
+                    .testTag("plan_card_${option.id}"),
                 shape = MaterialTheme.shapes.medium,
                 colors =
-                    CardDefaults.cardColors(
-                        containerColor =
-                            if (selected) {
-                                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
-                            } else {
-                                MaterialTheme.colorScheme.surfaceContainerLowest
-                            },
-                    ),
+                CardDefaults.cardColors(
+                    containerColor =
+                        if (selected) {
+                            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
+                        } else {
+                            MaterialTheme.colorScheme.surfaceContainerLowest
+                        },
+                ),
                 border =
-                    BorderStroke(
-                        width = if (selected) 2.dp else 1.dp,
-                        color =
-                            if (selected) {
-                                MaterialTheme.colorScheme.primary
-                            } else {
-                                MaterialTheme.colorScheme.outlineVariant
-                            },
-                    ),
+                BorderStroke(
+                    width = if (selected) 2.dp else 1.dp,
+                    color =
+                        if (selected) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.outlineVariant
+                        },
+                ),
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(14.dp),
@@ -317,14 +314,14 @@ private fun PricingPreviewSection(
                     ) {
                         Icon(
                             imageVector =
-                                if (selected) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
+                            if (selected) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
                             contentDescription = null,
                             tint =
-                                if (selected) {
-                                    MaterialTheme.colorScheme.primary
-                                } else {
-                                    MaterialTheme.colorScheme.outline
-                                },
+                            if (selected) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.outline
+                            },
                         )
                         Column {
                             Text(option.title, style = MaterialTheme.typography.titleSmall)
@@ -365,25 +362,25 @@ private fun SubscriptionActionsSection(
                 onAction(CrumbAction.SetPreviewTier(targetTier))
             },
             colors =
-                ButtonDefaults.buttonColors(
-                    containerColor =
-                        if (state.isPro) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.secondary
-                        },
-                ),
+            ButtonDefaults.buttonColors(
+                containerColor =
+                    if (state.isPro) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.secondary
+                    },
+            ),
             modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 52.dp).testTag("subscription_primary_cta"),
         ) {
             Icon(Icons.Rounded.AutoAwesome, contentDescription = null)
             Spacer(modifier = Modifier.sizeIn(minWidth = 8.dp))
             Text(
                 text =
-                    if (state.isPro) {
-                        "Pro Active · Switch Back to Free"
-                    } else {
-                        "Preview ${selectedPlan.title} Pro Free"
-                    },
+                if (state.isPro) {
+                    "Pro Active · Switch Back to Free"
+                } else {
+                    "Preview ${selectedPlan.title} Pro Free"
+                },
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )

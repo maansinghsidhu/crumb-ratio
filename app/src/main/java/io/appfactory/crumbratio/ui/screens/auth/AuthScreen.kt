@@ -87,13 +87,13 @@ fun AuthScreen(
     ) {
         Column(
             modifier =
-                Modifier
-                    .fillMaxSize()
-                    .statusBarsPadding()
-                    .navigationBarsPadding()
-                    .imePadding()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp, vertical = 14.dp),
+            Modifier
+                .fillMaxSize()
+                .statusBarsPadding()
+                .navigationBarsPadding()
+                .imePadding()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = 14.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
@@ -182,8 +182,8 @@ private fun AuthHeroHeader(isCreateMode: Boolean) {
     )
     Text(
         text =
-            "CrumbRatio always works 100% offline. Sign in optionally to keep custom formulas, " +
-                "starter logs, and bake journals backed up across devices.",
+        "CrumbRatio always works 100% offline. Sign in optionally to keep custom formulas, " +
+            "starter logs, and bake journals backed up across devices.",
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,
@@ -354,13 +354,13 @@ private fun AuthEmailInputFields(
             ) {
                 Icon(
                     imageVector =
-                        if (passwordVisible) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
+                    if (passwordVisible) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
                     contentDescription = if (passwordVisible) "Hide password" else "Show password",
                 )
             }
         },
         visualTransformation =
-            if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+        if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
         singleLine = true,
         modifier = Modifier.fillMaxWidth().testTag("auth_password_input"),
@@ -462,9 +462,9 @@ fun ReauthenticateDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier =
-            Modifier
-                .semantics { testTagsAsResourceId = true }
-                .testTag("reauth_delete_dialog"),
+        Modifier
+            .semantics { testTagsAsResourceId = true }
+            .testTag("reauth_delete_dialog"),
         title = { Text("Verify Your Identity") },
         text = {
             Column(
@@ -473,7 +473,7 @@ fun ReauthenticateDialog(
             ) {
                 Text(
                     text =
-                        "Before permanently deleting your cloud data and account, please verify your recent sign-in.",
+                    "Before permanently deleting your cloud data and account, please verify your recent sign-in.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

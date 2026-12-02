@@ -282,11 +282,11 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
                     _uiState.update {
                         it.copy(
                             statusMessage =
-                                if (activeTier == io.appfactory.crumbratio.platform.AppTier.PRO) {
-                                    "CrumbRatio Pro plan restored."
-                                } else {
-                                    "No prior Pro purchase found on this device."
-                                },
+                            if (activeTier == io.appfactory.crumbratio.platform.AppTier.PRO) {
+                                "CrumbRatio Pro plan restored."
+                            } else {
+                                "No prior Pro purchase found on this device."
+                            },
                         )
                     }
                 }

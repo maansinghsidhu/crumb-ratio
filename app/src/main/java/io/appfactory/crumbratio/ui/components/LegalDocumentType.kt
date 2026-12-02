@@ -41,10 +41,10 @@ fun LegalDocumentDialog(type: LegalDocumentType, onDismiss: () -> Unit) {
         text = {
             Column(
                 modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 380.dp)
-                        .verticalScroll(rememberScrollState()),
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 380.dp)
+                    .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 when (type) {
@@ -66,38 +66,38 @@ fun LegalDocumentDialog(type: LegalDocumentType, onDismiss: () -> Unit) {
 private fun PrivacyPolicyContent() {
     Text(
         text =
-            "CrumbRatio is designed offline-first. Your baker's formulas, DDT math, fermentation timers, " +
-                "and crumb journal entries are stored locally on your device in an encrypted-at-rest Android Room " +
-                "database.",
+        "CrumbRatio is designed offline-first. Your baker's formulas, DDT math, fermentation timers, " +
+            "and crumb journal entries are stored locally on your device in an encrypted-at-rest Android Room " +
+            "database.",
         style = MaterialTheme.typography.bodySmall,
     )
     if (DistributionInfo.IS_FOSS) {
         Text(
             text =
-                "FOSS Edition Guarantee: This build contains zero analytics, zero advertising SDKs, zero Google Play " +
-                    "Services, and makes zero background network connections.",
+            "FOSS Edition Guarantee: This build contains zero analytics, zero advertising SDKs, zero Google Play " +
+                "Services, and makes zero background network connections.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.tertiary,
         )
     } else {
         Text(
             text =
-                "Optional Cloud Sync (Google Play Edition): Account sign-in is strictly optional. If you choose to " +
-                    "sign in with Google or Email/Password, only your account identifier and the formulas, journal " +
-                    "entries, and bench preferences you sync are stored in CrumbRatio's isolated cloud database.",
+            "Optional Cloud Sync (Google Play Edition): Account sign-in is strictly optional. If you choose to " +
+                "sign in with Google or Email/Password, only your account identifier and the formulas, journal " +
+                "entries, and bench preferences you sync are stored in CrumbRatio's isolated cloud database.",
             style = MaterialTheme.typography.bodySmall,
         )
         Text(
             text =
-                "Account Deletion: You can permanently delete your cloud account and all synced cloud records at any " +
-                    "time from Settings → Account & Cloud Sync → Delete Account.",
+            "Account Deletion: You can permanently delete your cloud account and all synced cloud records at any " +
+                "time from Settings → Account & Cloud Sync → Delete Account.",
             style = MaterialTheme.typography.bodySmall,
         )
     }
     Text(
         text =
-            "No Personal Data Sold: CrumbRatio never sells, rents, or shares your recipes or personal information " +
-                "with third-party data brokers or advertisers.",
+        "No Personal Data Sold: CrumbRatio never sells, rents, or shares your recipes or personal information " +
+            "with third-party data brokers or advertisers.",
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -107,26 +107,26 @@ private fun PrivacyPolicyContent() {
 private fun TermsOfServiceContent() {
     Text(
         text =
-            "1. Purpose: CrumbRatio provides baking math, hydration calculations, fermentation timelines, and " +
-                "optional AI crumb diagnostics for informational and culinary use.",
+        "1. Purpose: CrumbRatio provides baking math, hydration calculations, fermentation timelines, and " +
+            "optional AI crumb diagnostics for informational and culinary use.",
         style = MaterialTheme.typography.bodySmall,
     )
     Text(
         text =
-            "2. Your Formulas & Content: You retain full ownership of every custom bread formula, tasting note, " +
-                "and bake journal entry you create or export.",
+        "2. Your Formulas & Content: You retain full ownership of every custom bread formula, tasting note, " +
+            "and bake journal entry you create or export.",
         style = MaterialTheme.typography.bodySmall,
     )
     Text(
         text =
-            "3. Subscriptions & Previews: Core scaling, DDT water temperature, 26+ bundled recipes, and the " +
-                "fold timer are free forever. Optional Pro upgrades unlock advanced planning and export tools.",
+        "3. Subscriptions & Previews: Core scaling, DDT water temperature, 26+ bundled recipes, and the " +
+            "fold timer are free forever. Optional Pro upgrades unlock advanced planning and export tools.",
         style = MaterialTheme.typography.bodySmall,
     )
     Text(
         text =
-            "4. Food Safety: Always verify internal bread temperatures and kitchen food-safety practices " +
-                "independently when baking.",
+        "4. Food Safety: Always verify internal bread temperatures and kitchen food-safety practices " +
+            "independently when baking.",
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )

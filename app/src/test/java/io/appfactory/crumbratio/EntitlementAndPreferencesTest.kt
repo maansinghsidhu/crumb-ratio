@@ -65,17 +65,20 @@ class EntitlementAndPreferencesTest {
         assertFalse(initial.dynamicColor)
         assertEquals(ThemeMode.SYSTEM, initial.themeMode)
         assertFalse(initial.onboardingDismissed)
+        assertTrue(initial.hapticsEnabled)
 
         prefsRepo.setUseCelsius(false)
         prefsRepo.setDynamicColor(true)
         prefsRepo.setThemeMode(ThemeMode.DARK)
         prefsRepo.setOnboardingDismissed(true)
+        prefsRepo.setHapticsEnabled(false)
 
         val updated = prefsRepo.preferences.first()
         assertFalse(updated.useCelsius)
         assertTrue(updated.dynamicColor)
         assertEquals(ThemeMode.DARK, updated.themeMode)
         assertTrue(updated.onboardingDismissed)
+        assertFalse(updated.hapticsEnabled)
 
         prefsRepo.setThemeMode(ThemeMode.LIGHT)
         prefsRepo.setUseCelsius(true)

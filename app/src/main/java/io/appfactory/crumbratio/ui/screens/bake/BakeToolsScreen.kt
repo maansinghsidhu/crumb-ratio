@@ -62,6 +62,7 @@ import io.appfactory.crumbratio.ui.CrumbAction
 import io.appfactory.crumbratio.ui.CrumbRatioUiState
 import io.appfactory.crumbratio.ui.components.EditorialSectionHeader
 import io.appfactory.crumbratio.ui.components.HearthCard
+import io.appfactory.crumbratio.ui.components.LocalHapticsEnabled
 import io.appfactory.crumbratio.ui.components.MetricStepperRow
 import io.appfactory.crumbratio.ui.components.ProPreviewGateCard
 import io.appfactory.crumbratio.ui.theme.MonoHeroMetricStyle
@@ -85,9 +86,10 @@ fun BakeToolsScreen(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit, m
                     selected = state.activeBakeSubTab == subTab,
                     onClick = { onAction(CrumbAction.SelectBakeSubTab(subTab)) },
                     shape = SegmentedButtonDefaults.itemShape(index, BakeSubTab.entries.size),
+                    icon = {},
                     modifier = Modifier.testTag(tag),
                 ) {
-                    Text(subTab.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(subTab.label, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -125,7 +127,7 @@ private fun DdtResultCard(state: CrumbRatioUiState) {
             text = "REQUIRED MIX WATER TEMPERATURE (${state.ddtResult.factorMultiplier}-FACTOR)",
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
         Spacer(modifier = Modifier.height(6.dp))
@@ -258,8 +260,15 @@ private fun DdtStarterAndFrictionSection(state: CrumbRatioUiState, onAction: (Cr
         )
     }
     Spacer(modifier = Modifier.height(10.dp))
+    val frictionLabel =
+        if (useC) {
+            "+${state.ddtInput.frictionFactorC}°C"
+        } else {
+            val deltaF = kotlin.math.round((state.ddtInput.frictionFactorC * 9.0 / 5.0) * 10.0) / 10.0
+            "+$deltaF°F"
+        }
     Text(
-        text = "Mixer Friction Factor (+${state.ddtInput.frictionFactorC}°C)",
+        text = "Mixer Friction Factor ($frictionLabel)",
         style = MaterialTheme.typography.labelLarge,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -389,18 +398,21 @@ private fun ActiveFoldTimerCard(session: ActiveBakeSession, nowMs: Long, onActio
 @Composable
 private fun ActiveFoldActionButtons(isPaused: Boolean, onAction: (CrumbAction) -> Unit) {
     val haptic = LocalHapticFeedback.current
+    val hapticsEnabled = LocalHapticsEnabled.current
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Button(
             onClick = {
-                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                if (hapticsEnabled) {
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                }
                 onAction(CrumbAction.MarkFoldDone)
             },
             modifier = Modifier.weight(1f).sizeIn(minHeight = 48.dp).testTag("mark_fold_done_btn"),
         ) {
-            Text("Mark Fold Done", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text("Mark Fold Done", maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         OutlinedButton(
             onClick = { onAction(CrumbAction.SnoozeFold15Min) },
@@ -461,14 +473,14 @@ private fun StageRailCard(stages: List<BakeStage>) {
                     Text(
                         text = stage.title,
                         style = MaterialTheme.typography.titleSmall,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
                         text = stage.subtitle,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
@@ -620,7 +632,7 @@ private fun ReverseTimelineCard(state: CrumbRatioUiState) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun StarterTrackerCard(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit) {
-    var selectedFeedRatio by remember { mutableStateOf(state.reverseInput.starterRatio) }
+    val selectedFeedRatio = state.reverseInput.starterRatio
     val flourG = 25 * selectedFeedRatio.flourParts
     val waterG = 25 * selectedFeedRatio.waterParts
 
@@ -638,7 +650,6 @@ private fun StarterTrackerCard(state: CrumbRatioUiState, onAction: (CrumbAction)
                 FilterChip(
                     selected = selectedFeedRatio == preset,
                     onClick = {
-                        selectedFeedRatio = preset
                         onAction(CrumbAction.UpdateReverseSchedule { it.copy(starterRatio = preset) })
                     },
                     label = { Text(preset.label, maxLines = 1) },

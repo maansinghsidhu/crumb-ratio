@@ -1,5 +1,7 @@
 package io.appfactory.crumbratio.ui
 
+import android.app.Activity
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,31 +24,40 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.appfactory.crumbratio.data.preferences.ThemeMode
+import io.appfactory.crumbratio.platform.AccountState
+import io.appfactory.crumbratio.ui.components.LocalHapticsEnabled
+import io.appfactory.crumbratio.ui.screens.auth.AuthScreen
+import io.appfactory.crumbratio.ui.screens.auth.ReauthenticateDialog
 import io.appfactory.crumbratio.ui.screens.bake.BakeToolsScreen
 import io.appfactory.crumbratio.ui.screens.formulas.FormulasLibraryScreen
 import io.appfactory.crumbratio.ui.screens.journal.JournalAdvisorScreen
 import io.appfactory.crumbratio.ui.screens.scale.ScaleFormulaScreen
 import io.appfactory.crumbratio.ui.screens.settings.SettingsScreen
+import io.appfactory.crumbratio.ui.screens.subscription.SubscriptionScreen
 import io.appfactory.crumbratio.ui.theme.CrumbRatioTheme
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CrumbRatioApp(viewModel: CrumbRatioViewModel, modifier: Modifier = Modifier) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val view = LocalView.current
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(state.statusMessage) {
@@ -62,19 +73,40 @@ fun CrumbRatioApp(viewModel: CrumbRatioViewModel, modifier: Modifier = Modifier)
             ThemeMode.DARK -> true
         }
 
+    val window = (view.context as? Activity)?.window
+    if (!view.isInEditMode && window != null) {
+        SideEffect {
+            WindowCompat.getInsetsController(window, view).apply {
+                isAppearanceLightStatusBars = !darkTheme
+                isAppearanceLightNavigationBars = !darkTheme
+            }
+        }
+    }
+
     CrumbRatioTheme(
         darkTheme = darkTheme,
         dynamicColor = state.preferences.dynamicColor,
     ) {
-        AppRoot(
-            state = state,
-            snackbarHostState = snackbarHostState,
-            onAction = viewModel::dispatch,
-            onSignIn = viewModel::signInAccount,
-            onSignOut = viewModel::signOutAccount,
-            onExport = { fmt -> viewModel.exportCard(context, fmt) },
-            modifier = modifier,
-        )
+        CompositionLocalProvider(LocalHapticsEnabled provides state.preferences.hapticsEnabled) {
+            AppRoot(
+                state = state,
+                snackbarHostState = snackbarHostState,
+                onAction = viewModel::dispatch,
+                onGoogleSignIn = viewModel.accountActions::signInWithGoogle,
+                onEmailSignIn = viewModel.accountActions::signInWithEmail,
+                onCreateAccount = viewModel.accountActions::createAccountWithEmail,
+                onSendPasswordReset = viewModel.accountActions::sendPasswordReset,
+                onSyncNow = viewModel.accountActions::syncCloudNow,
+                onSignOut = viewModel.accountActions::signOut,
+                onDeleteAccount = viewModel.accountActions::deleteAccount,
+                onReauthGoogle = viewModel.accountActions::reauthenticateAndDeleteWithGoogle,
+                onReauthEmail = viewModel.accountActions::reauthenticateAndDeleteWithEmail,
+                onDismissReauth = viewModel::dismissReauthDialog,
+                onClearCache = { viewModel.accountActions.clearExportCache(context) },
+                onExport = { fmt -> viewModel.exportCard(context, fmt) },
+                modifier = modifier,
+            )
+        }
     }
 }
 
@@ -84,54 +116,125 @@ fun AppRoot(
     state: CrumbRatioUiState = CrumbRatioUiState(),
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     onAction: (CrumbAction) -> Unit = {},
-    onSignIn: (android.app.Activity?) -> Unit = {},
+    onGoogleSignIn: (Activity?) -> Unit = {},
+    onEmailSignIn: (String, String) -> Unit = { _, _ -> },
+    onCreateAccount: (String, String, String) -> Unit = { _, _, _ -> },
+    onSendPasswordReset: (String) -> Unit = {},
+    onSyncNow: () -> Unit = {},
     onSignOut: () -> Unit = {},
+    onDeleteAccount: () -> Unit = {},
+    onReauthGoogle: (Activity?) -> Unit = {},
+    onReauthEmail: (String) -> Unit = {},
+    onDismissReauth: () -> Unit = {},
+    onClearCache: () -> Unit = {},
     onExport: (String) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
-    Scaffold(
-        modifier = modifier.fillMaxSize().semantics { testTagsAsResourceId = true },
-        topBar = {
-            CenterAlignedTopAppBar(
-                title = {
-                    Text(
-                        text = "CrumbRatio",
-                        style = MaterialTheme.typography.headlineSmall,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                },
-                colors =
-                TopAppBarDefaults.centerAlignedTopAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
-                    titleContentColor = MaterialTheme.colorScheme.onSurface,
-                ),
-            )
-        },
-        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
-        bottomBar = {
-            CrumbBottomBar(
-                activeTab = state.activeTab,
-                onSelectTab = { onAction(CrumbAction.SelectTab(it)) },
-            )
-        },
-    ) { innerPadding ->
-        Box(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
-            when (state.activeTab) {
-                CrumbTab.SCALE -> ScaleFormulaScreen(state = state, onAction = onAction)
-                CrumbTab.FORMULAS -> FormulasLibraryScreen(state = state, onAction = onAction)
-                CrumbTab.BAKE -> BakeToolsScreen(state = state, onAction = onAction)
-                CrumbTab.JOURNAL -> JournalAdvisorScreen(state = state, onAction = onAction)
-                CrumbTab.SETTINGS ->
-                    SettingsScreen(
-                        state = state,
-                        onAction = onAction,
-                        onSignIn = onSignIn,
-                        onSignOut = onSignOut,
-                        onExport = onExport,
-                    )
+    Box(modifier = modifier.fillMaxSize().semantics { testTagsAsResourceId = true }) {
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            topBar = {
+                CenterAlignedTopAppBar(
+                    title = {
+                        Text(
+                            text = "CrumbRatio",
+                            style = MaterialTheme.typography.headlineSmall,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
+                    colors =
+                        TopAppBarDefaults.centerAlignedTopAppBarColors(
+                            containerColor = MaterialTheme.colorScheme.surface,
+                            titleContentColor = MaterialTheme.colorScheme.onSurface,
+                        ),
+                )
+            },
+            snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+            bottomBar = {
+                CrumbBottomBar(
+                    activeTab = state.activeTab,
+                    onSelectTab = { onAction(CrumbAction.SelectTab(it)) },
+                )
+            },
+        ) { innerPadding ->
+            Box(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
+                when (state.activeTab) {
+                    CrumbTab.SCALE -> ScaleFormulaScreen(state = state, onAction = onAction)
+                    CrumbTab.FORMULAS -> FormulasLibraryScreen(state = state, onAction = onAction)
+                    CrumbTab.BAKE -> BakeToolsScreen(state = state, onAction = onAction)
+                    CrumbTab.JOURNAL -> JournalAdvisorScreen(state = state, onAction = onAction)
+                    CrumbTab.SETTINGS ->
+                        SettingsScreen(
+                            state = state,
+                            onAction = onAction,
+                            onSyncNow = onSyncNow,
+                            onSignOut = onSignOut,
+                            onDeleteAccount = onDeleteAccount,
+                            onClearCache = onClearCache,
+                            onExport = onExport,
+                        )
+                }
             }
         }
+
+        AppModalOverlays(
+            state = state,
+            onAction = onAction,
+            onGoogleSignIn = onGoogleSignIn,
+            onEmailSignIn = onEmailSignIn,
+            onCreateAccount = onCreateAccount,
+            onSendPasswordReset = onSendPasswordReset,
+            onReauthGoogle = onReauthGoogle,
+            onReauthEmail = onReauthEmail,
+            onDismissReauth = onDismissReauth,
+        )
+    }
+}
+
+@Composable
+private fun AppModalOverlays(
+    state: CrumbRatioUiState,
+    onAction: (CrumbAction) -> Unit,
+    onGoogleSignIn: (Activity?) -> Unit,
+    onEmailSignIn: (String, String) -> Unit,
+    onCreateAccount: (String, String, String) -> Unit,
+    onSendPasswordReset: (String) -> Unit,
+    onReauthGoogle: (Activity?) -> Unit,
+    onReauthEmail: (String) -> Unit,
+    onDismissReauth: () -> Unit,
+) {
+    if (state.showSubscriptionScreen) {
+        BackHandler { onAction(CrumbAction.CloseSubscriptionScreen) }
+        SubscriptionScreen(
+            state = state,
+            onAction = onAction,
+            onBack = { onAction(CrumbAction.CloseSubscriptionScreen) },
+        )
+    }
+
+    if (state.showAuthScreen && state.authCapabilities.isSignInSupported) {
+        BackHandler { onAction(CrumbAction.CloseAuthScreen) }
+        AuthScreen(
+            state = state,
+            onGoogleSignIn = onGoogleSignIn,
+            onEmailSignIn = onEmailSignIn,
+            onCreateAccount = onCreateAccount,
+            onSendPasswordReset = onSendPasswordReset,
+            onContinueOffline = { onAction(CrumbAction.CloseAuthScreen) },
+        )
+    }
+
+    val signedIn = state.accountState as? AccountState.SignedIn
+    if (state.requiresRecentLoginForDelete && signedIn != null) {
+        ReauthenticateDialog(
+            provider = signedIn.provider,
+            isBusy = state.isAuthBusy,
+            errorMessage = state.authErrorMessage,
+            onDismiss = onDismissReauth,
+            onReauthGoogle = onReauthGoogle,
+            onReauthEmail = onReauthEmail,
+        )
     }
 }
 

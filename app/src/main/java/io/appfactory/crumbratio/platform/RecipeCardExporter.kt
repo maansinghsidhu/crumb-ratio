@@ -220,6 +220,19 @@ object RecipeCardExporter {
         return File(dir, fileName)
     }
 
+    suspend fun clearExportCache(context: Context): Long = withContext(Dispatchers.IO) {
+        val dir = File(context.cacheDir, "exports")
+        if (!dir.exists()) return@withContext 0L
+        var freedBytes = 0L
+        dir.listFiles()?.forEach { file ->
+            if (file.isFile) {
+                freedBytes += file.length()
+                file.delete()
+            }
+        }
+        freedBytes
+    }
+
     private fun safeSlug(name: String): String = name
         .lowercase()
         .replace(Regex("[^a-z0-9]+"), "-")

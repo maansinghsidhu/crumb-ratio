@@ -205,7 +205,7 @@ private fun WheelCenterReadout(breakdown: ScaledFormulaBreakdown, inspectedSlice
     AnimatedContent(targetState = inspectedSlice, label = "wheelCenter") { slice ->
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.padding(horizontal = 28.dp),
+            modifier = Modifier.padding(horizontal = 48.dp),
         ) {
             if (slice == null) {
                 Text(

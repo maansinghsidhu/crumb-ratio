@@ -13,7 +13,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.BookmarkAdd
@@ -33,7 +35,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -56,8 +58,8 @@ import io.appfactory.crumbratio.ui.theme.MonoMetricStyle
 
 @Composable
 fun ScaleFormulaScreen(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit, modifier: Modifier = Modifier) {
-    var showAddFlourDialog by remember { mutableStateOf(false) }
-    var showSaveDialog by remember { mutableStateOf(false) }
+    var showAddFlourDialog by rememberSaveable { mutableStateOf(false) }
+    var showSaveDialog by rememberSaveable { mutableStateOf(false) }
 
     LazyColumn(
         modifier = modifier.fillMaxSize().testTag("scale_formula_screen"),
@@ -241,7 +243,7 @@ private fun SummaryStatPill(label: String, value: String, modifier: Modifier = M
         modifier = modifier,
     ) {
         Column(
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+            modifier = Modifier.padding(horizontal = 6.dp, vertical = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
@@ -249,13 +251,14 @@ private fun SummaryStatPill(label: String, value: String, modifier: Modifier = M
                 style = MonoMetricStyle,
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
+                softWrap = false,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
         }
@@ -481,14 +484,17 @@ private fun WeightsLedgerCard(state: CrumbRatioUiState) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AddFlourDialog(onDismiss: () -> Unit, onConfirm: (String, FlourType, Double) -> Unit) {
-    var selectedType by remember { mutableStateOf(FlourType.WHOLE_WHEAT) }
-    var customName by remember { mutableStateOf("") }
+    var selectedType by rememberSaveable { mutableStateOf(FlourType.WHOLE_WHEAT) }
+    var customName by rememberSaveable { mutableStateOf("") }
 
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Add Flour to Blend") },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -529,15 +535,18 @@ private fun SaveFormulaDialog(
     onDismiss: () -> Unit,
     onConfirm: (String, FormulaCategory, String) -> Unit,
 ) {
-    var name by remember { mutableStateOf(defaultName) }
-    var description by remember { mutableStateOf("") }
-    var category by remember { mutableStateOf(defaultCategory) }
+    var name by rememberSaveable { mutableStateOf(defaultName) }
+    var description by rememberSaveable { mutableStateOf("") }
+    var category by rememberSaveable { mutableStateOf(defaultCategory) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Save Custom Formula") },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },

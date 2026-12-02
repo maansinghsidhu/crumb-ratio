@@ -4,6 +4,16 @@ appId: io.appfactory.crumbratio
     clearState: true
 - tapOn:
     id: "nav_settings"
+- scrollUntilVisible:
+    element:
+      id: "developer_preview_header"
+    direction: DOWN
+- tapOn:
+    id: "developer_preview_header"
+- scrollUntilVisible:
+    element:
+      id: "pro_preview_toggle_switch"
+    direction: DOWN
 - assertVisible:
     id: "pro_preview_toggle_switch"
 - tapOn:

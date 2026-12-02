@@ -41,7 +41,7 @@
 # Pure-Kotlin domain engines
 -keep class io.appfactory.crumbratio.domain.engine.** { *; }
 
-# Firebase AI Logic / Play flavor (no-op in FOSS flavor)
+# Firebase Auth, Firestore, AI Logic / Play flavor (no-op in FOSS flavor)
 -dontwarn com.google.firebase.**
 -dontwarn com.google.android.gms.**
 -dontwarn androidx.credentials.**

@@ -1,11 +1,16 @@
 package io.appfactory.crumbratio.ui.screens.settings
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -15,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -101,8 +107,7 @@ internal fun DeleteAccountStep1Dialog(onDismiss: () -> Unit, onContinue: () -> U
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
 internal fun DeleteAccountStep2Dialog(onDismiss: () -> Unit, onConfirmPermanentDelete: () -> Unit) {
-    var confirmPhrase by rememberSaveable { mutableStateOf("") }
-    val isConfirmed = confirmPhrase.trim().equals("DELETE", ignoreCase = true)
+    var acknowledged by rememberSaveable { mutableStateOf(false) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -114,22 +119,38 @@ internal fun DeleteAccountStep2Dialog(onDismiss: () -> Unit, onConfirmPermanentD
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    text = "Type DELETE below to permanently erase your cloud account and synced backups.",
+                    text =
+                    "Cloud credentials and all synced formulas, preferences, and journal backups " +
+                        "will be permanently erased.",
                     style = MaterialTheme.typography.bodySmall,
                 )
-                OutlinedTextField(
-                    value = confirmPhrase,
-                    onValueChange = { confirmPhrase = it },
-                    label = { Text("Type DELETE") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth().testTag("delete_confirm_input"),
-                )
+                Row(
+                    modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .sizeIn(minHeight = 48.dp)
+                        .clickable { acknowledged = !acknowledged }
+                        .padding(vertical = 4.dp)
+                        .testTag("delete_confirm_checkbox"),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Checkbox(
+                        checked = acknowledged,
+                        onCheckedChange = null,
+                    )
+                    Text(
+                        text = "I understand this cloud deletion cannot be undone.",
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
             }
         },
         confirmButton = {
             Button(
                 onClick = onConfirmPermanentDelete,
-                enabled = isConfirmed,
+                enabled = acknowledged,
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                 modifier = Modifier.testTag("delete_step2_confirm_btn"),
             ) {

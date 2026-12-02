@@ -145,7 +145,7 @@ class SettingsAndSubscriptionUiTest {
         composeRule.onNodeWithTag("delete_step1_continue_btn").performClick()
         composeRule.onNodeWithTag("delete_account_step2_dialog").assertIsDisplayed()
         composeRule.onNodeWithTag("delete_step2_confirm_btn").assertIsNotEnabled()
-        composeRule.onNodeWithTag("delete_confirm_input").performTextInput("DELETE")
+        composeRule.onNodeWithTag("delete_confirm_checkbox").performClick()
         composeRule.onNodeWithTag("delete_step2_confirm_btn").assertIsEnabled().performClick()
         assertTrue(deleteInvoked)
     }
@@ -229,9 +229,9 @@ class SettingsAndSubscriptionUiTest {
 
         composeRule.onNodeWithTag("reauth_delete_dialog").assertIsDisplayed()
         composeRule.onNodeWithText("Please reauthenticate").assertIsDisplayed()
-        composeRule.onNodeWithText("Verify & Delete").assertIsNotEnabled()
-        composeRule.onNodeWithText("Current Password").performTextInput("baker123")
-        composeRule.onNodeWithText("Verify & Delete").assertIsEnabled().performClick()
+        composeRule.onNodeWithText("Verify & Delete").performScrollTo().assertIsNotEnabled()
+        composeRule.onNodeWithText("Current Password").performScrollTo().performTextInput("baker123")
+        composeRule.onNodeWithText("Verify & Delete").performScrollTo().assertIsEnabled().performClick()
         assertEquals("baker123", submittedPassword)
     }
 

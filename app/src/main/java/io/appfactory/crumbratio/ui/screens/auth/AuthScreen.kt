@@ -453,7 +453,6 @@ private fun PasswordResetDialog(
     )
 }
 
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun ReauthenticateDialog(
     provider: AuthProvider,
@@ -465,60 +464,116 @@ fun ReauthenticateDialog(
 ) {
     val activity = LocalContext.current as? Activity
     var password by rememberSaveable { mutableStateOf("") }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        modifier =
-        Modifier
-            .semantics { testTagsAsResourceId = true }
-            .testTag("reauth_delete_dialog"),
-        title = { Text("Verify Your Identity") },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(
-                    text =
-                    "Before permanently deleting your cloud data and account, please verify your recent sign-in.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                if (!errorMessage.isNullOrBlank()) {
-                    Text(
-                        text = errorMessage,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.error,
-                    )
-                }
-                if (provider == AuthProvider.GOOGLE) {
-                    Button(
-                        onClick = { onReauthGoogle(activity) },
-                        enabled = !isBusy,
-                        modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp),
-                    ) {
-                        Text("Verify with Google & Delete")
+    var passwordVisible by rememberSaveable { mutableStateOf(false) }
+
+    Surface(
+        color = MaterialTheme.colorScheme.background,
+        modifier = Modifier.fillMaxSize().testTag("reauth_delete_dialog"),
+    ) {
+        Column(
+            modifier =
+            Modifier
+                .fillMaxSize()
+                .statusBarsPadding()
+                .navigationBarsPadding()
+                .imePadding()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = 18.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            AuthTopBar(onContinueOffline = onDismiss)
+            HearthWheatEmblem(size = 76.dp)
+            Text("Verify Your Identity", style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+            Text(
+                text =
+                "Before permanently deleting your cloud data and account, please verify your recent sign-in.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
+            ReauthErrorBanner(errorMessage = errorMessage)
+            ReauthActionCard(
+                provider = provider,
+                isBusy = isBusy,
+                password = password,
+                passwordVisible = passwordVisible,
+                onPasswordChange = { password = it },
+                onTogglePasswordVisible = { passwordVisible = !passwordVisible },
+                onReauthGoogle = { onReauthGoogle(activity) },
+                onReauthEmail = { onReauthEmail(password) },
+            )
+            TextButton(onClick = onDismiss, modifier = Modifier.sizeIn(minHeight = 48.dp)) {
+                Text("Cancel")
+            }
+        }
+    }
+}
+
+@Composable
+private fun ReauthErrorBanner(errorMessage: String?) {
+    if (errorMessage.isNullOrBlank()) return
+    Surface(
+        color = MaterialTheme.colorScheme.errorContainer,
+        shape = MaterialTheme.shapes.small,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Text(
+            text = errorMessage,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onErrorContainer,
+            modifier = Modifier.padding(10.dp),
+        )
+    }
+}
+
+@Composable
+private fun ReauthActionCard(
+    provider: AuthProvider,
+    isBusy: Boolean,
+    password: String,
+    passwordVisible: Boolean,
+    onPasswordChange: (String) -> Unit,
+    onTogglePasswordVisible: () -> Unit,
+    onReauthGoogle: () -> Unit,
+    onReauthEmail: () -> Unit,
+) {
+    HearthCard {
+        if (provider == AuthProvider.GOOGLE) {
+            Button(
+                onClick = onReauthGoogle,
+                enabled = !isBusy,
+                modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp),
+            ) {
+                Text("Verify with Google & Delete")
+            }
+        } else {
+            OutlinedTextField(
+                value = password,
+                onValueChange = onPasswordChange,
+                label = { Text("Current Password") },
+                trailingIcon = {
+                    IconButton(onClick = onTogglePasswordVisible) {
+                        Icon(
+                            imageVector =
+                            if (passwordVisible) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
+                            contentDescription = if (passwordVisible) "Hide password" else "Show password",
+                        )
                     }
-                } else {
-                    OutlinedTextField(
-                        value = password,
-                        onValueChange = { password = it },
-                        label = { Text("Current Password") },
-                        visualTransformation = PasswordVisualTransformation(),
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
+                },
+                visualTransformation =
+                if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Spacer(modifier = Modifier.height(12.dp))
+            Button(
+                onClick = onReauthEmail,
+                enabled = !isBusy && password.length >= 6,
+                modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp),
+            ) {
+                Text("Verify & Delete")
             }
-        },
-        confirmButton = {
-            if (provider != AuthProvider.GOOGLE) {
-                TextButton(
-                    onClick = { onReauthEmail(password) },
-                    enabled = !isBusy && password.length >= 6,
-                ) {
-                    Text("Verify & Delete")
-                }
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
-        },
-    )
+        }
+    }
 }

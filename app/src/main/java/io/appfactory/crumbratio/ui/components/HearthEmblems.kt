@@ -86,18 +86,14 @@ fun HearthWheatEmblem(modifier: Modifier = Modifier, size: Dp = 96.dp) {
 
         // Flanking einkorn wheat grains
         drawWheatEar(
-            cx = cx - r * 0.46f,
-            baseY = cy + r * 0.38f,
-            tipX = cx - r * 0.64f,
-            tipY = cy - r * 0.26f,
+            start = Offset(cx - r * 0.46f, cy + r * 0.38f),
+            end = Offset(cx - r * 0.64f, cy - r * 0.26f),
             color = secondaryColor,
             grainRadius = r * 0.055f,
         )
         drawWheatEar(
-            cx = cx + r * 0.46f,
-            baseY = cy + r * 0.38f,
-            tipX = cx + r * 0.64f,
-            tipY = cy - r * 0.26f,
+            start = Offset(cx + r * 0.46f, cy + r * 0.38f),
+            end = Offset(cx + r * 0.64f, cy - r * 0.26f),
             color = tertiaryColor,
             grainRadius = r * 0.055f,
         )
@@ -105,23 +101,21 @@ fun HearthWheatEmblem(modifier: Modifier = Modifier, size: Dp = 96.dp) {
 }
 
 private fun DrawScope.drawWheatEar(
-    cx: Float,
-    baseY: Float,
-    tipX: Float,
-    tipY: Float,
+    start: Offset,
+    end: Offset,
     color: Color,
     grainRadius: Float,
 ) {
     drawLine(
         color = color.copy(alpha = 0.85f),
-        start = Offset(cx, baseY),
-        end = Offset(tipX, tipY),
+        start = start,
+        end = end,
         strokeWidth = grainRadius * 0.45f,
         cap = StrokeCap.Round,
     )
     listOf(0.35f, 0.58f, 0.80f).forEach { t ->
-        val px = cx + (tipX - cx) * t
-        val py = baseY + (tipY - baseY) * t
+        val px = start.x + (end.x - start.x) * t
+        val py = start.y + (end.y - start.y) * t
         drawOval(
             color = color,
             topLeft = Offset(px - grainRadius, py - grainRadius * 0.75f),

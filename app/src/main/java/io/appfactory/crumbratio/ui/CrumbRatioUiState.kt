@@ -27,6 +27,8 @@ import io.appfactory.crumbratio.domain.model.StarterFeedLog
 import io.appfactory.crumbratio.domain.model.StarterRatioPreset
 import io.appfactory.crumbratio.platform.AccountState
 import io.appfactory.crumbratio.platform.AppTier
+import io.appfactory.crumbratio.platform.AuthCapabilities
+import io.appfactory.crumbratio.platform.CloudSyncState
 import io.appfactory.crumbratio.platform.EntitlementSource
 
 enum class CrumbTab(val route: String, val label: String) {
@@ -56,7 +58,21 @@ data class CrumbRatioUiState(
     val entitlementSource: EntitlementSource = EntitlementSource.DEFAULT_FREE,
     val isBillingLive: Boolean = false,
     val accountState: AccountState = AccountState.SignedOut,
+    val authCapabilities: AuthCapabilities =
+        AuthCapabilities(
+            isSignInSupported = false,
+            isEmailAuthSupported = false,
+            isCloudSyncSupported = false,
+            isLiveFirebaseConfigured = false,
+        ),
+    val cloudSyncState: CloudSyncState = CloudSyncState(),
     val isFirebaseConfigured: Boolean = false,
+    val isAuthBusy: Boolean = false,
+    val authErrorMessage: String? = null,
+    val passwordResetSentTo: String? = null,
+    val requiresRecentLoginForDelete: Boolean = false,
+    val showAuthScreen: Boolean = false,
+    val showSubscriptionScreen: Boolean = false,
     val aiBackendLabel: String = "",
     val preferences: UserPreferences = UserPreferences(),
     val formulas: List<BreadFormula> = BundledFormulasCatalog.all(),
@@ -192,7 +208,19 @@ sealed interface CrumbAction {
 
     data class SetNotificationsEnabled(val enabled: Boolean) : CrumbAction
 
+    data class SetHapticsEnabled(val enabled: Boolean) : CrumbAction
+
     data object DismissOnboarding : CrumbAction
+
+    data object OpenAuthScreen : CrumbAction
+
+    data object CloseAuthScreen : CrumbAction
+
+    data object OpenSubscriptionScreen : CrumbAction
+
+    data object CloseSubscriptionScreen : CrumbAction
+
+    data object RestorePurchases : CrumbAction
 
     data class ImportRecipePackJson(val rawJson: String) : CrumbAction
 

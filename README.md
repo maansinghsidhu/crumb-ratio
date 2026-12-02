@@ -15,18 +15,19 @@
 ## Key Features
 
 ### Free Tier (100% Offline, Zero Ads, Zero Trackers)
-- **True Baker's Percentage Engine**: Calculate flour blends, active sourdough starter/levain hydration, salt, water, and inclusions with exact baker's math.
-- **Instant Dough Scaling**: Scale recipes instantly by total weight, target loaf count, or baking pan/banneton capacity.
+- **Baker's Percentage Engine**: Calculate flour blends, active sourdough starter/levain hydration, salt, water, and inclusions with exact baker's math.
+- **Interactive Flour-Blend Wheel**: Visual breakdown and dynamic ratio adjustments across grain profiles.
 - **Desired Dough Temperature (DDT)**: Precise water temperature formulas taking ambient temp, flour temp, starter temp, and friction factor into account.
-- **Bundled Formulas**: 25+ classic offline recipes (Country Boule, Ciabatta, Neapolitan Pizza, Brioche, Focaccia, 100% Rye).
-- **Interactive Fold Scheduler**: Bulk-fermentation and stretch-and-fold step timer with local notifications.
+- **26+ Bundled Recipes**: Classic offline artisan formulas.
+- **Fold Timer & Glance Widgets**: Bulk-fermentation and stretch-and-fold step timer with local notifications and home screen Glance widgets.
 
-### Pro Tier (`Free ↔ Pro Preview` Toggle in Settings)
+### Pro Tools & Optional Extras
 - **Reverse-Time Bake Planner**: "I want bread out of the oven at 8:00 AM" — automatically computes starter feed, autolyse, folds, and cold retard timing.
-- **Ambient Fermentation Estimator**: Real-time fermentation rate adjustment based on ambient kitchen temperature.
-- **Crumb & Bake Journal**: Photo timeline, temperature/humidity notes, and side-by-side formula comparison.
-- **Printable Recipe Cards**: Export beautiful PDF/PNG recipe cards and share JSON recipe packs.
-- **AI Sourdough Troubleshooter**: Diagnosis of fermentation timing, hydration adjustments, and crumb structure (Gemini via Firebase AI Logic in `play` flavor, offline rule engine in `foss` flavor).
+- **Starter Feeding Tracker**: Maintenance reminders and peak activity tracking.
+- **Crumb Journal**: Photo timeline, temperature/humidity notes, and side-by-side formula comparison.
+- **Printable PDF/PNG Cards**: Export beautiful recipe cards and share JSON packs.
+- **AI Crumb Troubleshooter**: Diagnosis of fermentation timing and hydration adjustments (Gemini via Firebase AI Logic in `play` flavor, offline rule engine in `foss` flavor).
+- **Cloud Backup**: Optional Google/Email secure cloud backup in Play edition (`maani-apps`, Auth Tenant `crumb-ratio-6wozd`, Named Firestore DB `crumb-ratio`).
 
 ---
 
@@ -45,11 +46,11 @@
 
 CrumbRatio uses product flavors to separate open-source builds from Play Store editions:
 - **`foss`**: Zero proprietary binaries, zero Firebase, reproducible builds for F-Droid and GitHub Releases.
-- **`play`**: Optional Google Sign-In (Credential Manager) and Firebase AI Logic integration.
+- **`play`**: Optional Google Sign-In (Credential Manager), Firebase AI Logic, and isolated Firebase multi-tenant config (`maani-apps`, Auth Tenant `crumb-ratio-6wozd`, Named Firestore DB `crumb-ratio`, `src/play/google-services.json` gitignored).
 
 ---
 
-## Building from Source
+## Building & Testing
 
 Prerequisites: Android Studio Ladybug+, JDK 17, Android SDK 35.
 

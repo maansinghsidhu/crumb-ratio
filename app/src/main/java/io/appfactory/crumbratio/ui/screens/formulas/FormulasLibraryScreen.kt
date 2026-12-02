@@ -34,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.crumbratio.domain.engine.DdtCalculatorEngine
 import io.appfactory.crumbratio.domain.model.BreadFormula
 import io.appfactory.crumbratio.domain.model.FormulaCategory
 import io.appfactory.crumbratio.ui.CrumbAction
@@ -93,6 +94,7 @@ fun FormulasLibraryScreen(state: CrumbRatioUiState, onAction: (CrumbAction) -> U
                 FormulaLibraryCard(
                     formula = formula,
                     isSelected = formula.id == state.activeFormula.id,
+                    useCelsius = state.preferences.useCelsius,
                     onOpen = { onAction(CrumbAction.SelectFormula(formula.id, switchToScale = true)) },
                     onToggleFav = { onAction(CrumbAction.ToggleFavorite(formula.id, !formula.isFavorite)) },
                     onDelete = { onAction(CrumbAction.DeleteCustomFormula(formula.id)) },
@@ -142,6 +144,7 @@ private fun FormulaSearchAndFilterBar(state: CrumbRatioUiState, onAction: (Crumb
 private fun FormulaLibraryCard(
     formula: BreadFormula,
     isSelected: Boolean,
+    useCelsius: Boolean,
     onOpen: () -> Unit,
     onToggleFav: () -> Unit,
     onDelete: () -> Unit,
@@ -170,7 +173,7 @@ private fun FormulaLibraryCard(
         ) {
             MetricBadge("${formula.waterPercent.toInt()}% Hyd")
             MetricBadge("${formula.defaultTotalWeightG.toInt()}g")
-            MetricBadge("${formula.bakeTempC}°C")
+            MetricBadge(DdtCalculatorEngine.formatTemp(formula.bakeTempC.toDouble(), useCelsius))
         }
     }
 }

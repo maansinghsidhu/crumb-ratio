@@ -1,0 +1,417 @@
+package io.appfactory.crumbratio.ui.screens.subscription
+
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.RadioButtonUnchecked
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import io.appfactory.crumbratio.platform.AppTier
+import io.appfactory.crumbratio.platform.DistributionInfo
+import io.appfactory.crumbratio.ui.CrumbAction
+import io.appfactory.crumbratio.ui.CrumbRatioUiState
+import io.appfactory.crumbratio.ui.components.EditorialSectionHeader
+import io.appfactory.crumbratio.ui.components.HearthCard
+import io.appfactory.crumbratio.ui.components.HearthWheatEmblem
+import io.appfactory.crumbratio.ui.components.LegalDocumentDialog
+import io.appfactory.crumbratio.ui.components.LegalDocumentType
+
+private enum class BillingPlanOption(val id: String, val title: String, val price: String, val badge: String?) {
+    MONTHLY("monthly", "Monthly", "$2.99 / mo", null),
+    YEARLY("yearly", "Yearly", "$19.99 / yr", "SAVE 44%"),
+    LIFETIME("lifetime", "Lifetime", "$39.99 once", "ONE-TIME"),
+}
+
+@Composable
+fun SubscriptionScreen(
+    state: CrumbRatioUiState,
+    onAction: (CrumbAction) -> Unit,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
+    var selectedPlan by rememberSaveable { mutableStateOf(BillingPlanOption.YEARLY) }
+    var activeLegalDoc by rememberSaveable { mutableStateOf<LegalDocumentType?>(null) }
+
+    Surface(
+        color = MaterialTheme.colorScheme.background,
+        modifier = modifier.fillMaxSize().testTag("subscription_screen"),
+    ) {
+        Column(
+            modifier =
+            Modifier
+                .fillMaxSize()
+                .statusBarsPadding()
+                .navigationBarsPadding()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp, vertical = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            SubscriptionTopBar(onBack = onBack)
+            PlanStatusHeroCard(state = state)
+            FeatureComparisonCard()
+            PricingPreviewSection(
+                selectedPlan = selectedPlan,
+                onSelectPlan = { selectedPlan = it },
+            )
+            SubscriptionActionsSection(
+                state = state,
+                selectedPlan = selectedPlan,
+                onAction = onAction,
+                onManagePlaySubscription = {
+                    runCatching {
+                        val uri = Uri.parse("https://play.google.com/store/account/subscriptions")
+                        context.startActivity(Intent(Intent.ACTION_VIEW, uri))
+                    }
+                },
+                onOpenLegal = { activeLegalDoc = it },
+            )
+        }
+    }
+
+    activeLegalDoc?.let { doc ->
+        LegalDocumentDialog(type = doc, onDismiss = { activeLegalDoc = null })
+    }
+}
+
+@Composable
+private fun SubscriptionTopBar(onBack: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        IconButton(
+            onClick = onBack,
+            modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).testTag("subscription_back_btn"),
+        ) {
+            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back to Settings")
+        }
+        Text(
+            text = "CrumbRatio Plans",
+            style = MaterialTheme.typography.headlineSmall,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+@Composable
+private fun PlanStatusHeroCard(state: CrumbRatioUiState) {
+    HearthCard {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            HearthWheatEmblem(size = 64.dp)
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Surface(
+                    color =
+                    if (state.isPro) {
+                        MaterialTheme.colorScheme.secondaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.primaryContainer
+                    },
+                    shape = RoundedCornerShape(8.dp),
+                ) {
+                    Text(
+                        text = if (state.isPro) "ACTIVE PLAN: PRO" else "ACTIVE PLAN: FREE",
+                        style = MaterialTheme.typography.labelSmall,
+                        color =
+                        if (state.isPro) {
+                            MaterialTheme.colorScheme.onSecondaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.onPrimaryContainer
+                        },
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                        maxLines = 1,
+                    )
+                }
+                Text(
+                    text = if (state.isPro) "Artisan Pro Bench Unlocked" else "Upgrade to CrumbRatio Pro",
+                    style = MaterialTheme.typography.titleLarge,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text =
+                    if (DistributionInfo.IS_FOSS) {
+                        "FOSS builds include full local Pro preview testing offline."
+                    } else {
+                        "Unlock reverse-time bake planning, crumb journal analytics, printable cards, " +
+                            "and AI crumb diagnostics."
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun FeatureComparisonCard() {
+    val rows =
+        listOf(
+            Triple("Baker's % & Multi-Flour Wheel", "Included", "Included"),
+            Triple("Instant Loaf & Banneton Scaling", "Included", "Included"),
+            Triple("DDT Water Temp & 26+ Formulas", "Included", "Included"),
+            Triple("Fold Timer & Glance Widget", "Included", "Included"),
+            Triple("Reverse-Time Bake Planner", "—", "Pro"),
+            Triple("Starter Feeding Ratio & Kinetics", "—", "Pro"),
+            Triple("Crumb Journal & Formula Compare", "—", "Pro"),
+            Triple("Printable PDF / PNG Kitchen Cards", "—", "Pro"),
+            Triple("AI Crumb Troubleshooter", "—", "Pro"),
+        )
+
+    HearthCard {
+        EditorialSectionHeader(
+            title = "Free vs Pro Comparison",
+            subtitle = "Generous offline core tools, plus advanced artisan planning",
+        )
+        Spacer(modifier = Modifier.height(10.dp))
+        Row(modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp)) {
+            Text("Feature", style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
+            Text(
+                text = "Free",
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.width(64.dp),
+            )
+            Text(
+                text = "Pro",
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.secondary,
+                modifier = Modifier.width(44.dp),
+            )
+        }
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        rows.forEach { (feature, freeCol, proCol) ->
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = feature,
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.weight(1f).padding(end = 8.dp),
+                )
+                Text(
+                    text = freeCol,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    modifier = Modifier.width(64.dp),
+                )
+                Text(
+                    text = proCol,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.secondary,
+                    maxLines = 1,
+                    modifier = Modifier.width(44.dp),
+                )
+            }
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+        }
+    }
+}
+
+@Composable
+private fun PricingPreviewSection(selectedPlan: BillingPlanOption, onSelectPlan: (BillingPlanOption) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            text = "Plan Options (Preview)",
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onBackground,
+        )
+        BillingPlanOption.entries.forEach { option ->
+            val selected = selectedPlan == option
+            Card(
+                modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .clickable { onSelectPlan(option) }
+                    .testTag("plan_card_${option.id}"),
+                shape = MaterialTheme.shapes.medium,
+                colors =
+                CardDefaults.cardColors(
+                    containerColor =
+                    if (selected) {
+                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
+                    } else {
+                        MaterialTheme.colorScheme.surfaceContainerLowest
+                    },
+                ),
+                border =
+                BorderStroke(
+                    width = if (selected) 2.dp else 1.dp,
+                    color =
+                    if (selected) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.outlineVariant
+                    },
+                ),
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Icon(
+                            imageVector =
+                            if (selected) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
+                            contentDescription = null,
+                            tint =
+                            if (selected) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.outline
+                            },
+                        )
+                        Column {
+                            Text(option.title, style = MaterialTheme.typography.titleSmall)
+                            option.badge?.let { badge ->
+                                Text(
+                                    text = badge,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.secondary,
+                                )
+                            }
+                        }
+                    }
+                    Text(
+                        text = option.price,
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SubscriptionActionsSection(
+    state: CrumbRatioUiState,
+    selectedPlan: BillingPlanOption,
+    onAction: (CrumbAction) -> Unit,
+    onManagePlaySubscription: () -> Unit,
+    onOpenLegal: (LegalDocumentType) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Button(
+            onClick = {
+                val targetTier = if (state.isPro) AppTier.FREE else AppTier.PRO
+                onAction(CrumbAction.SetPreviewTier(targetTier))
+            },
+            colors =
+            ButtonDefaults.buttonColors(
+                containerColor =
+                if (state.isPro) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.secondary
+                },
+            ),
+            modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 52.dp).testTag("subscription_primary_cta"),
+        ) {
+            Icon(Icons.Rounded.AutoAwesome, contentDescription = null)
+            Spacer(modifier = Modifier.sizeIn(minWidth = 8.dp))
+            Text(
+                text =
+                if (state.isPro) {
+                    "Pro Active · Switch Back to Free"
+                } else {
+                    "Preview ${selectedPlan.title} Pro Free"
+                },
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            OutlinedButton(
+                onClick = { onAction(CrumbAction.RestorePurchases) },
+                modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("restore_purchases_btn"),
+            ) {
+                Text("Restore Purchases", maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
+            if (!DistributionInfo.IS_FOSS) {
+                OutlinedButton(
+                    onClick = onManagePlaySubscription,
+                    modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("manage_subscription_btn"),
+                ) {
+                    Text("Manage Plan", maxLines = 2, overflow = TextOverflow.Ellipsis)
+                }
+            }
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Center,
+        ) {
+            TextButton(onClick = { onOpenLegal(LegalDocumentType.TERMS) }) {
+                Text("Terms of Service")
+            }
+            TextButton(onClick = { onOpenLegal(LegalDocumentType.PRIVACY) }) {
+                Text("Privacy Policy")
+            }
+        }
+    }
+}

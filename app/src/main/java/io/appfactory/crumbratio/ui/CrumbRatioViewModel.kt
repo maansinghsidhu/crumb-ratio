@@ -1,6 +1,5 @@
 package io.appfactory.crumbratio.ui
 
-import android.app.Activity
 import android.content.Context
 import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.ViewModel
@@ -25,11 +24,14 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
         MutableStateFlow(
             CrumbRatioUiState(
                 isBillingLive = container.entitlementRepository.isBillingLive,
+                authCapabilities = container.accountAuthRepository.capabilities,
                 isFirebaseConfigured = container.accountAuthRepository.isFirebaseConfigured,
                 aiBackendLabel = container.aiAdvisorRepository.backendLabel,
             ),
         )
     val uiState: StateFlow<CrumbRatioUiState> = _uiState.asStateFlow()
+    val accountActions = CrumbAccountActions(container, viewModelScope, _uiState)
+
     private var hasRestoredSavedFormula = false
     private var hasUserEditedFormula = false
 
@@ -49,35 +51,17 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
             container.accountAuthRepository.accountState.collect { a -> _uiState.update { it.copy(accountState = a) } }
         }
         viewModelScope.launch {
+            container.cloudSyncRepository.syncState.collect { sync ->
+                _uiState.update { it.copy(cloudSyncState = sync) }
+            }
+        }
+        viewModelScope.launch {
             container.preferencesRepository.preferences.collect { p -> _uiState.update { it.copy(preferences = p) } }
         }
         viewModelScope.launch {
             container.repository.formulas.collect { formulas ->
                 if (formulas.isNotEmpty()) {
-                    _uiState.update { state ->
-                        if (!hasRestoredSavedFormula && !hasUserEditedFormula) {
-                            hasRestoredSavedFormula = true
-                            val restored =
-                                formulas.find { it.id == state.preferences.selectedFormulaId }
-                                    ?: formulas.first()
-                            CrumbActionReducer.recalculate(
-                                state.copy(
-                                    formulas = formulas,
-                                    activeFormula = restored,
-                                    targetTotalWeightG = restored.defaultTotalWeightG,
-                                    loafCount = restored.defaultLoafCount,
-                                    weightPerLoafG =
-                                    restored.defaultTotalWeightG / restored.defaultLoafCount.coerceAtLeast(1),
-                                    reverseInput = state.reverseInput.copy(formulaName = restored.name),
-                                ),
-                            )
-                        } else if (hasUserEditedFormula) {
-                            state.copy(formulas = formulas)
-                        } else {
-                            val active = formulas.find { it.id == state.activeFormula.id } ?: formulas.first()
-                            CrumbActionReducer.recalculate(state.copy(formulas = formulas, activeFormula = active))
-                        }
-                    }
+                    _uiState.update { state -> applyFormulaListUpdate(state, formulas) }
                 }
             }
         }
@@ -92,6 +76,29 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
                 _uiState.update { it.copy(starterFeedLogs = l) }
             }
         }
+    }
+
+    private fun applyFormulaListUpdate(
+        state: CrumbRatioUiState,
+        formulas: List<io.appfactory.crumbratio.domain.model.BreadFormula>,
+    ): CrumbRatioUiState = if (!hasRestoredSavedFormula && !hasUserEditedFormula) {
+        hasRestoredSavedFormula = true
+        val restored = formulas.find { it.id == state.preferences.selectedFormulaId } ?: formulas.first()
+        CrumbActionReducer.recalculate(
+            state.copy(
+                formulas = formulas,
+                activeFormula = restored,
+                targetTotalWeightG = restored.defaultTotalWeightG,
+                loafCount = restored.defaultLoafCount,
+                weightPerLoafG = restored.defaultTotalWeightG / restored.defaultLoafCount.coerceAtLeast(1),
+                reverseInput = state.reverseInput.copy(formulaName = restored.name),
+            ),
+        )
+    } else if (hasUserEditedFormula) {
+        state.copy(formulas = formulas)
+    } else {
+        val active = formulas.find { it.id == state.activeFormula.id } ?: formulas.first()
+        CrumbActionReducer.recalculate(state.copy(formulas = formulas, activeFormula = active))
     }
 
     fun handleDeepLinkTab(tabKey: String?) {
@@ -109,6 +116,14 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
             is CrumbAction.SelectBakeSubTab -> _uiState.update { it.copy(activeBakeSubTab = action.subTab) }
             is CrumbAction.SelectJournalSubTab -> _uiState.update { it.copy(activeJournalSubTab = action.subTab) }
             is CrumbAction.ClearStatusMessage -> _uiState.update { it.copy(statusMessage = null) }
+            is CrumbAction.OpenAuthScreen ->
+                _uiState.update {
+                    it.copy(showAuthScreen = true, authErrorMessage = null, passwordResetSentTo = null)
+                }
+            is CrumbAction.CloseAuthScreen ->
+                _uiState.update { it.copy(showAuthScreen = false, authErrorMessage = null) }
+            is CrumbAction.OpenSubscriptionScreen -> _uiState.update { it.copy(showSubscriptionScreen = true) }
+            is CrumbAction.CloseSubscriptionScreen -> _uiState.update { it.copy(showSubscriptionScreen = false) }
             is CrumbAction.SelectFormula -> selectFormula(action)
             is CrumbAction.SetScalingMode,
             is CrumbAction.AdjustTotalWeight,
@@ -146,6 +161,10 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
             -> handleBakeSessionAction(action)
             else -> handlePersistenceAndSettings(action)
         }
+    }
+
+    fun dismissReauthDialog() {
+        _uiState.update { it.copy(requiresRecentLoginForDelete = false, authErrorMessage = null) }
     }
 
     private fun selectFormula(action: CrumbAction.SelectFormula) {
@@ -257,6 +276,20 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
                 }
                 is CrumbAction.DeleteJournalEntry -> container.journalRepository.deleteJournalEntry(action.id)
                 is CrumbAction.RunCrumbDiagnosis -> runDiagnosis()
+                is CrumbAction.RestorePurchases -> {
+                    container.entitlementRepository.refreshEntitlements()
+                    val activeTier = container.entitlementRepository.tier.value
+                    _uiState.update {
+                        it.copy(
+                            statusMessage =
+                            if (activeTier == io.appfactory.crumbratio.platform.AppTier.PRO) {
+                                "CrumbRatio Pro plan restored."
+                            } else {
+                                "No prior Pro purchase found on this device."
+                            },
+                        )
+                    }
+                }
                 else ->
                     applySettingsAction(container, action) { msg ->
                         _uiState.update { it.copy(statusMessage = msg) }
@@ -281,22 +314,6 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
             )
         val report = container.aiAdvisorRepository.diagnose(request)
         _uiState.update { it.copy(diagnosticReport = report, isDiagnosing = false) }
-    }
-
-    fun signInAccount(activity: Activity?) {
-        viewModelScope.launch {
-            container.accountAuthRepository
-                .signIn(activity)
-                .onSuccess { s -> _uiState.update { it.copy(statusMessage = "Signed in as ${s.displayName}.") } }
-                .onFailure { e -> _uiState.update { it.copy(statusMessage = "Sign-in unavailable: ${e.message}") } }
-        }
-    }
-
-    fun signOutAccount() {
-        viewModelScope.launch {
-            container.accountAuthRepository.signOut()
-            _uiState.update { it.copy(statusMessage = "Signed out.") }
-        }
     }
 
     fun exportCard(context: Context, format: String) {
@@ -357,13 +374,14 @@ private suspend fun applySettingsAction(container: AppContainer, action: CrumbAc
     when (action) {
         is CrumbAction.SetPreviewTier -> {
             container.entitlementRepository.setPreviewTier(action.tier)
-            onStatus("Switched tier to ${action.tier.name}.")
+            onStatus("Switched plan to ${action.tier.name}.")
         }
         is CrumbAction.SetUseCelsius -> container.preferencesRepository.setUseCelsius(action.useCelsius)
         is CrumbAction.SetDynamicColor -> container.preferencesRepository.setDynamicColor(action.enabled)
         is CrumbAction.SetThemeMode -> container.preferencesRepository.setThemeMode(action.mode)
         is CrumbAction.SetNotificationsEnabled ->
             container.preferencesRepository.setNotificationsEnabled(action.enabled)
+        is CrumbAction.SetHapticsEnabled -> container.preferencesRepository.setHapticsEnabled(action.enabled)
         is CrumbAction.DismissOnboarding -> container.preferencesRepository.setOnboardingDismissed(true)
         else -> Unit
     }

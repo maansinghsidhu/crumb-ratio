@@ -26,6 +26,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -34,6 +35,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.crumbratio.ui.theme.MonoMetricStyle
+
+val LocalHapticsEnabled = staticCompositionLocalOf { true }
 
 @Composable
 fun HearthCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
@@ -86,6 +89,7 @@ fun MetricStepperRow(
     valueTag: String = "",
 ) {
     val haptic = LocalHapticFeedback.current
+    val hapticsEnabled = LocalHapticsEnabled.current
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -101,11 +105,13 @@ fun MetricStepperRow(
         )
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             FilledTonalIconButton(
                 onClick = {
-                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    if (hapticsEnabled) {
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    }
                     onDecrement()
                 },
                 modifier =
@@ -120,11 +126,14 @@ fun MetricStepperRow(
                 style = MonoMetricStyle,
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
+                softWrap = false,
                 modifier = if (valueTag.isNotEmpty()) Modifier.testTag(valueTag) else Modifier,
             )
             FilledTonalIconButton(
                 onClick = {
-                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    if (hapticsEnabled) {
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    }
                     onIncrement()
                 },
                 modifier =
@@ -238,7 +247,7 @@ fun ProPreviewGateCard(
                 .testTag("unlock_pro_preview_button"),
         ) {
             Text(
-                text = "Enable Pro Preview (Free Local Toggle)",
+                text = "Try Pro Features (Preview)",
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

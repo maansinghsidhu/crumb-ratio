@@ -24,6 +24,7 @@ data class UserPreferences(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val onboardingDismissed: Boolean = false,
     val notificationsEnabled: Boolean = true,
+    val hapticsEnabled: Boolean = true,
     val selectedFormulaId: String = "country-sourdough-boule",
 )
 
@@ -36,6 +37,7 @@ class UserPreferencesRepository(private val dataStore: DataStore<Preferences>) {
         val themeMode = stringPreferencesKey("theme_mode")
         val onboardingDismissed = booleanPreferencesKey("onboarding_dismissed")
         val notificationsEnabled = booleanPreferencesKey("notifications_enabled")
+        val hapticsEnabled = booleanPreferencesKey("haptics_enabled")
         val selectedFormulaId = stringPreferencesKey("selected_formula_id")
     }
 
@@ -50,6 +52,7 @@ class UserPreferencesRepository(private val dataStore: DataStore<Preferences>) {
                 }.getOrDefault(ThemeMode.SYSTEM),
                 onboardingDismissed = prefs[Keys.onboardingDismissed] ?: false,
                 notificationsEnabled = prefs[Keys.notificationsEnabled] ?: true,
+                hapticsEnabled = prefs[Keys.hapticsEnabled] ?: true,
                 selectedFormulaId = prefs[Keys.selectedFormulaId] ?: "country-sourdough-boule",
             )
         }
@@ -72,6 +75,10 @@ class UserPreferencesRepository(private val dataStore: DataStore<Preferences>) {
 
     suspend fun setNotificationsEnabled(enabled: Boolean) {
         dataStore.edit { it[Keys.notificationsEnabled] = enabled }
+    }
+
+    suspend fun setHapticsEnabled(enabled: Boolean) {
+        dataStore.edit { it[Keys.hapticsEnabled] = enabled }
     }
 
     suspend fun setSelectedFormulaId(formulaId: String) {

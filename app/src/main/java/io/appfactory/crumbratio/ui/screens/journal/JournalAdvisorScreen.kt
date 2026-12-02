@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -39,7 +40,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -72,6 +73,7 @@ fun JournalAdvisorScreen(state: CrumbRatioUiState, onAction: (CrumbAction) -> Un
                     selected = state.activeJournalSubTab == subTab,
                     onClick = { onAction(CrumbAction.SelectJournalSubTab(subTab)) },
                     shape = SegmentedButtonDefaults.itemShape(index, JournalSubTab.entries.size),
+                    icon = {},
                     modifier = Modifier.testTag(tag),
                 ) {
                     Text(subTab.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -103,7 +105,7 @@ fun JournalAdvisorScreen(state: CrumbRatioUiState, onAction: (CrumbAction) -> Un
 
 @Composable
 private fun BakeJournalSection(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit) {
-    var showAddDialog by remember { mutableStateOf(false) }
+    var showAddDialog by rememberSaveable { mutableStateOf(false) }
 
     LazyColumn(
         contentPadding = PaddingValues(16.dp),
@@ -275,7 +277,11 @@ private fun FormulaComparisonCard(state: CrumbRatioUiState, onAction: (CrumbActi
         CompareMetricRow("Salt", "${formulaA.saltPercent}%", "${formulaB.saltPercent}%")
         CompareMetricRow("Bulk Time", "${formulaA.defaultBulkMinutes}m", "${formulaB.defaultBulkMinutes}m")
         CompareMetricRow("Cold Retard", "${formulaA.defaultColdRetardHours}h", "${formulaB.defaultColdRetardHours}h")
-        CompareMetricRow("Bake Temp", "${formulaA.bakeTempC}°C", "${formulaB.bakeTempC}°C")
+        CompareMetricRow(
+            "Bake Temp",
+            DdtCalculatorEngine.formatTemp(formulaA.bakeTempC.toDouble(), state.preferences.useCelsius),
+            DdtCalculatorEngine.formatTemp(formulaB.bakeTempC.toDouble(), state.preferences.useCelsius),
+        )
     }
 }
 
@@ -311,6 +317,7 @@ private fun CompareMetricRow(metric: String, valA: String, valB: String) {
 @Composable
 private fun AiCrumbLabSection(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit) {
     LazyColumn(
+        modifier = Modifier.imePadding(),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
@@ -425,11 +432,11 @@ private fun AddJournalEntryDialog(
     onDismiss: () -> Unit,
     onConfirm: (Double, Int, Int, String, String, String) -> Unit,
 ) {
-    var humidity by remember { mutableIntStateOf(55) }
-    var rating by remember { mutableIntStateOf(5) }
-    var crustNotes by remember { mutableStateOf("") }
-    var crumbNotes by remember { mutableStateOf("") }
-    var photoLabel by remember { mutableStateOf("") }
+    var humidity by rememberSaveable { mutableIntStateOf(55) }
+    var rating by rememberSaveable { mutableIntStateOf(5) }
+    var crustNotes by rememberSaveable { mutableStateOf("") }
+    var crumbNotes by rememberSaveable { mutableStateOf("") }
+    var photoLabel by rememberSaveable { mutableStateOf("") }
 
     AlertDialog(
         onDismissRequest = onDismiss,

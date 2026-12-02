@@ -215,14 +215,26 @@ object RecipeCardExporter {
         }
     }
 
-    private fun createExportFile(context: Context, fileName: String): File {
-        val dir = File(context.cacheDir, "exports").apply { mkdirs() }
-        return File(dir, fileName)
+    suspend fun clearExportCache(context: Context): Long = withContext(Dispatchers.IO) {
+        val dir = File(context.cacheDir, "exports")
+        if (!dir.exists()) {
+            0L
+        } else {
+            dir.listFiles()?.filter { it.isFile }?.sumOf { file ->
+                val len = file.length()
+                if (file.delete()) len else 0L
+            } ?: 0L
+        }
     }
-
-    private fun safeSlug(name: String): String = name
-        .lowercase()
-        .replace(Regex("[^a-z0-9]+"), "-")
-        .trim('-')
-        .ifBlank { "crumb-formula" }
 }
+
+private fun createExportFile(context: Context, fileName: String): File {
+    val dir = File(context.cacheDir, "exports").apply { mkdirs() }
+    return File(dir, fileName)
+}
+
+private fun safeSlug(name: String): String = name
+    .lowercase()
+    .replace(Regex("[^a-z0-9]+"), "-")
+    .trim('-')
+    .ifBlank { "crumb-formula" }

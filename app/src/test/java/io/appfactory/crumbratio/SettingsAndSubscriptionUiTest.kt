@@ -46,12 +46,12 @@ class SettingsAndSubscriptionUiTest {
                     state =
                     CrumbRatioUiState(
                         authCapabilities =
-                            AuthCapabilities(
-                                isSignInSupported = false,
-                                isEmailAuthSupported = false,
-                                isCloudSyncSupported = false,
-                                isLiveFirebaseConfigured = false,
-                            ),
+                        AuthCapabilities(
+                            isSignInSupported = false,
+                            isEmailAuthSupported = false,
+                            isCloudSyncSupported = false,
+                            isLiveFirebaseConfigured = false,
+                        ),
                     ),
                     onAction = {},
                     onSyncNow = {},
@@ -76,12 +76,12 @@ class SettingsAndSubscriptionUiTest {
                     CrumbRatioUiState(
                         accountState = AccountState.SignedOut,
                         authCapabilities =
-                            AuthCapabilities(
-                                isSignInSupported = true,
-                                isEmailAuthSupported = true,
-                                isCloudSyncSupported = true,
-                                isLiveFirebaseConfigured = false,
-                            ),
+                        AuthCapabilities(
+                            isSignInSupported = true,
+                            isEmailAuthSupported = true,
+                            isCloudSyncSupported = true,
+                            isLiveFirebaseConfigured = false,
+                        ),
                     ),
                     onAction = {},
                     onSyncNow = {},
@@ -106,20 +106,20 @@ class SettingsAndSubscriptionUiTest {
                     state =
                     CrumbRatioUiState(
                         accountState =
-                            AccountState.SignedIn(
-                                uid = "uid-baker-1",
-                                displayName = "Clara Hearth",
-                                email = "clara@crumbratio.app",
-                                provider = AuthProvider.GOOGLE,
-                                isPreviewSession = false,
-                            ),
+                        AccountState.SignedIn(
+                            uid = "uid-baker-1",
+                            displayName = "Clara Hearth",
+                            email = "clara@crumbratio.app",
+                            provider = AuthProvider.GOOGLE,
+                            isPreviewSession = false,
+                        ),
                         authCapabilities =
-                            AuthCapabilities(
-                                isSignInSupported = true,
-                                isEmailAuthSupported = true,
-                                isCloudSyncSupported = true,
-                                isLiveFirebaseConfigured = true,
-                            ),
+                        AuthCapabilities(
+                            isSignInSupported = true,
+                            isEmailAuthSupported = true,
+                            isCloudSyncSupported = true,
+                            isLiveFirebaseConfigured = true,
+                        ),
                     ),
                     onAction = {},
                     onSyncNow = {},

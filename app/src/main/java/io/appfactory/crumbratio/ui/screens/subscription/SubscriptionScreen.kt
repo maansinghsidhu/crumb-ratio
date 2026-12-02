@@ -59,12 +59,7 @@ import io.appfactory.crumbratio.ui.components.HearthWheatEmblem
 import io.appfactory.crumbratio.ui.components.LegalDocumentDialog
 import io.appfactory.crumbratio.ui.components.LegalDocumentType
 
-private enum class BillingPlanOption(
-    val id: String,
-    val title: String,
-    val price: String,
-    val badge: String?,
-) {
+private enum class BillingPlanOption(val id: String, val title: String, val price: String, val badge: String?) {
     MONTHLY("monthly", "Monthly", "$2.99 / mo", null),
     YEARLY("yearly", "Yearly", "$19.99 / yr", "SAVE 44%"),
     LIFETIME("lifetime", "Lifetime", "$39.99 once", "ONE-TIME"),
@@ -285,21 +280,21 @@ private fun PricingPreviewSection(selectedPlan: BillingPlanOption, onSelectPlan:
                 colors =
                 CardDefaults.cardColors(
                     containerColor =
-                        if (selected) {
-                            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
-                        } else {
-                            MaterialTheme.colorScheme.surfaceContainerLowest
-                        },
+                    if (selected) {
+                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
+                    } else {
+                        MaterialTheme.colorScheme.surfaceContainerLowest
+                    },
                 ),
                 border =
                 BorderStroke(
                     width = if (selected) 2.dp else 1.dp,
                     color =
-                        if (selected) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.outlineVariant
-                        },
+                    if (selected) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.outlineVariant
+                    },
                 ),
             ) {
                 Row(
@@ -364,11 +359,11 @@ private fun SubscriptionActionsSection(
             colors =
             ButtonDefaults.buttonColors(
                 containerColor =
-                    if (state.isPro) {
-                        MaterialTheme.colorScheme.primary
-                    } else {
-                        MaterialTheme.colorScheme.secondary
-                    },
+                if (state.isPro) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.secondary
+                },
             ),
             modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 52.dp).testTag("subscription_primary_cta"),
         ) {

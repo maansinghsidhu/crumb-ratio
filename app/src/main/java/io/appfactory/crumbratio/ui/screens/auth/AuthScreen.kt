@@ -33,9 +33,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -288,24 +285,36 @@ private fun AuthEmailFormCard(
 
 @Composable
 private fun AuthModeToggleRow(isCreateMode: Boolean, onModeChange: (Boolean) -> Unit) {
-    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-        SegmentedButton(
-            selected = !isCreateMode,
-            onClick = { onModeChange(false) },
-            shape = SegmentedButtonDefaults.itemShape(0, 2),
-            icon = {},
-            modifier = Modifier.testTag("auth_mode_signin"),
-        ) {
-            Text("Sign In", maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
-        }
-        SegmentedButton(
-            selected = isCreateMode,
-            onClick = { onModeChange(true) },
-            shape = SegmentedButtonDefaults.itemShape(1, 2),
-            icon = {},
-            modifier = Modifier.testTag("auth_mode_signup"),
-        ) {
-            Text("Create Account", maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        if (!isCreateMode) {
+            Button(
+                onClick = { onModeChange(false) },
+                modifier = Modifier.weight(1f).sizeIn(minHeight = 48.dp).testTag("auth_mode_signin"),
+            ) {
+                Text("Sign In", maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+            }
+            OutlinedButton(
+                onClick = { onModeChange(true) },
+                modifier = Modifier.weight(1f).sizeIn(minHeight = 48.dp).testTag("auth_mode_signup"),
+            ) {
+                Text("Create Account", maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+            }
+        } else {
+            OutlinedButton(
+                onClick = { onModeChange(false) },
+                modifier = Modifier.weight(1f).sizeIn(minHeight = 48.dp).testTag("auth_mode_signin"),
+            ) {
+                Text("Sign In", maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+            }
+            Button(
+                onClick = { onModeChange(true) },
+                modifier = Modifier.weight(1f).sizeIn(minHeight = 48.dp).testTag("auth_mode_signup"),
+            ) {
+                Text("Create Account", maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+            }
         }
     }
 }
@@ -415,10 +424,7 @@ private fun PasswordResetDialog(
         modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text("Reset Password") },
         text = {
-            Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
                     text = "Enter your account email to receive a password reset link.",
                     style = MaterialTheme.typography.bodySmall,
@@ -467,10 +473,7 @@ fun ReauthenticateDialog(
             .testTag("reauth_delete_dialog"),
         title = { Text("Verify Your Identity") },
         text = {
-            Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
                     text =
                     "Before permanently deleting your cloud data and account, please verify your recent sign-in.",

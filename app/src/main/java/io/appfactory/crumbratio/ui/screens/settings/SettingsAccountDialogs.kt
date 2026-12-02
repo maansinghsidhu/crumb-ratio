@@ -3,8 +3,6 @@ package io.appfactory.crumbratio.ui.screens.settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -69,10 +67,7 @@ internal fun DeleteAccountStep1Dialog(onDismiss: () -> Unit, onContinue: () -> U
             .testTag("delete_account_step1_dialog"),
         title = { Text("Delete Cloud Account?") },
         text = {
-            Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
                     text =
                     "This permanently deletes your CrumbRatio cloud account and removes all synced cloud " +
@@ -117,10 +112,7 @@ internal fun DeleteAccountStep2Dialog(onDismiss: () -> Unit, onConfirmPermanentD
             .testTag("delete_account_step2_dialog"),
         title = { Text("Final Confirmation") },
         text = {
-            Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
                     text = "Type DELETE below to permanently erase your cloud account and synced backups.",
                     style = MaterialTheme.typography.bodySmall,
@@ -195,16 +187,14 @@ internal fun ImportJsonDialog(onDismiss: () -> Unit, onImport: (String) -> Unit)
         modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text("Import Recipe Pack JSON") },
         text = {
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                OutlinedTextField(
-                    value = rawJson,
-                    onValueChange = { rawJson = it },
-                    label = { Text("Paste CrumbRatio JSON pack") },
-                    minLines = 4,
-                    maxLines = 8,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
+            OutlinedTextField(
+                value = rawJson,
+                onValueChange = { rawJson = it },
+                label = { Text("Paste CrumbRatio JSON pack") },
+                minLines = 4,
+                maxLines = 8,
+                modifier = Modifier.fillMaxWidth(),
+            )
         },
         confirmButton = {
             TextButton(onClick = { onImport(rawJson) }, enabled = rawJson.isNotBlank()) { Text("Import") }

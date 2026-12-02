@@ -173,7 +173,7 @@ class CrumbAccountActions(
             container.accountAuthRepository
                 .reauthenticateWithGoogle(activity)
                 .onSuccess { deleteAccount() }
-                .onFailure { err -> setAuthError(err) }
+                .onFailure { err -> uiState.applyAuthError(err) }
         }
     }
 
@@ -182,7 +182,7 @@ class CrumbAccountActions(
             container.accountAuthRepository
                 .reauthenticateWithEmail(password)
                 .onSuccess { deleteAccount() }
-                .onFailure { err -> setAuthError(err) }
+                .onFailure { err -> uiState.applyAuthError(err) }
         }
     }
 

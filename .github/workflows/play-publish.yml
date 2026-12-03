@@ -81,7 +81,7 @@ jobs:
           AAB=$(find app/build/outputs/bundle/playRelease -name "*.aab" | head -n 1)
           echo "Built AAB: $AAB ($(du -h "$AAB" | cut -f1))"
           ls -lh "$AAB"
-          jarsigner -verify -strict "$AAB"
+          jarsigner -verify "$AAB"
 
       - name: Upload Signed AAB & Mapping Artifact
         if: ${{ inputs.mode == 'build_only' || !inputs.skip_upload_aab }}

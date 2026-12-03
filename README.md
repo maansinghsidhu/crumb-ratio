@@ -2,6 +2,14 @@
 
 ![CrumbRatio Feature Graphic](fastlane/metadata/android/en-US/images/featureGraphic.png)
 
+<!-- SCREENSHOTS:START -->
+## Screenshots
+
+| Screen 1 | Screen 2 | Screen 3 | Screen 4 |
+| :---: | :---: | :---: | :---: |
+| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="210" alt="crumb-ratio screenshot 1" /> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="210" alt="crumb-ratio screenshot 2" /> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="210" alt="crumb-ratio screenshot 3" /> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="210" alt="crumb-ratio screenshot 4" /> |
+<!-- SCREENSHOTS:END -->
+
 > Offline sourdough & bread baker's percentage calculator, DDT water-temp math & fermentation fold scheduler.
 
 **[App Website](https://maansinghsidhu.github.io/northfield-software-ltd/apps/crumb-ratio.html)** · **[GitHub Releases](https://github.com/maansinghsidhu/crumb-ratio/releases)**

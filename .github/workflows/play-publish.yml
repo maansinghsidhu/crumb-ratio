@@ -54,15 +54,21 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Decode Play Upload Keystore
+      - name: Decode Play Upload Keystore & Firebase Config
         env:
           KEYSTORE_BASE64: ${{ secrets.PLAY_KEYSTORE_BASE64 }}
+          GOOGLE_SERVICES_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ]; then
             echo "::error::Missing PLAY_KEYSTORE_BASE64 secret. Configure signing secrets before publishing."
             exit 1
           fi
           echo "$KEYSTORE_BASE64" | base64 -d > app/upload-keystore.jks
+          if [ -n "$GOOGLE_SERVICES_BASE64" ]; then
+            echo "$GOOGLE_SERVICES_BASE64" | base64 -d > app/src/play/google-services.json
+          else
+            echo "::warning::GOOGLE_SERVICES_JSON_BASE64 secret not set; building without live Firebase config."
+          fi
 
       - name: Build Signed Play Release AAB
         if: ${{ inputs.mode == 'build_only' || !inputs.skip_upload_aab }}
@@ -126,7 +132,7 @@ jobs:
 
           fastlane supply \
             --json_key play-service-account.json \
-            --package_name io.appfactory.crumbratio \
+            --package_name com.crumbratio \
             --track "${{ inputs.track }}" \
             --release_status "${{ inputs.status }}" \
             --metadata_path fastlane/metadata/android \
@@ -135,4 +141,4 @@ jobs:
 
       - name: Clean up Keystore
         if: always()
-        run: rm -f app/upload-keystore.jks play-service-account.json
+        run: rm -f app/upload-keystore.jks app/src/play/google-services.json play-service-account.json

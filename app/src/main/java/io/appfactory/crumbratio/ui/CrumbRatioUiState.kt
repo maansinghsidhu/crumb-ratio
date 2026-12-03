@@ -1,5 +1,6 @@
 package io.appfactory.crumbratio.ui
 
+import android.app.Activity
 import androidx.annotation.StringRes
 import io.appfactory.crumbratio.R
 import io.appfactory.crumbratio.data.preferences.ThemeMode
@@ -30,6 +31,8 @@ import io.appfactory.crumbratio.domain.model.StarterRatioPreset
 import io.appfactory.crumbratio.platform.AccountState
 import io.appfactory.crumbratio.platform.AppTier
 import io.appfactory.crumbratio.platform.AuthCapabilities
+import io.appfactory.crumbratio.platform.BillingCatalogState
+import io.appfactory.crumbratio.platform.BillingPlan
 import io.appfactory.crumbratio.platform.CloudSyncState
 import io.appfactory.crumbratio.platform.EntitlementSource
 
@@ -90,6 +93,7 @@ data class CrumbRatioUiState(
     val tier: AppTier = AppTier.FREE,
     val entitlementSource: EntitlementSource = EntitlementSource.DEFAULT_FREE,
     val isBillingLive: Boolean = false,
+    val billingCatalog: BillingCatalogState = BillingCatalogState(),
     val accountState: AccountState = AccountState.SignedOut,
     val authCapabilities: AuthCapabilities =
         AuthCapabilities(
@@ -254,6 +258,8 @@ sealed interface CrumbAction {
     data object CloseSubscriptionScreen : CrumbAction
 
     data object RestorePurchases : CrumbAction
+
+    data class PurchaseSubscription(val activity: Activity?, val plan: BillingPlan) : CrumbAction
 
     data class ImportRecipePackJson(val rawJson: String) : CrumbAction
 

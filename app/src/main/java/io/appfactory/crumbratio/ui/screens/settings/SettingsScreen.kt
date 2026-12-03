@@ -790,13 +790,15 @@ private fun CollapsibleDeveloperPreviewCard(state: CrumbRatioUiState, onAction: 
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
-                    Switch(
-                        checked = state.isPro,
-                        onCheckedChange = { checked ->
-                            onAction(CrumbAction.SetPreviewTier(if (checked) AppTier.PRO else AppTier.FREE))
-                        },
-                        modifier = Modifier.testTag("pro_preview_toggle_switch"),
-                    )
+                    if (!state.isBillingLive || BuildConfig.DEBUG) {
+                        Switch(
+                            checked = state.isPro,
+                            onCheckedChange = { checked ->
+                                onAction(CrumbAction.SetPreviewTier(if (checked) AppTier.PRO else AppTier.FREE))
+                            },
+                            modifier = Modifier.testTag("pro_preview_toggle_switch"),
+                        )
+                    }
                 }
             }
         }

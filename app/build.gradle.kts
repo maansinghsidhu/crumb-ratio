@@ -19,7 +19,7 @@ android {
         applicationId = "io.appfactory.crumbratio"
         minSdk = 26
         targetSdk = 35
-        versionCode = 10000
+        versionCode = 10001
         versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -44,6 +44,8 @@ android {
         }
         create("play") {
             dimension = "distribution"
+            applicationId = "com.crumbratio"
+            buildConfigField("boolean", "BILLING_ENABLED", "true")
             buildConfigField(
                 "String",
                 "FIREBASE_TENANT_ID",
@@ -179,6 +181,7 @@ dependencies {
     "playImplementation"(libs.firebase.firestore)
     "playImplementation"(libs.firebase.ai)
     "playImplementation"(libs.kotlinx.coroutines.play.services)
+    "playImplementation"(libs.play.billing.ktx)
     "playImplementation"("com.google.android.play:review-ktx:2.0.2")
 
     debugImplementation(libs.androidx.compose.ui.tooling)

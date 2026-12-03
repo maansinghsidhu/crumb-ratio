@@ -521,7 +521,13 @@ private fun ReverseScheduleSection(state: CrumbRatioUiState, onAction: (CrumbAct
                 ProPreviewGateCard(
                     featureTitle = stringResource(R.string.reverse_pro_title),
                     featureSummary = stringResource(R.string.reverse_pro_summary),
-                    onUnlockProPreview = { onAction(CrumbAction.SetPreviewTier(AppTier.PRO)) },
+                    onUnlockProPreview = {
+                        if (state.isBillingLive) {
+                            onAction(CrumbAction.OpenSubscriptionScreen)
+                        } else {
+                            onAction(CrumbAction.SetPreviewTier(AppTier.PRO))
+                        }
+                    },
                 )
             }
             return@LazyColumn

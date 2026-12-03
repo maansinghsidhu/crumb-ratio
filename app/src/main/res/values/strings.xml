@@ -422,6 +422,7 @@
     <string name="subscription_feat_cards">Printable PDF / PNG Kitchen Cards</string>
     <string name="subscription_feat_ai">AI Crumb Troubleshooter</string>
     <string name="subscription_plan_options_title">Plan Options (Preview)</string>
+    <string name="subscription_plan_options_live_title">Choose Your Plan</string>
     <string name="plan_monthly_title">Monthly</string>
     <string name="plan_monthly_price">$2.99 / mo</string>
     <string name="plan_yearly_title">Yearly</string>
@@ -432,6 +433,8 @@
     <string name="plan_lifetime_badge">ONE-TIME</string>
     <string name="subscription_cta_switch_free">Pro Active · Switch Back to Free</string>
     <string name="subscription_cta_preview_pro">Preview %1$s Pro Free</string>
+    <string name="subscription_cta_subscribe_pro">Subscribe · %1$s</string>
+    <string name="subscription_cta_manage_active_pro">Pro Active · Manage on Google Play</string>
     <string name="action_restore_purchases">Restore Purchases</string>
     <string name="action_manage_plan">Manage Plan</string>
 

@@ -4,6 +4,7 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import io.appfactory.crumbratio.data.preferences.ThemeMode
 import io.appfactory.crumbratio.data.preferences.UserPreferencesRepository
 import io.appfactory.crumbratio.platform.AppTier
+import io.appfactory.crumbratio.platform.BillingPlan
 import io.appfactory.crumbratio.platform.EntitlementSource
 import io.appfactory.crumbratio.platform.LocalPreviewEntitlementRepository
 import kotlinx.coroutines.flow.first
@@ -50,6 +51,14 @@ class EntitlementAndPreferencesTest {
         reloadedFreeRepo.refreshEntitlements()
         assertEquals(AppTier.FREE, reloadedFreeRepo.tier.value)
         assertEquals(EntitlementSource.DEFAULT_FREE, reloadedFreeRepo.source.value)
+    }
+
+    @Test
+    fun billingPlansExposeConfiguredPlaySubscriptionProductIds() {
+        assertEquals("crumbratio_pro_monthly", BillingPlan.MONTHLY.productId)
+        assertEquals("crumbratio_pro_yearly", BillingPlan.YEARLY.productId)
+        assertEquals(BillingPlan.MONTHLY, BillingPlan.fromProductId("crumbratio_pro_monthly"))
+        assertEquals(BillingPlan.YEARLY, BillingPlan.fromProductId("crumbratio_pro_yearly"))
     }
 
     @Test

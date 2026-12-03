@@ -50,6 +50,11 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
             container.entitlementRepository.source.collect { s -> _uiState.update { it.copy(entitlementSource = s) } }
         }
         viewModelScope.launch {
+            container.entitlementRepository.billingCatalog.collect { catalog ->
+                _uiState.update { it.copy(billingCatalog = catalog) }
+            }
+        }
+        viewModelScope.launch {
             container.accountAuthRepository.accountState.collect { a -> _uiState.update { it.copy(accountState = a) } }
         }
         viewModelScope.launch {
@@ -312,6 +317,14 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
                 }
                 is CrumbAction.DeleteJournalEntry -> container.journalRepository.deleteJournalEntry(action.id)
                 is CrumbAction.RunCrumbDiagnosis -> runDiagnosis()
+                is CrumbAction.PurchaseSubscription -> {
+                    container.entitlementRepository
+                        .launchSubscriptionPurchase(action.activity, action.plan)
+                        .onSuccess { msg -> _uiState.update { it.copy(statusMessage = msg) } }
+                        .onFailure { err ->
+                            _uiState.update { it.copy(statusMessage = err.message ?: "Unable to complete purchase.") }
+                        }
+                }
                 is CrumbAction.RestorePurchases -> {
                     container.entitlementRepository.refreshEntitlements()
                     val activeTier = container.entitlementRepository.tier.value

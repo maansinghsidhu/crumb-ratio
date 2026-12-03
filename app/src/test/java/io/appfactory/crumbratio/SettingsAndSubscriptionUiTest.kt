@@ -272,7 +272,6 @@ class SettingsAndSubscriptionUiTest {
         composeRule.onNodeWithText("Free vs Pro Comparison").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("plan_card_monthly").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("plan_card_yearly").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithTag("plan_card_lifetime").performScrollTo().assertIsDisplayed()
 
         composeRule.onNodeWithTag("plan_card_monthly").performScrollTo().performClick()
         composeRule.onNodeWithTag("subscription_primary_cta").performScrollTo().assertIsDisplayed().performClick()

@@ -89,7 +89,13 @@ fun JournalAdvisorScreen(state: CrumbRatioUiState, onAction: (CrumbAction) -> Un
                     ProPreviewGateCard(
                         featureTitle = stringResource(R.string.journal_pro_title),
                         featureSummary = stringResource(R.string.journal_pro_summary, state.aiBackendLabel),
-                        onUnlockProPreview = { onAction(CrumbAction.SetPreviewTier(AppTier.PRO)) },
+                        onUnlockProPreview = {
+                            if (state.isBillingLive) {
+                                onAction(CrumbAction.OpenSubscriptionScreen)
+                            } else {
+                                onAction(CrumbAction.SetPreviewTier(AppTier.PRO))
+                            }
+                        },
                     )
                 }
             }

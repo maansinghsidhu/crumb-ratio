@@ -1,12 +1,12 @@
 package io.appfactory.crumbratio.platform
 
+import android.app.Activity
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
-import io.appfactory.crumbratio.BuildConfig
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -19,8 +19,8 @@ import kotlinx.coroutines.launch
 private val Context.entitlementDataStore: DataStore<Preferences> by preferencesDataStore(name = "entitlements")
 
 /**
- * Local DataStore-backed EntitlementRepository for pre-Play-Console builds and FOSS builds.
- * Accepts an injectable [dataStore] so Robolectric tests run with isolated temp-dir files.
+ * Local DataStore-backed EntitlementRepository for FOSS builds and Robolectric tests.
+ * Accepts an injectable [dataStore] so unit tests run with isolated temp-dir files.
  */
 class LocalPreviewEntitlementRepository(
     private val dataStore: DataStore<Preferences>,
@@ -34,10 +34,12 @@ class LocalPreviewEntitlementRepository(
     private val tierKey = stringPreferencesKey("preview_tier")
     private val _tier = MutableStateFlow(AppTier.FREE)
     private val _source = MutableStateFlow(EntitlementSource.DEFAULT_FREE)
+    private val _billingCatalog = MutableStateFlow(BillingCatalogState())
 
     override val tier: StateFlow<AppTier> = _tier.asStateFlow()
     override val source: StateFlow<EntitlementSource> = _source.asStateFlow()
-    override val isBillingLive: Boolean = BuildConfig.BILLING_ENABLED
+    override val isBillingLive: Boolean = false
+    override val billingCatalog: StateFlow<BillingCatalogState> = _billingCatalog.asStateFlow()
 
     init {
         scope.launch { refreshEntitlements() }
@@ -54,6 +56,11 @@ class LocalPreviewEntitlementRepository(
         val saved = dataStore.data.first()[tierKey]
         val parsed = runCatching { AppTier.valueOf(saved ?: AppTier.FREE.name) }.getOrDefault(AppTier.FREE)
         applyTier(parsed)
+    }
+
+    override suspend fun launchSubscriptionPurchase(activity: Activity?, plan: BillingPlan): Result<String> {
+        setPreviewTier(AppTier.PRO)
+        return Result.success("Pro preview unlocked locally.")
     }
 
     private fun applyTier(newTier: AppTier) {

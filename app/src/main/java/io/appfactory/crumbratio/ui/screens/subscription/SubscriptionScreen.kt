@@ -1,5 +1,8 @@
 package io.appfactory.crumbratio.ui.screens.subscription
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
 import android.net.Uri
 import androidx.annotation.StringRes
@@ -53,6 +56,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.crumbratio.R
 import io.appfactory.crumbratio.platform.AppTier
+import io.appfactory.crumbratio.platform.BillingPlan
 import io.appfactory.crumbratio.platform.DistributionInfo
 import io.appfactory.crumbratio.ui.CrumbAction
 import io.appfactory.crumbratio.ui.CrumbRatioUiState
@@ -62,10 +66,9 @@ import io.appfactory.crumbratio.ui.components.HearthWheatEmblem
 import io.appfactory.crumbratio.ui.components.LegalDocumentDialog
 import io.appfactory.crumbratio.ui.components.LegalDocumentType
 
-private enum class BillingPlanOption(val id: String) {
-    MONTHLY("monthly"),
-    YEARLY("yearly"),
-    LIFETIME("lifetime"),
+private enum class BillingPlanOption(val id: String, val billingPlan: BillingPlan) {
+    MONTHLY("monthly", BillingPlan.MONTHLY),
+    YEARLY("yearly", BillingPlan.YEARLY),
     ;
 
     @get:StringRes
@@ -74,7 +77,6 @@ private enum class BillingPlanOption(val id: String) {
             when (this) {
                 MONTHLY -> R.string.plan_monthly_title
                 YEARLY -> R.string.plan_yearly_title
-                LIFETIME -> R.string.plan_lifetime_title
             }
 
     @get:StringRes
@@ -83,7 +85,6 @@ private enum class BillingPlanOption(val id: String) {
             when (this) {
                 MONTHLY -> R.string.plan_monthly_price
                 YEARLY -> R.string.plan_yearly_price
-                LIFETIME -> R.string.plan_lifetime_price
             }
 
     val badgeRes: Int?
@@ -91,7 +92,6 @@ private enum class BillingPlanOption(val id: String) {
             when (this) {
                 MONTHLY -> null
                 YEARLY -> R.string.plan_yearly_badge
-                LIFETIME -> R.string.plan_lifetime_badge
             }
 }
 
@@ -124,6 +124,7 @@ fun SubscriptionScreen(
             PlanStatusHeroCard(state = state)
             FeatureComparisonCard()
             PricingPreviewSection(
+                state = state,
                 selectedPlan = selectedPlan,
                 onSelectPlan = { selectedPlan = it },
             )
@@ -131,6 +132,9 @@ fun SubscriptionScreen(
                 state = state,
                 selectedPlan = selectedPlan,
                 onAction = onAction,
+                onSubscribe = {
+                    onAction(CrumbAction.PurchaseSubscription(context.findActivity(), selectedPlan.billingPlan))
+                },
                 onManagePlaySubscription = {
                     runCatching {
                         val uri = Uri.parse("https://play.google.com/store/account/subscriptions")
@@ -307,82 +311,105 @@ private fun FeatureComparisonCard() {
 }
 
 @Composable
-private fun PricingPreviewSection(selectedPlan: BillingPlanOption, onSelectPlan: (BillingPlanOption) -> Unit) {
+private fun PricingPreviewSection(
+    state: CrumbRatioUiState,
+    selectedPlan: BillingPlanOption,
+    onSelectPlan: (BillingPlanOption) -> Unit,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
-            text = stringResource(R.string.subscription_plan_options_title),
+            text =
+            stringResource(
+                if (state.isBillingLive) {
+                    R.string.subscription_plan_options_live_title
+                } else {
+                    R.string.subscription_plan_options_title
+                },
+            ),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onBackground,
         )
         BillingPlanOption.entries.forEach { option ->
-            val selected = selectedPlan == option
-            Card(
-                modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .clickable { onSelectPlan(option) }
-                    .testTag("plan_card_${option.id}"),
-                shape = MaterialTheme.shapes.medium,
-                colors =
-                CardDefaults.cardColors(
-                    containerColor =
-                    if (selected) {
-                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
-                    } else {
-                        MaterialTheme.colorScheme.surfaceContainerLowest
-                    },
-                ),
-                border =
-                BorderStroke(
-                    width = if (selected) 2.dp else 1.dp,
-                    color =
+            val displayPrice =
+                state.billingCatalog.offers[option.billingPlan]?.formattedPrice
+                    ?: stringResource(option.priceRes)
+            PlanOptionCard(
+                option = option,
+                displayPrice = displayPrice,
+                selected = selectedPlan == option,
+                onSelect = { onSelectPlan(option) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun PlanOptionCard(option: BillingPlanOption, displayPrice: String, selected: Boolean, onSelect: () -> Unit) {
+    Card(
+        modifier =
+        Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onSelect)
+            .testTag("plan_card_${option.id}"),
+        shape = MaterialTheme.shapes.medium,
+        colors =
+        CardDefaults.cardColors(
+            containerColor =
+            if (selected) {
+                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
+            } else {
+                MaterialTheme.colorScheme.surfaceContainerLowest
+            },
+        ),
+        border =
+        BorderStroke(
+            width = if (selected) 2.dp else 1.dp,
+            color =
+            if (selected) {
+                MaterialTheme.colorScheme.primary
+            } else {
+                MaterialTheme.colorScheme.outlineVariant
+            },
+        ),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier.weight(1f),
+            ) {
+                Icon(
+                    imageVector =
+                    if (selected) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
+                    contentDescription = null,
+                    tint =
                     if (selected) {
                         MaterialTheme.colorScheme.primary
                     } else {
-                        MaterialTheme.colorScheme.outlineVariant
+                        MaterialTheme.colorScheme.outline
                     },
-                ),
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        modifier = Modifier.weight(1f),
-                    ) {
-                        Icon(
-                            imageVector =
-                            if (selected) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
-                            contentDescription = null,
-                            tint =
-                            if (selected) {
-                                MaterialTheme.colorScheme.primary
-                            } else {
-                                MaterialTheme.colorScheme.outline
-                            },
+                )
+                Column {
+                    Text(stringResource(option.titleRes), style = MaterialTheme.typography.titleSmall)
+                    option.badgeRes?.let { badgeRes ->
+                        Text(
+                            text = stringResource(badgeRes),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.secondary,
                         )
-                        Column {
-                            Text(stringResource(option.titleRes), style = MaterialTheme.typography.titleSmall)
-                            option.badgeRes?.let { badgeRes ->
-                                Text(
-                                    text = stringResource(badgeRes),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.secondary,
-                                )
-                            }
-                        }
                     }
-                    Text(
-                        text = stringResource(option.priceRes),
-                        style = MaterialTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                    )
                 }
             }
+            Text(
+                text = displayPrice,
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+            )
         }
     }
 }
@@ -393,14 +420,25 @@ private fun SubscriptionActionsSection(
     state: CrumbRatioUiState,
     selectedPlan: BillingPlanOption,
     onAction: (CrumbAction) -> Unit,
+    onSubscribe: () -> Unit,
     onManagePlaySubscription: () -> Unit,
     onOpenLegal: (LegalDocumentType) -> Unit,
 ) {
+    val selectedTitle = stringResource(selectedPlan.titleRes)
+    val selectedPrice =
+        state.billingCatalog.offers[selectedPlan.billingPlan]?.formattedPrice
+            ?: stringResource(selectedPlan.priceRes)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Button(
             onClick = {
-                val targetTier = if (state.isPro) AppTier.FREE else AppTier.PRO
-                onAction(CrumbAction.SetPreviewTier(targetTier))
+                when {
+                    state.isBillingLive && state.isPro -> onManagePlaySubscription()
+                    state.isBillingLive -> onSubscribe()
+                    else -> {
+                        val targetTier = if (state.isPro) AppTier.FREE else AppTier.PRO
+                        onAction(CrumbAction.SetPreviewTier(targetTier))
+                    }
+                }
             },
             colors =
             ButtonDefaults.buttonColors(
@@ -417,10 +455,12 @@ private fun SubscriptionActionsSection(
             Spacer(modifier = Modifier.sizeIn(minWidth = 8.dp))
             Text(
                 text =
-                if (state.isPro) {
-                    stringResource(R.string.subscription_cta_switch_free)
-                } else {
-                    stringResource(R.string.subscription_cta_preview_pro, stringResource(selectedPlan.titleRes))
+                when {
+                    state.isBillingLive && state.isPro -> stringResource(R.string.subscription_cta_manage_active_pro)
+                    state.isBillingLive ->
+                        stringResource(R.string.subscription_cta_subscribe_pro, "$selectedTitle ($selectedPrice)")
+                    state.isPro -> stringResource(R.string.subscription_cta_switch_free)
+                    else -> stringResource(R.string.subscription_cta_preview_pro, selectedTitle)
                 },
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -460,4 +500,10 @@ private fun SubscriptionActionsSection(
             }
         }
     }
+}
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }

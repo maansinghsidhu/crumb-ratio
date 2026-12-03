@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">كرمب ريشيو</string>
+
+    <!-- App Shortcuts & Widget -->
+    <string name="shortcut_quick_scale_short">تحجيم سريع</string>
+    <string name="shortcut_quick_scale_long">تحجيم وصفة العجين بسرعة</string>
+    <string name="shortcut_ddt_short">حرارة ماء DDT</string>
+    <string name="shortcut_ddt_long">حاسبة درجة حرارة العجين المطلوبة (DDT)</string>
+    <string name="shortcut_start_bake_short">بدء الخَبز</string>
+    <string name="shortcut_start_bake_long">فتح مؤقت الطي والتخمير الكلي</string>
+    <string name="widget_active_bake_description">مرحلة الخَبز النشطة ومؤقت الطي التالي</string>
+    <string name="widget_title_active_bake">كرمب ريشيو · خَبز نشط</string>
+    <string name="widget_no_active_bake">لا يوجد خَبز نشط</string>
+    <string name="widget_tap_to_start">انقر لبدء وصفة ومؤقت الطي</string>
+    <string name="widget_zero_stages">0 / 0 مراحل</string>
+    <string name="widget_all_stages_complete">اكتملت جميع مراحل التخمير</string>
+    <string name="widget_paused_min_left">متوقف مؤقتًا · متبقي %1$dد</string>
+    <string name="widget_due_now">حان الوقت · انقر لتحديد إتمام الطي</string>
+    <string name="widget_next_fold_min">الطي التالي خلال %1$dد</string>
+    <string name="widget_bake_complete">اكتمل الخَبز</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">مؤقت التخمير والطي</string>
+    <string name="notif_channel_description">تنبيهات دون اتصال لفترات الشد والطي ومراحل التخمير.</string>
+    <string name="notif_bake_complete_title">اكتمل الخَبز</string>
+    <string name="notif_stage_body">%1$s · %2$s (%3$d د)</string>
+    <string name="notif_done_body">%1$s — انتهت جميع مراحل التخمير!</string>
+    <string name="notif_action_mark_fold_done">تم الطي</string>
+    <string name="notif_action_snooze_15_min">+15 د</string>
+
+    <!-- Bottom Navigation & Sub-tabs -->
+    <string name="nav_scale">تحجيم</string>
+    <string name="nav_formulas">الوصفات</string>
+    <string name="nav_bake">الخَبز</string>
+    <string name="nav_journal">السجل</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="bake_subtab_ddt">حرارة DDT</string>
+    <string name="bake_subtab_timer">مؤقت الطي</string>
+    <string name="bake_subtab_reverse">خطة عكسية</string>
+    <string name="journal_subtab_log">سجل الخَبز</string>
+    <string name="journal_subtab_ai">مختبر AI</string>
+
+    <!-- Domain Enums -->
+    <string name="flour_type_bread">دقيق خبز قوي</string>
+    <string name="flour_type_all_purpose">دقيق متعدد الاستخدامات</string>
+    <string name="flour_type_whole_wheat">قمح كامل</string>
+    <string name="flour_type_rye">جاودار داكن</string>
+    <string name="flour_type_spelt_einkorn">سبلت / أينكورن</string>
+    <string name="flour_type_tipo_00">Tipo 00</string>
+    <string name="flour_type_semolina">سميد</string>
+
+    <string name="preferment_none_full">عجين مباشر (بدون خميرة مسبقة)</string>
+    <string name="preferment_levain_full">خميرة طبيعية (ليفان)</string>
+    <string name="preferment_poolish_full">بوليش (Poolish)</string>
+    <string name="preferment_biga_full">بيغا (Biga)</string>
+    <string name="preferment_chip_none">بدون</string>
+    <string name="preferment_chip_levain">ليفان</string>
+    <string name="preferment_chip_poolish">بوليش</string>
+    <string name="preferment_chip_biga">بيغا</string>
+
+    <string name="category_sourdough">خميرة طبيعية</string>
+    <string name="category_rustic">ريفي</string>
+    <string name="category_pizza">بيتزا</string>
+    <string name="category_enriched">غني</string>
+    <string name="category_flatbread">خبز مسطح</string>
+    <string name="category_rye_grain">جاودار وحبوب</string>
+
+    <string name="scaling_mode_total_weight">الوزن الكلي</string>
+    <string name="scaling_mode_loaf_count">عدد الأرغفة</string>
+    <string name="scaling_mode_pan_banneton">صينية / سلة تخمير</string>
+
+    <string name="pan_banneton_9_round">سلة تخمير دائرية 9\"</string>
+    <string name="pan_banneton_10_oval">سلة بيضاوية 10\"</string>
+    <string name="pan_loaf_tin_9x5">قالب توست 9×5\"</string>
+    <string name="pan_focaccia_13x9">صينية فوكاشيا 13×9\"</string>
+    <string name="pan_pizza_12_neapolitan">كرة بيتزا نابولي 12\"</string>
+    <string name="pan_pizza_detroit_10x14">صينية ديترويت 10×14\"</string>
+
+    <string name="mixer_hand_mix">عجن يدوي / روبو</string>
+    <string name="mixer_spiral">عجانة حلزونية</string>
+    <string name="mixer_stand">عجانة منزلية (خطاف)</string>
+    <string name="mixer_intensive">عجن مكثف سريع</string>
+
+    <string name="water_status_ice">استخدم ماءً مثلجًا</string>
+    <string name="water_status_chilled">ماء مبرد بالثلاجة</string>
+    <string name="water_status_cool">ماء صنبور بارد</string>
+    <string name="water_status_room">ماء بحرارة الغرفة</string>
+    <string name="water_status_warm">ماء دافئ</string>
+    <string name="water_status_hot">ساخن جدًا — خفّض DDT</string>
+
+    <string name="water_advisory_ice" formatted="false">استبدل 20-35% من وزن الماء بثلج مجروش لتجنب سخونة العجين.</string>
+    <string name="water_advisory_chilled">استخدم ماءً مبردًا بالثلاجة لإبقاء التخمير الكلي تحت السيطرة.</string>
+    <string name="water_advisory_cool">ماء الصنبور البارد يحقق حرارة DDT المستهدفة بسلاسة دون إجهاد الغلوتين.</string>
+    <string name="water_advisory_room">نطاق مثالي بدرجة حرارة الغرفة لنشاط متوازن للخميرة البرية.</string>
+    <string name="water_advisory_warm">الماء الدافئ يرفع برودة الدقيق بلطف؛ تحقق بميزان حرارة فوري.</string>
+    <string name="water_advisory_hot">الماء فوق 42°م قد يضر بالخميرة؛ دفّئ الدقيق أو الوعاء بدلًا من ذلك.</string>
+
+    <string name="symptom_gummy_crumb">لب عجيني / رطب</string>
+    <string name="symptom_dense_flat">رغيف كثيف ومسطح</string>
+    <string name="symptom_fools_crumb">فراغات كبيرة بالأعلى وقاعدة مكتومة</string>
+    <string name="symptom_overproofed_collapse">تخمير زائد / هبوط العجين</string>
+    <string name="symptom_no_oven_spring">انتفاخ ضعيف بالفرن / بدون أذن</string>
+    <string name="symptom_too_sour">حموضة زائدة / لاذعة</string>
+    <string name="symptom_sticky_unmanageable">لزج جدًا يصعب تشكيله</string>
+
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">البريد وكلمة المرور</string>
+    <string name="auth_provider_local_preview">معاينة محلية</string>
+    <string name="auth_provider_foss_local">جهاز دون اتصال</string>
+
+    <string name="sync_status_idle">جاهز</string>
+    <string name="sync_status_syncing">جارٍ المزامنة...</string>
+    <string name="sync_status_synced">تمت المزامنة</string>
+    <string name="sync_status_error">المزامنة متوقفة مؤقتًا</string>
+
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+
+    <!-- Common Actions & Components -->
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_continue">متابعة</string>
+    <string name="action_import">استيراد</string>
+    <string name="cd_decrease_metric">تقليل %1$s</string>
+    <string name="cd_increase_metric">زيادة %1$s</string>
+    <string name="ledger_grams_format">%1$sغ</string>
+    <string name="ledger_percent_format">%1$s%%</string>
+    <string name="badge_pro_preview">معاينة PRO</string>
+    <string name="cta_try_pro_preview">تجربة ميزات Pro (معاينة)</string>
+
+    <!-- Hydration Wheel -->
+    <string name="cd_hydration_wheel">عجلة الترطيب %1$s%% عبر %2$d أنواع دقيق</string>
+    <string name="wheel_true_hydration">الترطيب الحقيقي</string>
+    <string name="wheel_grams_total">%1$s غ إجمالاً</string>
+    <string name="unit_grams_value">%1$d غ</string>
+    <string name="unit_grams_compact">%1$dغ</string>
+
+    <!-- Scale Formula Screen -->
+    <string name="onboarding_title">منضدة الخباز دون اتصال</string>
+    <string name="onboarding_subtitle">انقر على العجلة لفحص الدقيق، وحجّم حسب الوزن أو السلة، ثم ابدأ مؤقت الطي.</string>
+    <string name="cd_dismiss_welcome_tip">إخفاء نصيحة الترحيب</string>
+    <string name="cd_save_custom_formula">حفظ وصفة مخصصة</string>
+    <string name="stat_total_flour">إجمالي الدقيق</string>
+    <string name="stat_total_water">إجمالي الماء</string>
+    <string name="stat_per_loaf">لكل رغيف</string>
+    <string name="cta_start_bake_timer">بدء الخَبز ومؤقت الطي</string>
+    <string name="scale_section_title">تحجيم العجين الفوري</string>
+    <string name="scale_section_subtitle">حجّم حسب الوزن الكلي أو عدد الأرغفة أو حجم السلة/القالب</string>
+    <string name="label_target_total_dough">الوزن الكلي المستهدف</string>
+    <string name="label_loaf_ball_count">عدد الأرغفة / الكرات</string>
+    <string name="label_weight_per_loaf">الوزن لكل رغيف</string>
+    <string name="label_number_of_pans">عدد القوالب</string>
+    <string name="pan_preset_chip_format">%1$s (%2$dغ)</string>
+    <string name="hydration_section_title">الترطيب والليفان ومزيج الدقيق</string>
+    <string name="hydration_section_subtitle">الترطيب الحقيقي يشمل دقيق وماء الخميرة المسبقة</string>
+    <string name="label_true_hydration">الترطيب الحقيقي</string>
+    <string name="label_sea_salt">ملح بحري</string>
+    <string name="label_preferment_type">نوع الخميرة المسبقة</string>
+    <string name="label_preferment_flour_share">نسبة دقيق الخميرة المسبقة</string>
+    <string name="label_flour_blend_count">مزيج الدقيق (%1$d)</string>
+    <string name="action_add_flour">إضافة دقيق</string>
+    <string name="weights_ledger_title">جدول أوزان الخباز</string>
+    <string name="weights_ledger_subtitle">إجمالي نسبة الخباز: %1$s%% · حبوب كاملة: %2$d%%</string>
+    <string name="ledger_water_direct">الماء (العجن المباشر)</string>
+    <string name="ledger_preferment_hyd">%1$s (%2$s%% ترطيب)</string>
+    <string name="ledger_preferment_flour">  ↳ دقيق الخميرة المسبقة</string>
+    <string name="ledger_preferment_water">  ↳ ماء الخميرة المسبقة</string>
+    <string name="ledger_fine_sea_salt">ملح بحري ناعم</string>
+    <string name="ledger_instant_yeast">خميرة فورية</string>
+    <string name="ledger_olive_oil_butter">زيت زيتون / زبدة</string>
+    <string name="ledger_honey_sugar">عسل / سكر</string>
+    <string name="dialog_add_flour_title">إضافة دقيق إلى المزيج</string>
+    <string name="dialog_add_flour_label">المطحنة / التسمية (اختياري)</string>
+    <string name="dialog_add_flour_confirm" formatted="false">إضافة (15%)</string>
+    <string name="dialog_save_formula_title">حفظ وصفة مخصصة</string>
+    <string name="dialog_save_formula_default_name">%1$s (مخصصة)</string>
+    <string name="dialog_save_formula_name_label">اسم الوصفة</string>
+    <string name="dialog_save_formula_notes_label">ملاحظات الطعم / الطريقة</string>
+
+    <!-- Formulas Library Screen -->
+    <string name="formulas_header_title">سجل الوصفات (%1$d)</string>
+    <string name="formulas_header_subtitle">أكثر من 26 وصفة خبز حرفي وبيتزا وخميرة طبيعية دون اتصال</string>
+    <string name="formulas_empty_title">لا توجد وصفات تطابق \"%1$s\"</string>
+    <string name="formulas_empty_subtitle">جرّب مسح البحث أو تغيير تصفية الفئة.</string>
+    <string name="formulas_search_placeholder">ابحث عن بول، تشياباتا، بيتزا، جاودار...</string>
+    <string name="filter_all">الكل</string>
+    <string name="badge_hydration_pct">%1$d%% ترطيب</string>
+    <string name="badge_active">نشط</string>
+    <string name="cd_toggle_favorite">تبديل مفضلة %1$s</string>
+    <string name="cd_delete_custom_formula">حذف الوصفة المخصصة</string>
+
+    <!-- Bake Tools Screen -->
+    <string name="ddt_result_header">درجة حرارة ماء الخلط المطلوبة (معامل %1$d)</string>
+    <string name="ddt_inputs_title">درجات حرارة المطبخ والمكونات</string>
+    <string name="ddt_inputs_subtitle">اضبط حرارة الغرفة والدقيق والخميرة واحتكاك العجانة</string>
+    <string name="label_desired_dough_temp">حرارة العجين المطلوبة (DDT)</string>
+    <string name="label_ambient_room_temp">حرارة الغرفة المحيطة</string>
+    <string name="label_flour_temperature">درجة حرارة الدقيق</string>
+    <string name="label_include_levain_starter">تضمين الليفان / البادئ</string>
+    <string name="label_starter_levain_temp">حرارة الليفان / البادئ</string>
+    <string name="label_mixer_friction_factor">معامل احتكاك العجانة (%1$s)</string>
+    <string name="fold_timer_empty_title">مؤقت التخمير الكلي والطي</string>
+    <string name="fold_timer_empty_subtitle">لا يوجد خَبز نشط. ابدأ من الوصفة الحالية: %1$s.</string>
+    <string name="action_start_formula">بدء %1$s</string>
+    <string name="fold_timer_bake_complete">اكتمل الخَبز!</string>
+    <string name="action_finish_clear_bake">إنهاء ومسح الخَبز النشط</string>
+    <string name="action_mark_fold_done">تحديد إتمام الطي</string>
+    <string name="action_snooze_15m">+15د</string>
+    <string name="action_resume">استئناف</string>
+    <string name="action_pause">إيقاف مؤقت</string>
+    <string name="action_end_bake">إنهاء الخَبز</string>
+    <string name="stage_rail_title">مراحل التخمير</string>
+    <string name="duration_minutes_short">%1$dد</string>
+    <string name="duration_hours_short">%1$dس</string>
+    <string name="reverse_pro_title">مخطط الخَبز العكسي وحركية التخمير</string>
+    <string name="reverse_pro_summary">اختر موعد خروج الخبز من الفرن (مثلاً 8:00 ص) لحساب تغذية البادئ والأوتوليز والطي والتبريد تلقائيًا.</string>
+    <string name="reverse_planner_title">مخطط الخَبز العكسي</string>
+    <string name="reverse_planner_subtitle">المدة الكلية: %1$sس · التخمير التقديري: %2$sس</string>
+    <string name="label_target_oven_out_hour">ساعة الخروج المستهدفة</string>
+    <string name="label_kitchen_ambient_temp">حرارة المطبخ المحيطة</string>
+    <string name="label_cold_retard_fridge">التخمير البارد (الثلاجة)</string>
+    <string name="reverse_rate_line">المعدل: %1$sx · %2$s</string>
+    <string name="reverse_timeline_title">الجدول الزمني المحسوب</string>
+    <string name="starter_tracker_title">متتبع نسب تغذية البادئ</string>
+    <string name="starter_tracker_subtitle">سجّل التغذية من 1:1:1 إلى 1:5:5 والوقت المتوقع للذروة</string>
+    <string name="starter_peak_note">ذروة متوقعة ~%1$sس</string>
+    <string name="action_log_starter_feed">تسجيل تغذية %1$s (25غ : %2$dغ : %3$dغ)</string>
+    <string name="starter_log_row">%1$s · %2$dغ / %3$dغ · %4$s</string>
+
+    <!-- Journal & AI Crumb Lab Screen -->
+    <string name="journal_pro_title">سجل اللُّب، المقارنة ومختبر AI</string>
+    <string name="journal_pro_summary">سجّل تقييم اللُّب وحرارة/رطوبة المطبخ، قارن وصفتين جنبًا إلى جنب، وشغّل مشخص اللُّب الذكي (%1$s).</string>
+    <string name="journal_header_title">سجل اللُّب والخَبز</string>
+    <string name="journal_header_subtitle">تتبع تفتح اللُّب والقشرة والحرارة والرطوبة لكل خَبزة</string>
+    <string name="action_log_bake_for">تسجيل خَبزة لـ %1$s</string>
+    <string name="journal_empty_title">سجل الخَبز الخاص بك جاهز</string>
+    <string name="journal_empty_subtitle">سجّل أول خَبزة أعلاه لبناء جدول زمني للترطيب واللُّب والظروف المحيطة.</string>
+    <string name="journal_meta_format">%1$s%% ترطيب · %2$dغ · %3$s · %4$d%% رطوبة</string>
+    <string name="cd_delete_journal_entry">حذف إدخال السجل</string>
+    <string name="journal_crust_prefix">القشرة: %1$s</string>
+    <string name="journal_crumb_prefix">اللُّب: %1$s</string>
+    <string name="journal_photo_ref_prefix">مرجع الصورة: %1$s</string>
+    <string name="compare_title">مقارنة الوصفات جنبًا إلى جنب</string>
+    <string name="compare_subtitle">قارن الترطيب والتخمير وحرارة الفرن بين وصفتين</string>
+    <string name="compare_chip_a">أ: %1$s</string>
+    <string name="compare_chip_b">ب: %1$s</string>
+    <string name="compare_metric_hydration">الترطيب</string>
+    <string name="compare_metric_salt">الملح</string>
+    <string name="compare_metric_bulk_time">التخمير الكلي</string>
+    <string name="compare_metric_cold_retard">التبريد</string>
+    <string name="compare_metric_bake_temp">حرارة الخَبز</string>
+    <string name="ai_lab_title">مشخص الخميرة واللُّب بالذكاء الاصطناعي</string>
+    <string name="ai_lab_subtitle">المحرك: %1$s</string>
+    <string name="ai_symptom_label">العَرَض الملاحظ في الخَبز</string>
+    <string name="ai_actual_bulk_label">مدة التخمير الكلي الفعلية</string>
+    <string name="ai_actual_bulk_value">%1$s س</string>
+    <string name="ai_notes_label">ملاحظات اختيارية (التشريط، نوع الدقيق، الفرن)</string>
+    <string name="action_diagnose_formula">تشخيص %1$s</string>
+    <string name="ai_report_badge">%1$s · %2$s</string>
+    <string name="ai_immediate_fixes">إصلاحات فورية</string>
+    <string name="ai_next_bake_adjustments">تعديلات الخَبزة القادمة</string>
+    <string name="ai_bullet_item">• %1$s</string>
+    <string name="dialog_journal_title">تسجيل مدخل اللُّب والخَبز</string>
+    <string name="dialog_journal_rating">تقييم اللُّب</string>
+    <string name="dialog_journal_rating_value">%1$d / 5</string>
+    <string name="dialog_journal_humidity">رطوبة المطبخ</string>
+    <string name="dialog_journal_humidity_value">%1$d%%</string>
+    <string name="dialog_journal_crust_label">ملاحظات القشرة والأذن</string>
+    <string name="dialog_journal_crumb_label">بنية اللُّب والنكهة</string>
+    <string name="dialog_journal_photo_label">وسم الصورة / مرجع الملف (اختياري)</string>
+    <string name="action_save_entry">حفظ الإدخال</string>
+
+    <!-- Settings Screen & Dialogs -->
+    <string name="settings_foss_title" formatted="false">منضدة خباز 100% دون اتصال</string>
+    <string name="settings_foss_subtitle">تحفظ نسخة FOSS جميع الوصفات والسجلات بخصوصية على جهازك دون أي متتبعات.</string>
+    <string name="action_export_backup">تصدير نسخة احتياطية</string>
+    <string name="action_import_backup">استيراد نسخة احتياطية</string>
+    <string name="settings_account_title">الحساب والمزامنة السحابية</string>
+    <string name="settings_account_subtitle">نسخ احتياطي اختياري للوصفات المخصصة وسجلات البادئ والخَبز</string>
+    <string name="settings_account_offline_note">يعمل كرمب ريشيو دون حساب ودون إنترنت. سجّل الدخول في أي وقت لمزامنة وصفاتك عبر الأجهزة.</string>
+    <string name="action_sign_in_create">تسجيل الدخول / إنشاء حساب</string>
+    <string name="settings_account_identity_sub">%1$s · %2$s</string>
+    <string name="settings_sync_synced_at">تمت المزامنة %1$s</string>
+    <string name="settings_sync_not_yet">لم تتم المزامنة بعد</string>
+    <string name="settings_sync_banner">%1$s · %2$s</string>
+    <string name="action_sync_now">مزامنة الآن</string>
+    <string name="action_log_out">تسجيل الخروج</string>
+    <string name="action_delete_account">حذف الحساب</string>
+    <string name="settings_plan_pro_title">كرمب ريشيو Pro</string>
+    <string name="settings_plan_free_title">كرمب ريشيو المجاني</string>
+    <string name="settings_plan_pro_subtitle">المخطط العكسي وسجل اللُّب وبطاقات الطباعة ومختبر AI مفعّلة.</string>
+    <string name="settings_plan_free_subtitle">قارن بين المجاني و Pro للتخطيط العكسي والسجل وبطاقات الطباعة.</string>
+    <string name="action_manage_plan_benefits">إدارة الخطة والمزايا</string>
+    <string name="action_view_pro_benefits">عرض خطط ومزايا Pro</string>
+    <string name="settings_data_title">البيانات والتصدير والخصوصية</string>
+    <string name="settings_data_subtitle">حزم JSON محمولة وبطاقات قابلة للطباعة وإشعارات قانونية</string>
+    <string name="action_export_json">تصدير حزمة JSON</string>
+    <string name="action_import_json">استيراد JSON</string>
+    <string name="action_export_pdf">تصدير بطاقة PDF</string>
+    <string name="action_export_png">تصدير بطاقة PNG</string>
+    <string name="action_pdf_png_pro">بطاقات PDF / PNG (Pro)</string>
+    <string name="action_clear_export_cache">مسح ذاكرة التصدير</string>
+    <string name="action_privacy_policy">سياسة الخصوصية</string>
+    <string name="action_terms_of_service">شروط الخدمة</string>
+    <string name="settings_prefs_title">تفضيلات المنضدة</string>
+    <string name="pref_use_celsius_title">استخدام المئوية (°C)</string>
+    <string name="pref_use_celsius_subtitle">أوقف التشغيل لاستخدام فهرنهايت (°F) في DDT والتخمير</string>
+    <string name="pref_notifications_title">تنبيهات الطي المحلية</string>
+    <string name="pref_notifications_subtitle">إظهار أزرار \'تم الطي\' و \'+15 د\' أثناء الخَبز النشط</string>
+    <string name="pref_haptics_title">الاهتزاز اللمسي</string>
+    <string name="pref_haptics_subtitle">استجابة لمسية لطيفة عند تعديل الترطيب وإتمام الطي</string>
+    <string name="pref_dynamic_color_title">ألوان Material You الديناميكية</string>
+    <string name="pref_dynamic_color_subtitle">متوقفة افتراضيًا للحفاظ على لوحة ألوان Hearth Bakery</string>
+    <string name="pref_theme_mode_label">وضع المظهر</string>
+    <string name="settings_language_title">اللغة</string>
+    <string name="settings_language_change">تغيير</string>
+    <string name="settings_language_dialog_title">لغة التطبيق</string>
+    <string name="language_system_default">لغة النظام الافتراضية</string>
+    <string name="settings_about_title">حول كرمب ريشيو</string>
+    <string name="settings_version_format">الإصدار %1$s (%2$d) · %3$s</string>
+    <string name="action_rate_app">تقييم التطبيق</string>
+    <string name="action_share">مشاركة</string>
+    <string name="action_feedback">ملاحظات</string>
+    <string name="action_oss_licenses">تراخيص المصادر المفتوحة</string>
+    <string name="settings_dev_title">المطور / المعاينة</string>
+    <string name="settings_dev_subtitle">معاينة ميزات المجاني و Pro محليًا</string>
+    <string name="cd_collapse">طي</string>
+    <string name="cd_expand">توسيع</string>
+    <string name="settings_tier_pro">المستوى النشط: معاينة PRO</string>
+    <string name="settings_tier_free">المستوى النشط: مجاني</string>
+    <string name="settings_dev_channel_ai">القناة: %1$s · AI: %2$s</string>
+    <string name="share_subject" formatted="false">CrumbRatio — حاسبة الخميرة الطبيعية ونسب الخباز دون اتصال</string>
+    <string name="share_body" formatted="false">اخبز خبزًا متقنًا دون اتصال مع CrumbRatio (نسبة الخباز، حرارة ماء DDT ومؤقت الطي): https://github.com/maansinghsidhu/crumb-ratio</string>
+    <string name="share_chooser_title">مشاركة CrumbRatio</string>
+    <string name="feedback_subject">ملاحظات CrumbRatio v%1$s</string>
+    <string name="feedback_chooser_title">إرسال ملاحظات</string>
+    <string name="dialog_logout_title">تسجيل الخروج من المزامنة السحابية؟</string>
+    <string name="dialog_logout_body">تبقى وصفاتك وسجلات البادئ ويوميات الخَبز محفوظة بأمان على هذا الجهاز. سيتوقف النسخ السحابي حتى تعود لتسجيل الدخول.</string>
+    <string name="dialog_delete_step1_title">حذف الحساب السحابي؟</string>
+    <string name="dialog_delete_step1_body">يحذف هذا حسابك السحابي في CrumbRatio نهائيًا ويزيل جميع النسخ الاحتياطية والتفضيلات المتزامنة.</string>
+    <string name="dialog_delete_step1_preserve">يتم الاحتفاظ بالوصفات المحلية وسجلات اليومية على هذا الجهاز.</string>
+    <string name="action_keep_account">الاحتفاظ بالحساب</string>
+    <string name="dialog_delete_step2_title">التأكيد النهائي</string>
+    <string name="dialog_delete_step2_body">سيتم مسح بيانات الاعتماد السحابية وجميع الوصفات والتفضيلات والنسخ الاحتياطية المتزامنة نهائيًا.</string>
+    <string name="dialog_delete_step2_ack">أفهم أن هذا الحذف السحابي لا يمكن التراجع عنه.</string>
+    <string name="action_delete_permanently">حذف نهائي</string>
+    <string name="dialog_clear_cache_title">مسح ذاكرة التصدير المؤقتة؟</string>
+    <string name="dialog_clear_cache_body">يزيل ملفات PDF و PNG و JSON المؤقتة من ذاكرة التخزين. لا تتأثر وصفاتك أو سجلاتك المحفوظة.</string>
+    <string name="action_clear_cache">مسح الذاكرة</string>
+    <string name="dialog_import_json_title">استيراد حزمة وصفات JSON</string>
+    <string name="dialog_import_json_label">الصق حزمة CrumbRatio JSON</string>
+
+    <!-- Legal Dialog -->
+    <string name="legal_privacy_title">سياسة الخصوصية</string>
+    <string name="legal_terms_title">شروط الخدمة</string>
+    <string name="legal_licenses_title">تراخيص المصادر المفتوحة</string>
+    <string name="legal_privacy_p1">تم تصميم كرمب ريشيو للعمل دون اتصال أولاً. تُحفظ وصفاتك وحسابات DDT والمؤقتات وسجل اللُّب محليًا على جهازك في قاعدة بيانات Android Room.</string>
+    <string name="legal_privacy_foss">ضمان نسخة FOSS: لا يحتوي هذا الإصدار على أي تحليلات أو حزم إعلانات أو خدمات Google Play، ولا يجري أي اتصالات في الخلفية.</string>
+    <string name="legal_privacy_play_sync">المزامنة السحابية الاختيارية (نسخة Google Play): تسجيل الدخول اختياري تمامًا. عند تسجيل الدخول، يتم حفظ معرف حسابك والبيانات التي تزامنها فقط في قاعدة البيانات المعزولة.</string>
+    <string name="legal_privacy_play_delete">حذف الحساب: يمكنك حذف حسابك السحابي وجميع السجلات المتزامنة نهائيًا في أي وقت من الإعدادات → الحساب والمزامنة السحابية → حذف الحساب.</string>
+    <string name="legal_privacy_no_sell">لا بيع للبيانات الشخصية: لا يبيع كرمب ريشيو أو يؤجر أو يشارك وصفاتك أو بياناتك أبدًا مع وسطاء البيانات أو المعلنين.</string>
+    <string name="legal_terms_p1">1. الغرض: يوفر كرمب ريشيو حسابات الخَبز والترطيب وجداول التخمير وتشخيص AI الاختياري للاستخدام المعلوماتي والطهوي.</string>
+    <string name="legal_terms_p2">2. وصفاتك ومحتواك: تحتفظ بالملكية الكاملة لكل وصفة مخصصة وملاحظة تذوق وإدخال سجل تنشئه أو تصدره.</string>
+    <string name="legal_terms_p3">3. الاشتراكات والمعاينات: التحجيم الأساسي وحرارة DDT و26+ وصفة ومؤقت الطي مجانية للأبد. تفتح ترقية Pro أدوات التخطيط المتقدمة.</string>
+    <string name="legal_terms_p4">4. سلامة الغذاء: تحقق دائمًا بشكل مستقل من درجة الحرارة الداخلية للخبز وممارسات سلامة الغذاء في المطبخ.</string>
+    <string name="license_apache_2">رخصة Apache 2.0</string>
+    <string name="license_sil_ofl">رخصة SIL Open Font 1.1</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_optional_backup">نسخ احتياطي اختياري</string>
+    <string name="cd_continue_offline">المتابعة دون اتصال</string>
+    <string name="auth_hero_create">أنشئ حساب الخباز</string>
+    <string name="auth_hero_signin">احفظ سجل مخبزك احتياطيًا</string>
+    <string name="auth_hero_body" formatted="false">يعمل كرمب ريشيو دائمًا 100% دون اتصال. سجّل الدخول اختياريًا لحفظ الوصفات المخصصة وسجلات البادئ واليوميات عبر الأجهزة.</string>
+    <string name="auth_continue_google">المتابعة عبر Google</string>
+    <string name="auth_or_with_email">أو بالبريد الإلكتروني</string>
+    <string name="auth_forgot_password">نسيت كلمة المرور؟</string>
+    <string name="auth_action_create_account">إنشاء حساب</string>
+    <string name="auth_action_sign_in_email">الدخول بالبريد</string>
+    <string name="auth_action_sign_in">تسجيل الدخول</string>
+    <string name="auth_label_kitchen_name">اسم الخباز / المطبخ</string>
+    <string name="auth_label_email">البريد الإلكتروني</string>
+    <string name="auth_label_password">كلمة المرور (6+ أحرف)</string>
+    <string name="cd_hide_password">إخفاء كلمة المرور</string>
+    <string name="cd_show_password">إظهار كلمة المرور</string>
+    <string name="auth_reset_sent_inline">تم إرسال تعليمات إعادة التعيين إلى %1$s.</string>
+    <string name="auth_continue_without_account">المتابعة بدون حساب (وضع عدم الاتصال)</string>
+    <string name="dialog_reset_password_title">إعادة تعيين كلمة المرور</string>
+    <string name="dialog_reset_password_body">أدخل بريد حسابك لتلقي رابط إعادة تعيين كلمة المرور.</string>
+    <string name="action_send_reset_link">إرسال رابط التعيين</string>
+    <string name="reauth_title">تأكيد هويتك</string>
+    <string name="reauth_body">قبل حذف بياناتك السحابية وحسابك نهائيًا، يرجى تأكيد تسجيل دخولك الأخير.</string>
+    <string name="reauth_google_delete">التحقق عبر Google والحذف</string>
+    <string name="reauth_current_password">كلمة المرور الحالية</string>
+    <string name="reauth_verify_delete">تحقق واحذف</string>
+
+    <!-- Subscription Screen -->
+    <string name="cd_back_to_settings">العودة إلى الإعدادات</string>
+    <string name="subscription_title">خطط كرمب ريشيو</string>
+    <string name="subscription_badge_pro">الخطة النشطة: PRO</string>
+    <string name="subscription_badge_free">الخطة النشطة: مجاني</string>
+    <string name="subscription_hero_pro">منضدة Pro الحرفية مفتوحة</string>
+    <string name="subscription_hero_free">الترقية إلى كرمب ريشيو Pro</string>
+    <string name="subscription_hero_foss_body">تشمل نسخ FOSS اختبار معاينة Pro المحلي الكامل دون اتصال.</string>
+    <string name="subscription_hero_play_body">افتح مخطط الخَبز العكسي وتحليلات السجل وبطاقات الطباعة وتشخيص اللُّب بالذكاء الاصطناعي.</string>
+    <string name="subscription_comparison_title">مقارنة المجاني مقابل Pro</string>
+    <string name="subscription_comparison_subtitle">أدوات أساسية سخية دون اتصال، مع تخطيط حرفي متقدم</string>
+    <string name="subscription_col_feature">الميزة</string>
+    <string name="subscription_col_free">مجاني</string>
+    <string name="subscription_col_pro">Pro</string>
+    <string name="subscription_status_included">مشمول</string>
+    <string name="subscription_feat_bakers_pct" formatted="false">نسبة الخباز وعجلة الدقيق المتعدد</string>
+    <string name="subscription_feat_scaling">تحجيم فوري للرغيف والسلة</string>
+    <string name="subscription_feat_ddt_catalog">حرارة ماء DDT و26+ وصفة</string>
+    <string name="subscription_feat_fold_widget">مؤقت الطي وأداة Glance</string>
+    <string name="subscription_feat_reverse">مخطط الخَبز العكسي</string>
+    <string name="subscription_feat_starter">نسب تغذية البادئ والحركية</string>
+    <string name="subscription_feat_journal">سجل اللُّب ومقارنة الوصفات</string>
+    <string name="subscription_feat_cards">بطاقات مطبخ PDF / PNG للطباعة</string>
+    <string name="subscription_feat_ai">مشخص مشاكل اللُّب بالذكاء الاصطناعي</string>
+    <string name="subscription_plan_options_title">خيارات الخطة (معاينة)</string>
+    <string name="plan_monthly_title">شهري</string>
+    <string name="plan_monthly_price">$2.99 / شهر</string>
+    <string name="plan_yearly_title">سنوي</string>
+    <string name="plan_yearly_price">$19.99 / سنة</string>
+    <string name="plan_yearly_badge" formatted="false">وفّر 44%</string>
+    <string name="plan_lifetime_title">مدى الحياة</string>
+    <string name="plan_lifetime_price">$39.99 مرة</string>
+    <string name="plan_lifetime_badge">دفعة واحدة</string>
+    <string name="subscription_cta_switch_free">Pro نشط · العودة للمجاني</string>
+    <string name="subscription_cta_preview_pro">تجربة Pro (%1$s) مجانًا</string>
+    <string name="action_restore_purchases">استعادة المشتريات</string>
+    <string name="action_manage_plan">إدارة الخطة</string>
+
+    <!-- ViewModel & Account Status Messages -->
+    <string name="status_started_bake">بدأ مؤقت الخَبز لـ %1$s.</string>
+    <string name="status_extended_fold">تم تمديد مؤقت الطي النشط +15 دقيقة.</string>
+    <string name="status_logged_starter">تم تسجيل تغذية البادئ %1$s.</string>
+    <string name="status_saved_formula">تم حفظ \'%1$s\' في المكتبة.</string>
+    <string name="status_imported_formulas">تم استيراد %1$d وصفة.</string>
+    <string name="status_import_failed">فشل الاستيراد: %1$s</string>
+    <string name="status_added_journal">تمت إضافة الخَبزة إلى سجل اللُّب.</string>
+    <string name="status_pro_restored">تمت استعادة خطة كرمب ريشيو Pro.</string>
+    <string name="status_no_prior_pro">لم يتم العثور على شراء Pro سابق على هذا الجهاز.</string>
+    <string name="status_exported_pdf">تم تصدير بطاقة PDF للطباعة.</string>
+    <string name="status_exported_png">تم تصدير بطاقة وصفة PNG للطباعة.</string>
+    <string name="status_exported_json">تم تصدير حزمة JSON (%1$d وصفات).</string>
+    <string name="status_export_error">خطأ التصدير: %1$s</string>
+    <string name="status_switched_tier">تم التبديل إلى %1$s.</string>
+    <string name="status_signed_in_as">تم تسجيل الدخول باسم %1$s.</string>
+    <string name="status_welcome_back">مرحبًا بعودتك، %1$s.</string>
+    <string name="status_account_created">تم إنشاء الحساب لـ %1$s.</string>
+    <string name="status_password_reset_sent">تم إرسال رابط إعادة التعيين إلى %1$s.</string>
+    <string name="status_cloud_synced">تمت مزامنة النسخة السحابية (%1$d مخصصة، %2$d سجل).</string>
+    <string name="status_cloud_sync_paused">المزامنة السحابية متوقفة مؤقتًا. بياناتك المحلية آمنة.</string>
+    <string name="status_signed_out">تم تسجيل الخروج. تبقى وصفاتك وسجلاتك المحلية آمنة على هذا الجهاز.</string>
+    <string name="status_account_deleted">تم حذف الحساب السحابي. تمت العودة لوضع الضيف دون اتصال.</string>
+    <string name="status_cache_cleared">تم مسح ذاكرة التصدير المؤقتة (تم تحرير %1$s).</string>
+    <string name="status_generic_error">تعذر إكمال الطلب. يرجى المحاولة مرة أخرى.</string>
+</resources>

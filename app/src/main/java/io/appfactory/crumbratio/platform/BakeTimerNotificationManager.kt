@@ -15,6 +15,7 @@ import androidx.core.content.ContextCompat
 import androidx.glance.appwidget.updateAll
 import io.appfactory.crumbratio.CrumbRatioApplication
 import io.appfactory.crumbratio.MainActivity
+import io.appfactory.crumbratio.R
 import io.appfactory.crumbratio.domain.model.ActiveBakeSession
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -31,31 +32,38 @@ object BakeTimerNotificationManager {
     const val ACTION_SNOOZE_15_MIN = "io.appfactory.crumbratio.ACTION_SNOOZE_15_MIN"
 
     fun ensureChannel(context: Context) {
+        val localized = AppLocaleManager.wrapContext(context)
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
         if (manager.getNotificationChannel(CHANNEL_ID) == null) {
             val channel =
                 NotificationChannel(
                     CHANNEL_ID,
-                    "Fermentation & Fold Timer",
+                    localized.getString(R.string.notif_channel_name),
                     NotificationManager.IMPORTANCE_HIGH,
                 ).apply {
-                    description = "Offline reminders for stretch-and-fold intervals and bulk fermentation stages."
+                    description = localized.getString(R.string.notif_channel_description)
                 }
             manager.createNotificationChannel(channel)
         }
     }
 
     fun postActiveStageNotification(context: Context, session: ActiveBakeSession): Boolean {
-        ensureChannel(context)
+        val localized = AppLocaleManager.wrapContext(context)
+        ensureChannel(localized)
         if (!hasNotificationPermission(context)) return false
 
         val stage = session.stages.getOrNull(session.currentStageIndex)
-        val title = stage?.title ?: "Bake Complete"
+        val title = stage?.title ?: localized.getString(R.string.notif_bake_complete_title)
         val body =
             if (stage != null) {
-                "${session.formulaName} · ${stage.subtitle} (${stage.durationMinutes} min)"
+                localized.getString(
+                    R.string.notif_stage_body,
+                    session.formulaName,
+                    stage.subtitle,
+                    stage.durationMinutes,
+                )
             } else {
-                "${session.formulaName} — All fermentation stages finished!"
+                localized.getString(R.string.notif_done_body, session.formulaName)
             }
 
         val openIntent =
@@ -99,8 +107,8 @@ object BakeTimerNotificationManager {
                 .setAutoCancel(false)
                 .apply {
                     if (stage != null) {
-                        addAction(0, "Mark Fold Done", donePending)
-                        addAction(0, "+15 min", snoozePending)
+                        addAction(0, localized.getString(R.string.notif_action_mark_fold_done), donePending)
+                        addAction(0, localized.getString(R.string.notif_action_snooze_15_min), snoozePending)
                     }
                 }.build()
 

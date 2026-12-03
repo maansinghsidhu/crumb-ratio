@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">面团比率</string>
+
+    <!-- App Shortcuts & Widget -->
+    <string name="shortcut_quick_scale_short">快速换算</string>
+    <string name="shortcut_quick_scale_long">快速换算面团配方</string>
+    <string name="shortcut_ddt_short">DDT 水温</string>
+    <string name="shortcut_ddt_long">目标面团温度 (DDT) 水温计算器</string>
+    <string name="shortcut_start_bake_short">开始烘焙</string>
+    <string name="shortcut_start_bake_long">打开折叠与主发酵计时器</string>
+    <string name="widget_active_bake_description">当前烘焙阶段与下次折叠计时</string>
+    <string name="widget_title_active_bake">面团比率 · 进行中</string>
+    <string name="widget_no_active_bake">暂无进行中的烘焙</string>
+    <string name="widget_tap_to_start">点击开始配方与折叠计时</string>
+    <string name="widget_zero_stages">0 / 0 阶段</string>
+    <string name="widget_all_stages_complete">全部发酵阶段已完成</string>
+    <string name="widget_paused_min_left">已暂停 · 剩余 %1$d分钟</string>
+    <string name="widget_due_now">时间到 · 点击标记完成折叠</string>
+    <string name="widget_next_fold_min">距下次折叠 %1$d分钟</string>
+    <string name="widget_bake_complete">烘焙完成</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">发酵与折叠计时器</string>
+    <string name="notif_channel_description">拉伸折叠间隔与基础发酵阶段的离线提醒。</string>
+    <string name="notif_bake_complete_title">烘焙完成</string>
+    <string name="notif_stage_body">%1$s · %2$s (%3$d 分钟)</string>
+    <string name="notif_done_body">%1$s — 所有发酵阶段已完成！</string>
+    <string name="notif_action_mark_fold_done">标记折叠完成</string>
+    <string name="notif_action_snooze_15_min">+15 分钟</string>
+
+    <!-- Bottom Navigation & Sub-tabs -->
+    <string name="nav_scale">换算</string>
+    <string name="nav_formulas">配方</string>
+    <string name="nav_bake">烘焙</string>
+    <string name="nav_journal">日志</string>
+    <string name="nav_settings">设置</string>
+    <string name="bake_subtab_ddt">DDT 水温</string>
+    <string name="bake_subtab_timer">折叠计时</string>
+    <string name="bake_subtab_reverse">倒推计划</string>
+    <string name="journal_subtab_log">烘焙日志</string>
+    <string name="journal_subtab_ai">AI 诊断室</string>
+
+    <!-- Domain Enums -->
+    <string name="flour_type_bread">高筋面包粉</string>
+    <string name="flour_type_all_purpose">中筋面粉</string>
+    <string name="flour_type_whole_wheat">全麦粉</string>
+    <string name="flour_type_rye">黑裸麦粉</string>
+    <string name="flour_type_spelt_einkorn">斯佩尔特 / 一粒小麦</string>
+    <string name="flour_type_tipo_00">Tipo 00 粉</string>
+    <string name="flour_type_semolina">粗粒杜兰小麦粉</string>
+
+    <string name="preferment_none_full">直接法（无酵头）</string>
+    <string name="preferment_levain_full">天然酵种 (Levain)</string>
+    <string name="preferment_poolish_full">波兰种 (Poolish)</string>
+    <string name="preferment_biga_full">意式老面 (Biga)</string>
+    <string name="preferment_chip_none">无</string>
+    <string name="preferment_chip_levain">天然酵种</string>
+    <string name="preferment_chip_poolish">波兰种</string>
+    <string name="preferment_chip_biga">意式老面</string>
+
+    <string name="category_sourdough">酸面包</string>
+    <string name="category_rustic">乡村欧包</string>
+    <string name="category_pizza">披萨</string>
+    <string name="category_enriched">甜软/黄油面团</string>
+    <string name="category_flatbread">扁面包</string>
+    <string name="category_rye_grain">裸麦与谷物</string>
+
+    <string name="scaling_mode_total_weight">总重量</string>
+    <string name="scaling_mode_loaf_count">按个数</string>
+    <string name="scaling_mode_pan_banneton">模具 / 藤篮</string>
+
+    <string name="pan_banneton_9_round">9\" 圆形藤篮</string>
+    <string name="pan_banneton_10_oval">10\" 椭圆形藤篮</string>
+    <string name="pan_loaf_tin_9x5">9x5\" 吐司盒</string>
+    <string name="pan_focaccia_13x9">13x9\" 佛卡夏烤盘</string>
+    <string name="pan_pizza_12_neapolitan">12\" 那不勒斯披萨球</string>
+    <string name="pan_pizza_detroit_10x14">10x14\" 底特律披萨盘</string>
+
+    <string name="mixer_hand_mix">手工揉面 / Rubaud</string>
+    <string name="mixer_spiral">螺旋和面机</string>
+    <string name="mixer_stand">厨师机（面钩）</string>
+    <string name="mixer_intensive">高速强力搅拌</string>
+
+    <string name="water_status_ice">使用冰水</string>
+    <string name="water_status_chilled">冷藏冰水</string>
+    <string name="water_status_cool">凉自来水</string>
+    <string name="water_status_room">常温水</string>
+    <string name="water_status_warm">温水</string>
+    <string name="water_status_hot">过热 — 请降低 DDT</string>
+
+    <string name="water_advisory_ice" formatted="false">用碎冰替代 20-35% 的水量，避免面团温度过高。</string>
+    <string name="water_advisory_chilled">使用冷藏水，有助于稳定控制主发酵节奏。</string>
+    <string name="water_advisory_cool">凉自来水可平稳达到目标面团温度，不损伤面筋。</string>
+    <string name="water_advisory_room">野生酵母稳定活跃的理想室温水区段。</string>
+    <string name="water_advisory_warm">温水可温和提升冷面粉温度；请用探针温度计确认。</string>
+    <string name="water_advisory_hot">超过 42°C 的水可能烫伤酵母；请改为预温面粉或搅拌盆。</string>
+
+    <string name="symptom_gummy_crumb">组织发黏 / 湿润</string>
+    <string name="symptom_dense_flat">密实且扁塌</string>
+    <string name="symptom_fools_crumb">假大孔（顶部大洞+底部死面）</string>
+    <string name="symptom_overproofed_collapse">发酵过度 / 塌陷</string>
+    <string name="symptom_no_oven_spring">入炉膨胀弱 / 无耳朵</string>
+    <string name="symptom_too_sour">过酸 / 醋酸味重</string>
+    <string name="symptom_sticky_unmanageable">过粘无法整形</string>
+
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">邮箱和密码</string>
+    <string name="auth_provider_local_preview">本地预览</string>
+    <string name="auth_provider_foss_local">离线设备</string>
+
+    <string name="sync_status_idle">就绪</string>
+    <string name="sync_status_syncing">同步中...</string>
+    <string name="sync_status_synced">已同步</string>
+    <string name="sync_status_error">同步已暂停</string>
+
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+
+    <!-- Common Actions & Components -->
+    <string name="action_cancel">取消</string>
+    <string name="action_save">保存</string>
+    <string name="action_close">关闭</string>
+    <string name="action_continue">继续</string>
+    <string name="action_import">导入</string>
+    <string name="cd_decrease_metric">减少 %1$s</string>
+    <string name="cd_increase_metric">增加 %1$s</string>
+    <string name="ledger_grams_format">%1$sg</string>
+    <string name="ledger_percent_format">%1$s%%</string>
+    <string name="badge_pro_preview">PRO 预览</string>
+    <string name="cta_try_pro_preview">试用 Pro 功能（预览）</string>
+
+    <!-- Hydration Wheel -->
+    <string name="cd_hydration_wheel">%2$d 种面粉的含水量轮盘 %1$s%%</string>
+    <string name="wheel_true_hydration">真实含水量</string>
+    <string name="wheel_grams_total">总计 %1$s 克</string>
+    <string name="unit_grams_value">%1$d 克</string>
+    <string name="unit_grams_compact">%1$dg</string>
+
+    <!-- Scale Formula Screen -->
+    <string name="onboarding_title">离线手工烘焙工作台</string>
+    <string name="onboarding_subtitle">点击轮盘查看粉类比例，按重量或藤篮换算，然后启动折叠计时器。</string>
+    <string name="cd_dismiss_welcome_tip">关闭欢迎提示</string>
+    <string name="cd_save_custom_formula">保存自定义配方</string>
+    <string name="stat_total_flour">总粉量</string>
+    <string name="stat_total_water">总水量</string>
+    <string name="stat_per_loaf">单份重</string>
+    <string name="cta_start_bake_timer">开始烘焙与折叠计时</string>
+    <string name="scale_section_title">即时面团换算</string>
+    <string name="scale_section_subtitle">按总重、个数或藤篮/烤盘尺寸缩放</string>
+    <string name="label_target_total_dough">目标面团总重</string>
+    <string name="label_loaf_ball_count">面包 / 面团个数</string>
+    <string name="label_weight_per_loaf">单份面团重量</string>
+    <string name="label_number_of_pans">模具数量</string>
+    <string name="pan_preset_chip_format">%1$s (%2$dg)</string>
+    <string name="hydration_section_title">含水量、酵种与粉类配比</string>
+    <string name="hydration_section_subtitle">真实总含水量已计入预发酵种中的面粉与水</string>
+    <string name="label_true_hydration">真实含水量</string>
+    <string name="label_sea_salt">海盐</string>
+    <string name="label_preferment_type">酵种类型</string>
+    <string name="label_preferment_flour_share">酵种面粉占比</string>
+    <string name="label_flour_blend_count">面粉配比 (%1$d)</string>
+    <string name="action_add_flour">添加面粉</string>
+    <string name="weights_ledger_title">烘焙百分比称重表</string>
+    <string name="weights_ledger_subtitle">总烘焙%%: %1$s%% · 全谷物占比: %2$d%%</string>
+    <string name="ledger_water_direct">水（主面团）</string>
+    <string name="ledger_preferment_hyd">%1$s (%2$s%% 水合)</string>
+    <string name="ledger_preferment_flour">  ↳ 酵种面粉</string>
+    <string name="ledger_preferment_water">  ↳ 酵种水</string>
+    <string name="ledger_fine_sea_salt">细海盐</string>
+    <string name="ledger_instant_yeast">即发干酵母</string>
+    <string name="ledger_olive_oil_butter">橄榄油 / 黄油</string>
+    <string name="ledger_honey_sugar">蜂蜜 / 糖</string>
+    <string name="dialog_add_flour_title">添加面粉到配比</string>
+    <string name="dialog_add_flour_label">磨坊 / 自定义名称（可选）</string>
+    <string name="dialog_add_flour_confirm" formatted="false">添加 (15%)</string>
+    <string name="dialog_save_formula_title">保存自定义配方</string>
+    <string name="dialog_save_formula_default_name">%1$s (自定义)</string>
+    <string name="dialog_save_formula_name_label">配方名称</string>
+    <string name="dialog_save_formula_notes_label">风味 / 做法备注</string>
+
+    <!-- Formulas Library Screen -->
+    <string name="formulas_header_title">配方账本 (%1$d)</string>
+    <string name="formulas_header_subtitle">内置 26+ 经典欧包、披萨、酸面包与裸麦配方，完全离线可用</string>
+    <string name="formulas_empty_title">没有匹配“%1$s”的配方</string>
+    <string name="formulas_empty_subtitle">请清空搜索关键词或切换分类筛选。</string>
+    <string name="formulas_search_placeholder">搜索乡村包、恰巴塔、披萨、裸麦...</string>
+    <string name="filter_all">全部</string>
+    <string name="badge_hydration_pct">%1$d%% 含水</string>
+    <string name="badge_active">当前</string>
+    <string name="cd_toggle_favorite">切换收藏 %1$s</string>
+    <string name="cd_delete_custom_formula">删除自定义配方</string>
+
+    <!-- Bake Tools Screen -->
+    <string name="ddt_result_header">所需拌面水温（%1$d 系数法）</string>
+    <string name="ddt_inputs_title">厨房与原料温度</string>
+    <string name="ddt_inputs_subtitle">设置室温、粉温、酵种温度及揉面摩擦升温</string>
+    <string name="label_desired_dough_temp">目标面团温度 (DDT)</string>
+    <string name="label_ambient_room_temp">厨房室温</string>
+    <string name="label_flour_temperature">面粉温度</string>
+    <string name="label_include_levain_starter">计入天然酵种 / 液种</string>
+    <string name="label_starter_levain_temp">酵种温度</string>
+    <string name="label_mixer_friction_factor">摩擦升温系数 (%1$s)</string>
+    <string name="fold_timer_empty_title">基础发酵与折叠计时器</string>
+    <string name="fold_timer_empty_subtitle">当前无进行中的烘焙。使用当前配方启动：%1$s。</string>
+    <string name="action_start_formula">开始 %1$s</string>
+    <string name="fold_timer_bake_complete">烘焙完成！</string>
+    <string name="action_finish_clear_bake">完成并清除记录</string>
+    <string name="action_mark_fold_done">标记折叠完成</string>
+    <string name="action_snooze_15m">+15分钟</string>
+    <string name="action_resume">继续</string>
+    <string name="action_pause">暂停</string>
+    <string name="action_end_bake">结束</string>
+    <string name="stage_rail_title">发酵阶段进度</string>
+    <string name="duration_minutes_short">%1$d分</string>
+    <string name="duration_hours_short">%1$d小时</string>
+    <string name="reverse_pro_title">倒推烘焙规划与发酵动力学</string>
+    <string name="reverse_pro_summary">设定期望出炉时间（如早上 8:00），自动倒推喂养酵种、水合、折叠、冷藏与发酵速率。</string>
+    <string name="reverse_planner_title">倒推烘焙计划</string>
+    <string name="reverse_planner_subtitle">总提前量: %1$sh · 预计主发: %2$sh</string>
+    <string name="label_target_oven_out_hour">目标出炉时间</string>
+    <string name="label_kitchen_ambient_temp">厨房室温</string>
+    <string name="label_cold_retard_fridge">冷藏慢发酵</string>
+    <string name="reverse_rate_line">发酵速率: %1$sx · %2$s</string>
+    <string name="reverse_timeline_title">计算出的烘焙时间表</string>
+    <string name="starter_tracker_title">酵种喂养比例记录</string>
+    <string name="starter_tracker_subtitle">记录 1:1:1 至 1:5:5 续养及预计峰值时间</string>
+    <string name="starter_peak_note">预计峰值 ~%1$sh</string>
+    <string name="action_log_starter_feed">记录 %1$s 喂养 (25g : %2$dg : %3$dg)</string>
+    <string name="starter_log_row">%1$s · %2$dg / %3$dg · %4$s</string>
+
+    <!-- Journal & AI Crumb Lab Screen -->
+    <string name="journal_pro_title">组织日志、对比与 AI 诊断室</string>
+    <string name="journal_pro_summary">记录组织评分与温湿度，对比两款配方，并运行 AI 酸面包与组织诊断器（%1$s）。</string>
+    <string name="journal_header_title">面包组织与烘焙日志</string>
+    <string name="journal_header_subtitle">追踪每次烘焙的孔洞、脆皮、室温与湿度</string>
+    <string name="action_log_bake_for">记录 %1$s 烘焙</string>
+    <string name="journal_empty_title">你的烘焙日志已就绪</string>
+    <string name="journal_empty_subtitle">在上方记录第一次烘焙，建立可检索的含水量与组织档案。</string>
+    <string name="journal_meta_format">%1$s%% 含水 · %2$dg · %3$s · %4$d%% 湿度</string>
+    <string name="cd_delete_journal_entry">删除日志条目</string>
+    <string name="journal_crust_prefix">表皮: %1$s</string>
+    <string name="journal_crumb_prefix">组织: %1$s</string>
+    <string name="journal_photo_ref_prefix">照片备注: %1$s</string>
+    <string name="compare_title">配方并排对比</string>
+    <string name="compare_subtitle">对比两款配方的含水量、发酵与烘烤温度</string>
+    <string name="compare_chip_a">A: %1$s</string>
+    <string name="compare_chip_b">B: %1$s</string>
+    <string name="compare_metric_hydration">含水量</string>
+    <string name="compare_metric_salt">盐</string>
+    <string name="compare_metric_bulk_time">主发酵</string>
+    <string name="compare_metric_cold_retard">冷藏发酵</string>
+    <string name="compare_metric_bake_temp">烘烤温度</string>
+    <string name="ai_lab_title">AI 酸面包与组织诊断器</string>
+    <string name="ai_lab_subtitle">引擎: %1$s</string>
+    <string name="ai_symptom_label">观察到的烘焙问题</string>
+    <string name="ai_actual_bulk_label">实际主发酵时长</string>
+    <string name="ai_actual_bulk_value">%1$s 小时</string>
+    <string name="ai_notes_label">可选备注（割包、面粉品牌、烤箱）</string>
+    <string name="action_diagnose_formula">诊断 %1$s</string>
+    <string name="ai_report_badge">%1$s · %2$s</string>
+    <string name="ai_immediate_fixes">即时修正建议</string>
+    <string name="ai_next_bake_adjustments">下次烘焙调整</string>
+    <string name="ai_bullet_item">• %1$s</string>
+    <string name="dialog_journal_title">记录组织与烘焙日志</string>
+    <string name="dialog_journal_rating">组织评分</string>
+    <string name="dialog_journal_rating_value">%1$d / 5</string>
+    <string name="dialog_journal_humidity">厨房湿度</string>
+    <string name="dialog_journal_humidity_value">%1$d%%</string>
+    <string name="dialog_journal_crust_label">表皮与耳朵记录</string>
+    <string name="dialog_journal_crumb_label">内部组织与风味</string>
+    <string name="dialog_journal_photo_label">照片标签 / 文件备注（可选）</string>
+    <string name="action_save_entry">保存记录</string>
+
+    <!-- Settings Screen & Dialogs -->
+    <string name="settings_foss_title" formatted="false">100% 离线工作台</string>
+    <string name="settings_foss_subtitle">FOSS 开源版将所有配方与日志本地私密保存，零追踪器。</string>
+    <string name="action_export_backup">导出备份</string>
+    <string name="action_import_backup">导入备份</string>
+    <string name="settings_account_title">账户与云端同步</string>
+    <string name="settings_account_subtitle">自定义配方、酵种与日志的可选云备份</string>
+    <string name="settings_account_offline_note">面团比率无需账号即可离线使用。如需跨设备同步配方，可随时登录。</string>
+    <string name="action_sign_in_create">登录 / 创建账户</string>
+    <string name="settings_account_identity_sub">%1$s · %2$s</string>
+    <string name="settings_sync_synced_at">同步于 %1$s</string>
+    <string name="settings_sync_not_yet">尚未同步</string>
+    <string name="settings_sync_banner">%1$s · %2$s</string>
+    <string name="action_sync_now">立即同步</string>
+    <string name="action_log_out">退出登录</string>
+    <string name="action_delete_account">删除账户</string>
+    <string name="settings_plan_pro_title">面团比率 Pro</string>
+    <string name="settings_plan_free_title">面团比率 免费版</string>
+    <string name="settings_plan_pro_subtitle">倒推计划、组织日志、可打印配方卡及 AI 诊断已开启。</string>
+    <string name="settings_plan_free_subtitle">对比免费版与 Pro 的倒推计划、日志与可打印卡片功能。</string>
+    <string name="action_manage_plan_benefits">管理方案与权益</string>
+    <string name="action_view_pro_benefits">查看 Pro 方案与权益</string>
+    <string name="settings_data_title">数据、导出与隐私</string>
+    <string name="settings_data_subtitle">便携 JSON 配方包、可打印厨房卡片与法律声明</string>
+    <string name="action_export_json">导出 JSON 包</string>
+    <string name="action_import_json">导入 JSON</string>
+    <string name="action_export_pdf">导出 PDF 卡片</string>
+    <string name="action_export_png">导出 PNG 卡片</string>
+    <string name="action_pdf_png_pro">PDF / PNG 卡片 (Pro)</string>
+    <string name="action_clear_export_cache">清理导出缓存</string>
+    <string name="action_privacy_policy">隐私政策</string>
+    <string name="action_terms_of_service">服务条款</string>
+    <string name="settings_prefs_title">工作台偏好</string>
+    <string name="pref_use_celsius_title">使用摄氏度 (°C)</string>
+    <string name="pref_use_celsius_subtitle">关闭以在 DDT 与发酵工具中使用华氏度 (°F)</string>
+    <string name="pref_notifications_title">本地折叠提醒通知</string>
+    <string name="pref_notifications_subtitle">在烘焙期间通知栏显示“标记折叠完成”与“+15 分钟”按钮</string>
+    <string name="pref_haptics_title">触觉震动反馈</string>
+    <string name="pref_haptics_subtitle">调整含水量及完成折叠时提供轻微震动</string>
+    <string name="pref_dynamic_color_title">Material You 动态取色</string>
+    <string name="pref_dynamic_color_subtitle">默认关闭以保留麦香与焦糖色调</string>
+    <string name="pref_theme_mode_label">主题模式</string>
+    <string name="settings_language_title">语言</string>
+    <string name="settings_language_change">更改</string>
+    <string name="settings_language_dialog_title">应用语言</string>
+    <string name="language_system_default">跟随系统</string>
+    <string name="settings_about_title">关于面团比率</string>
+    <string name="settings_version_format">版本 %1$s (%2$d) · %3$s</string>
+    <string name="action_rate_app">评价应用</string>
+    <string name="action_share">分享</string>
+    <string name="action_feedback">反馈</string>
+    <string name="action_oss_licenses">开源许可</string>
+    <string name="settings_dev_title">开发者 / 预览</string>
+    <string name="settings_dev_subtitle">在本地预览免费与 Pro 功能</string>
+    <string name="cd_collapse">收起</string>
+    <string name="cd_expand">展开</string>
+    <string name="settings_tier_pro">当前层级：PRO 预览</string>
+    <string name="settings_tier_free">当前层级：免费版</string>
+    <string name="settings_dev_channel_ai">渠道：%1$s · AI：%2$s</string>
+    <string name="share_subject" formatted="false">面团比率 — 离线酸面包与烘焙百分比计算器</string>
+    <string name="share_body" formatted="false">使用面团比率离线稳定烘焙酸面包（烘焙百分比、DDT 水温与折叠计时器）：https://github.com/maansinghsidhu/crumb-ratio</string>
+    <string name="share_chooser_title">分享面团比率</string>
+    <string name="feedback_subject">面团比率 v%1$s 反馈</string>
+    <string name="feedback_chooser_title">发送反馈</string>
+    <string name="dialog_logout_title">退出云端同步？</string>
+    <string name="dialog_logout_body">你的配方、喂养记录和烘焙日志将安全保留在本设备。重新登录前云备份将暂停。</string>
+    <string name="dialog_delete_step1_title">删除云端账户？</string>
+    <string name="dialog_delete_step1_body">这将永久删除你的云端账户以及所有已同步的云端备份和偏好设置。</string>
+    <string name="dialog_delete_step1_preserve">本设备上的本地配方和日志记录将被保留。</string>
+    <string name="action_keep_account">保留账户</string>
+    <string name="dialog_delete_step2_title">最终确认</string>
+    <string name="dialog_delete_step2_body">云端凭据及所有已同步的配方、偏好与日志备份将被永久清除。</string>
+    <string name="dialog_delete_step2_ack">我理解此云端删除操作不可撤销。</string>
+    <string name="action_delete_permanently">永久删除</string>
+    <string name="dialog_clear_cache_title">清理导出缓存？</string>
+    <string name="dialog_clear_cache_body">清除应用缓存中的临时 PDF、PNG 和 JSON 导出文件。不会影响已保存的配方与日志。</string>
+    <string name="action_clear_cache">清理缓存</string>
+    <string name="dialog_import_json_title">导入配方包 JSON</string>
+    <string name="dialog_import_json_label">粘贴面团比率 JSON 配方包</string>
+
+    <!-- Legal Dialog -->
+    <string name="legal_privacy_title">隐私政策</string>
+    <string name="legal_terms_title">服务条款</string>
+    <string name="legal_licenses_title">开源许可</string>
+    <string name="legal_privacy_p1">面团比率采用离线优先设计。你的烘焙配方、DDT 计算、计时器与日志均本地存储在 Android Room 数据库中。</string>
+    <string name="legal_privacy_foss">FOSS 版本保证：此构建零统计分析、零广告 SDK、零 Google Play 服务，且无后台网络连接。</string>
+    <string name="legal_privacy_play_sync">可选云同步（Google Play 版）：登录完全可选。使用 Google 或邮箱登录后，仅你的账号标识与同步的数据会保存在独立的云数据库中。</string>
+    <string name="legal_privacy_play_delete">删除账户：你可随时通过 设置 → 账户与云端同步 → 删除账户 永久删除云端账户与数据。</string>
+    <string name="legal_privacy_no_sell">绝不出售数据：我们绝不向第三方数据商或广告商出售、出租或共享你的配方与个人信息。</string>
+    <string name="legal_terms_p1">1. 用途：面团比率提供烘焙数学、含水量计算、发酵时间表与可选 AI 诊断，供信息参考与烹饪使用。</string>
+    <string name="legal_terms_p2">2. 配方归属：你对创建或导出的所有自定义配方、品鉴笔记与日志拥有完整所有权。</string>
+    <string name="legal_terms_p3">3. 订阅与预览：基础换算、DDT 水温、26+ 内置配方和折叠计时器永久免费。Pro 解锁高级规划与导出功能。</string>
+    <string name="legal_terms_p4">4. 食品安全：烘焙时请务必独立确认面包中心温度与厨房食品安全操作。</string>
+    <string name="license_apache_2">Apache 2.0 许可证</string>
+    <string name="license_sil_ofl">SIL 开放字体许可证 1.1</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_optional_backup">可选云备份</string>
+    <string name="cd_continue_offline">离线继续</string>
+    <string name="auth_hero_create">创建烘焙师账户</string>
+    <string name="auth_hero_signin">备份你的烘焙账本</string>
+    <string name="auth_hero_body" formatted="false">面团比率始终 100% 离线可用。你可以选择登录以跨设备备份自定义配方、酵种与日志。</string>
+    <string name="auth_continue_google">使用 Google 继续</string>
+    <string name="auth_or_with_email">或使用邮箱</string>
+    <string name="auth_forgot_password">忘记密码？</string>
+    <string name="auth_action_create_account">创建账户</string>
+    <string name="auth_action_sign_in_email">邮箱登录</string>
+    <string name="auth_action_sign_in">登录</string>
+    <string name="auth_label_kitchen_name">烘焙师 / 工作室名称</string>
+    <string name="auth_label_email">邮箱地址</string>
+    <string name="auth_label_password">密码（至少 6 位）</string>
+    <string name="cd_hide_password">隐藏密码</string>
+    <string name="cd_show_password">显示密码</string>
+    <string name="auth_reset_sent_inline">重置说明已发送至 %1$s。</string>
+    <string name="auth_continue_without_account">不登录继续使用（离线模式）</string>
+    <string name="dialog_reset_password_title">重置密码</string>
+    <string name="dialog_reset_password_body">输入您的账号邮箱以接收密码重置链接。</string>
+    <string name="action_send_reset_link">发送重置链接</string>
+    <string name="reauth_title">验证身份</string>
+    <string name="reauth_body">在永久删除云端数据与账户前，请重新验证您最近的登录。</string>
+    <string name="reauth_google_delete">使用 Google 验证并删除</string>
+    <string name="reauth_current_password">当前密码</string>
+    <string name="reauth_verify_delete">验证并删除</string>
+
+    <!-- Subscription Screen -->
+    <string name="cd_back_to_settings">返回设置</string>
+    <string name="subscription_title">面团比率方案</string>
+    <string name="subscription_badge_pro">当前方案：PRO</string>
+    <string name="subscription_badge_free">当前方案：免费版</string>
+    <string name="subscription_hero_pro">手工 Pro 工作台已解锁</string>
+    <string name="subscription_hero_free">升级到面团比率 Pro</string>
+    <string name="subscription_hero_foss_body">FOSS 版本支持完全离线的本地 Pro 功能预览测试。</string>
+    <string name="subscription_hero_play_body">解锁倒推烘焙规划、组织日志分析、可打印配方卡与 AI 组织诊断。</string>
+    <string name="subscription_comparison_title">免费版 vs Pro 对比</string>
+    <string name="subscription_comparison_subtitle">慷慨的离线核心工具，搭配进阶手工规划</string>
+    <string name="subscription_col_feature">功能</string>
+    <string name="subscription_col_free">免费</string>
+    <string name="subscription_col_pro">Pro</string>
+    <string name="subscription_status_included">已包含</string>
+    <string name="subscription_feat_bakers_pct" formatted="false">烘焙百分比与多粉配比轮盘</string>
+    <string name="subscription_feat_scaling">按份数与藤篮即时换算</string>
+    <string name="subscription_feat_ddt_catalog">DDT 水温与 26+ 内置配方</string>
+    <string name="subscription_feat_fold_widget">折叠计时器与桌面微件</string>
+    <string name="subscription_feat_reverse">倒推烘焙时间规划</string>
+    <string name="subscription_feat_starter">酵种喂养比例与动力学</string>
+    <string name="subscription_feat_journal">组织日志与配方对比</string>
+    <string name="subscription_feat_cards">可打印 PDF / PNG 厨房卡片</string>
+    <string name="subscription_feat_ai">AI 组织问题诊断器</string>
+    <string name="subscription_plan_options_title">方案选项（预览）</string>
+    <string name="plan_monthly_title">月度</string>
+    <string name="plan_monthly_price">$2.99 / 月</string>
+    <string name="plan_yearly_title">年度</string>
+    <string name="plan_yearly_price">$19.99 / 年</string>
+    <string name="plan_yearly_badge" formatted="false">立省 44%</string>
+    <string name="plan_lifetime_title">终身买断</string>
+    <string name="plan_lifetime_price">$39.99 一次</string>
+    <string name="plan_lifetime_badge">一次付费</string>
+    <string name="subscription_cta_switch_free">Pro 已启用 · 切回免费版</string>
+    <string name="subscription_cta_preview_pro">免费预览 %1$s Pro</string>
+    <string name="action_restore_purchases">恢复购买</string>
+    <string name="action_manage_plan">管理方案</string>
+
+    <!-- ViewModel & Account Status Messages -->
+    <string name="status_started_bake">已为 %1$s 启动烘焙计时器。</string>
+    <string name="status_extended_fold">已将当前折叠计时延长 +15 分钟。</string>
+    <string name="status_logged_starter">已记录 %1$s 酵种喂养。</string>
+    <string name="status_saved_formula">已将“%1$s”保存至配方库。</string>
+    <string name="status_imported_formulas">已导入 %1$d 个配方。</string>
+    <string name="status_import_failed">导入失败: %1$s</string>
+    <string name="status_added_journal">已添加烘焙记录到组织日志。</string>
+    <string name="status_pro_restored">已恢复面团比率 Pro 方案。</string>
+    <string name="status_no_prior_pro">此设备上未找到先前的 Pro 购买记录。</string>
+    <string name="status_exported_pdf">已导出可打印 PDF 卡片。</string>
+    <string name="status_exported_png">已导出可打印 PNG 配方卡。</string>
+    <string name="status_exported_json">已导出 JSON 配方包（%1$d 个配方）。</string>
+    <string name="status_export_error">导出错误: %1$s</string>
+    <string name="status_switched_tier">方案已切换至 %1$s。</string>
+    <string name="status_signed_in_as">已登录为 %1$s。</string>
+    <string name="status_welcome_back">欢迎回来，%1$s。</string>
+    <string name="status_account_created">已为 %1$s 创建账户。</string>
+    <string name="status_password_reset_sent">密码重置链接已发送至 %1$s。</string>
+    <string name="status_cloud_synced">云端备份已同步（%1$d 个自定义，%2$d 条日志）。</string>
+    <string name="status_cloud_sync_paused">云同步已暂停，本地数据安全无虞。</string>
+    <string name="status_signed_out">已退出登录。本地配方与烘焙日志仍安全保存在此设备上。</string>
+    <string name="status_account_deleted">云端账户已删除，已切换回离线访客模式。</string>
+    <string name="status_cache_cleared">已清理临时导出缓存（释放 %1$s）。</string>
+    <string name="status_generic_error">无法完成请求，请重试。</string>
+</resources>

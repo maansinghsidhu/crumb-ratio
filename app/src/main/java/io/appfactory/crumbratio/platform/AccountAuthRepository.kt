@@ -1,6 +1,8 @@
 package io.appfactory.crumbratio.platform
 
 import android.app.Activity
+import androidx.annotation.StringRes
+import io.appfactory.crumbratio.R
 import kotlinx.coroutines.flow.StateFlow
 
 enum class AuthProvider(val label: String) {
@@ -8,6 +10,17 @@ enum class AuthProvider(val label: String) {
     EMAIL("Email & Password"),
     LOCAL_PREVIEW("Local Preview"),
     FOSS_LOCAL("Offline Device"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                GOOGLE -> R.string.auth_provider_google
+                EMAIL -> R.string.auth_provider_email
+                LOCAL_PREVIEW -> R.string.auth_provider_local_preview
+                FOSS_LOCAL -> R.string.auth_provider_foss_local
+            }
 }
 
 sealed interface AccountState {

@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">क्रम्रेशियो</string>
+
+    <!-- App Shortcuts & Widget -->
+    <string name="shortcut_quick_scale_short">त्वरित स्केल</string>
+    <string name="shortcut_quick_scale_long">आटा फ़ॉर्मूला जल्दी स्केल करें</string>
+    <string name="shortcut_ddt_short">DDT पानी ताप</string>
+    <string name="shortcut_ddt_long">वांछित आटा तापमान (DDT) पानी कैलकुलेटर</string>
+    <string name="shortcut_start_bake_short">बेक शुरू करें</string>
+    <string name="shortcut_start_bake_long">फ़ोल्ड और किण्वन टाइमर खोलें</string>
+    <string name="widget_active_bake_description">सक्रिय बेक चरण और अगला फ़ोल्ड टाइमर</string>
+    <string name="widget_title_active_bake">क्रम्रेशियो · सक्रिय बेक</string>
+    <string name="widget_no_active_bake">कोई सक्रिय बेक नहीं</string>
+    <string name="widget_tap_to_start">फ़ॉर्मूला और टाइमर शुरू करने के लिए टैप करें</string>
+    <string name="widget_zero_stages">0 / 0 चरण</string>
+    <string name="widget_all_stages_complete">सभी किण्वन चरण पूर्ण</string>
+    <string name="widget_paused_min_left">रुका हुआ · %1$dमि शेष</string>
+    <string name="widget_due_now">समय पूरा · फ़ोल्ड पूर्ण चिह्नित करें</string>
+    <string name="widget_next_fold_min">अगला फ़ोल्ड %1$dमि में</string>
+    <string name="widget_bake_complete">बेकिंग पूर्ण</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">किण्वन और फ़ोल्ड टाइमर</string>
+    <string name="notif_channel_description">स्ट्रेच-एंड-फ़ोल्ड और बल्क किण्वन चरणों के लिए ऑफ़लाइन रिमाइंडर।</string>
+    <string name="notif_bake_complete_title">बेकिंग पूर्ण</string>
+    <string name="notif_stage_body">%1$s · %2$s (%3$d मिनट)</string>
+    <string name="notif_done_body">%1$s — सभी किण्वन चरण समाप्त हो गए!</string>
+    <string name="notif_action_mark_fold_done">फ़ोल्ड पूर्ण</string>
+    <string name="notif_action_snooze_15_min">+15 मिनट</string>
+
+    <!-- Bottom Navigation & Sub-tabs -->
+    <string name="nav_scale">स्केल</string>
+    <string name="nav_formulas">फ़ॉर्मूले</string>
+    <string name="nav_bake">बेक</string>
+    <string name="nav_journal">जर्नल</string>
+    <string name="nav_settings">सेटिंग्स</string>
+    <string name="bake_subtab_ddt">DDT ताप</string>
+    <string name="bake_subtab_timer">फ़ोल्ड टाइमर</string>
+    <string name="bake_subtab_reverse">रिवर्स प्लान</string>
+    <string name="journal_subtab_log">बेक जर्नल</string>
+    <string name="journal_subtab_ai">AI क्रम्ब लैब</string>
+
+    <!-- Domain Enums -->
+    <string name="flour_type_bread">ब्रेड फ़्लोर</string>
+    <string name="flour_type_all_purpose">मैदा (ऑल-पर्पस)</string>
+    <string name="flour_type_whole_wheat">संपूर्ण गेहूं आटा</string>
+    <string name="flour_type_rye">डार्क राई</string>
+    <string name="flour_type_spelt_einkorn">स्पेल्ट / आइनकॉर्न</string>
+    <string name="flour_type_tipo_00">Tipo 00</string>
+    <string name="flour_type_semolina">सूजी (सेमोलिना)</string>
+
+    <string name="preferment_none_full">डायरेक्ट आटा (बिना प्री-फ़र्मेंट)</string>
+    <string name="preferment_levain_full">खमीर / सार्डो लेवैन</string>
+    <string name="preferment_poolish_full">पूलिश</string>
+    <string name="preferment_biga_full">बीगा</string>
+    <string name="preferment_chip_none">कोई नहीं</string>
+    <string name="preferment_chip_levain">लेवैन</string>
+    <string name="preferment_chip_poolish">पूलिश</string>
+    <string name="preferment_chip_biga">बीगा</string>
+
+    <string name="category_sourdough">सार्डो</string>
+    <string name="category_rustic">रस्टिक</string>
+    <string name="category_pizza">पिज़्ज़ा</string>
+    <string name="category_enriched">एनरिच्ड</string>
+    <string name="category_flatbread">फ़्लैटब्रेड</string>
+    <string name="category_rye_grain">राई और अनाज</string>
+
+    <string name="scaling_mode_total_weight">कुल वज़न</string>
+    <string name="scaling_mode_loaf_count">लोफ़ संख्या</string>
+    <string name="scaling_mode_pan_banneton">पैन / बैनेटन</string>
+
+    <string name="pan_banneton_9_round">9\" गोल बैनेटन</string>
+    <string name="pan_banneton_10_oval">10\" अंडाकार बटार्ड</string>
+    <string name="pan_loaf_tin_9x5">9x5\" लोफ़ टिन</string>
+    <string name="pan_focaccia_13x9">13x9\" फ़ोकाचिया पैन</string>
+    <string name="pan_pizza_12_neapolitan">12\" नेपोलिटन बॉल</string>
+    <string name="pan_pizza_detroit_10x14">10x14\" डेट्रॉइट पैन</string>
+
+    <string name="mixer_hand_mix">हाथ से गूंथना / रुबॉड</string>
+    <string name="mixer_spiral">स्पाइरल मिक्सर</string>
+    <string name="mixer_stand">स्टैंड मिक्सर (हुक)</string>
+    <string name="mixer_intensive">तेज़ गहन मिक्सिंग</string>
+
+    <string name="water_status_ice">बर्फ़ का पानी उपयोग करें</string>
+    <string name="water_status_chilled">ठंडा फ्रिज पानी</string>
+    <string name="water_status_cool">ठंडा नल का पानी</string>
+    <string name="water_status_room">सामान्य कमरे का पानी</string>
+    <string name="water_status_warm">गुनगुना पानी</string>
+    <string name="water_status_hot">बहुत गर्म — DDT कम करें</string>
+
+    <string name="water_advisory_ice" formatted="false">आटे को ज़्यादा गर्म होने से बचाने के लिए पानी के 20-35% हिस्से में कुटी बर्फ़ इस्तेमाल करें।</string>
+    <string name="water_advisory_chilled">बल्क किण्वन को नियंत्रित रखने के लिए फ्रिज का ठंडा पानी उपयोग करें।</string>
+    <string name="water_advisory_cool">ठंडा नल का पानी ग्लूटेन को तनाव दिए बिना लक्ष्य DDT तक पहुँचता है।</string>
+    <string name="water_advisory_room">स्थिर वाइल्ड यीस्ट गतिविधि के लिए आदर्श सामान्य तापमान।</string>
+    <string name="water_advisory_warm">गुनगुना पानी ठंडे आटे को हल्का गर्म करता है; थर्मामीटर से जाँचें।</string>
+    <string name="water_advisory_hot">42°C से ऊपर पानी यीस्ट को नुकसान पहुँचा सकता है; आटा या बाउल गर्म करें।</string>
+
+    <string name="symptom_gummy_crumb">चिपचिपा / गीला क्रम्ब</string>
+    <string name="symptom_dense_flat">घना और चपटा लोफ़</string>
+    <string name="symptom_fools_crumb">फ़ूल्स क्रम्ब (बड़े छेद + सख्त निचला हिस्सा)</string>
+    <string name="symptom_overproofed_collapse">अति-किण्वित / पिचक गया</string>
+    <string name="symptom_no_oven_spring">कमज़ोर ओवन स्प्रिंग / ईयर नहीं</string>
+    <string name="symptom_too_sour">बहुत खट्टा / एसिटिक</string>
+    <string name="symptom_sticky_unmanageable">आकार देने के लिए बहुत चिपचिपा</string>
+
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">ईमेल और पासवर्ड</string>
+    <string name="auth_provider_local_preview">स्थानीय पूर्वावलोकन</string>
+    <string name="auth_provider_foss_local">ऑफ़लाइन डिवाइस</string>
+
+    <string name="sync_status_idle">तैयार</string>
+    <string name="sync_status_syncing">सिंक हो रहा है...</string>
+    <string name="sync_status_synced">सिंक पूर्ण</string>
+    <string name="sync_status_error">सिंक रुका हुआ</string>
+
+    <string name="theme_system">सिस्टम</string>
+    <string name="theme_light">लाइट</string>
+    <string name="theme_dark">डार्क</string>
+
+    <!-- Common Actions & Components -->
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_save">सहेजें</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_continue">जारी रखें</string>
+    <string name="action_import">आयात करें</string>
+    <string name="cd_decrease_metric">%1$s घटाएँ</string>
+    <string name="cd_increase_metric">%1$s बढ़ाएँ</string>
+    <string name="ledger_grams_format">%1$sg</string>
+    <string name="ledger_percent_format">%1$s%%</string>
+    <string name="badge_pro_preview">PRO पूर्वावलोकन</string>
+    <string name="cta_try_pro_preview">Pro सुविधाएँ आज़माएँ (पूर्वावलोकन)</string>
+
+    <!-- Hydration Wheel -->
+    <string name="cd_hydration_wheel">%2$d आटों में हाइड्रेशन व्हील %1$s%%</string>
+    <string name="wheel_true_hydration">वास्तविक हाइड्रेशन</string>
+    <string name="wheel_grams_total">कुल %1$s ग्रा</string>
+    <string name="unit_grams_value">%1$d ग्रा</string>
+    <string name="unit_grams_compact">%1$dg</string>
+
+    <!-- Scale Formula Screen -->
+    <string name="onboarding_title">ऑफ़लाइन बेकर वर्कबेंच</string>
+    <string name="onboarding_subtitle">आटे देखने के लिए व्हील टैप करें, वज़न या बैनेटन से स्केल करें और फ़ोल्ड टाइमर शुरू करें।</string>
+    <string name="cd_dismiss_welcome_tip">स्वागत टिप हटाएँ</string>
+    <string name="cd_save_custom_formula">कस्टम फ़ॉर्मूला सहेजें</string>
+    <string name="stat_total_flour">कुल आटा</string>
+    <string name="stat_total_water">कुल पानी</string>
+    <string name="stat_per_loaf">प्रति लोफ़</string>
+    <string name="cta_start_bake_timer">बेक और फ़ोल्ड टाइमर शुरू करें</string>
+    <string name="scale_section_title">त्वरित आटा स्केलिंग</string>
+    <string name="scale_section_subtitle">कुल वज़न, लोफ़ संख्या या बैनेटन/पैन आकार से स्केल करें</string>
+    <string name="label_target_total_dough">लक्ष्य कुल आटा</string>
+    <string name="label_loaf_ball_count">लोफ़ / बॉल संख्या</string>
+    <string name="label_weight_per_loaf">प्रति लोफ़ वज़न</string>
+    <string name="label_number_of_pans">पैन की संख्या</string>
+    <string name="pan_preset_chip_format">%1$s (%2$dg)</string>
+    <string name="hydration_section_title">हाइड्रेशन, लेवैन और आटा मिश्रण</string>
+    <string name="hydration_section_subtitle">वास्तविक कुल हाइड्रेशन में प्री-फ़र्मेंट का आटा व पानी भी जुड़ता है</string>
+    <string name="label_true_hydration">वास्तविक हाइड्रेशन</string>
+    <string name="label_sea_salt">समुद्री नमक</string>
+    <string name="label_preferment_type">प्री-फ़र्मेंट प्रकार</string>
+    <string name="label_preferment_flour_share">प्री-फ़र्मेंट आटा हिस्सा</string>
+    <string name="label_flour_blend_count">आटा मिश्रण (%1$d)</string>
+    <string name="action_add_flour">आटा जोड़ें</string>
+    <string name="weights_ledger_title">बेकर वज़न तालिका</string>
+    <string name="weights_ledger_subtitle">कुल बेकर %%: %1$s%% · साबुत अनाज: %2$d%%</string>
+    <string name="ledger_water_direct">पानी (डायरेक्ट मिक्स)</string>
+    <string name="ledger_preferment_hyd">%1$s (%2$s%% हाइड)</string>
+    <string name="ledger_preferment_flour">  ↳ प्री-फ़र्मेंट आटा</string>
+    <string name="ledger_preferment_water">  ↳ प्री-फ़र्मेंट पानी</string>
+    <string name="ledger_fine_sea_salt">महीन समुद्री नमक</string>
+    <string name="ledger_instant_yeast">इंस्टेंट यीस्ट</string>
+    <string name="ledger_olive_oil_butter">जैतून तेल / मक्खन</string>
+    <string name="ledger_honey_sugar">शहद / चीनी</string>
+    <string name="dialog_add_flour_title">मिश्रण में आटा जोड़ें</string>
+    <string name="dialog_add_flour_label">वैकल्पिक मिल / नाम</string>
+    <string name="dialog_add_flour_confirm" formatted="false">जोड़ें (15%)</string>
+    <string name="dialog_save_formula_title">कस्टम फ़ॉर्मूला सहेजें</string>
+    <string name="dialog_save_formula_default_name">%1$s (कस्टम)</string>
+    <string name="dialog_save_formula_name_label">फ़ॉर्मूला नाम</string>
+    <string name="dialog_save_formula_notes_label">स्वाद / विधि नोट्स</string>
+
+    <!-- Formulas Library Screen -->
+    <string name="formulas_header_title">फ़ॉर्मूला संग्रह (%1$d)</string>
+    <string name="formulas_header_subtitle">26+ क्लासिक ब्रेड, पिज़्ज़ा, सार्डो और राई लोफ़ पूरी तरह ऑफ़लाइन</string>
+    <string name="formulas_empty_title">\"%1$s\" से मेल खाने वाला कोई फ़ॉर्मूला नहीं</string>
+    <string name="formulas_empty_subtitle">खोज साफ़ करें या श्रेणी फ़िल्टर बदलें।</string>
+    <string name="formulas_search_placeholder">बूल, चियाबाटा, पिज़्ज़ा, राई खोजें...</string>
+    <string name="filter_all">सभी</string>
+    <string name="badge_hydration_pct">%1$d%% हाइड</string>
+    <string name="badge_active">सक्रिय</string>
+    <string name="cd_toggle_favorite">%1$s पसंदीदा टॉगल करें</string>
+    <string name="cd_delete_custom_formula">कस्टम फ़ॉर्मूला हटाएँ</string>
+
+    <!-- Bake Tools Screen -->
+    <string name="ddt_result_header">आवश्यक मिश्रण पानी तापमान (%1$d-फ़ैक्टर)</string>
+    <string name="ddt_inputs_title">रसोई और सामग्री तापमान</string>
+    <string name="ddt_inputs_subtitle">कमरा, आटा, स्टार्टर और मिक्सर घर्षण सेट करें</string>
+    <string name="label_desired_dough_temp">वांछित आटा तापमान (DDT)</string>
+    <string name="label_ambient_room_temp">कमरे का तापमान</string>
+    <string name="label_flour_temperature">आटे का तापमान</string>
+    <string name="label_include_levain_starter">लेवैन / स्टार्टर शामिल करें</string>
+    <string name="label_starter_levain_temp">स्टार्टर / लेवैन तापमान</string>
+    <string name="label_mixer_friction_factor">मिक्सर घर्षण कारक (%1$s)</string>
+    <string name="fold_timer_empty_title">बल्क किण्वन और फ़ोल्ड टाइमर</string>
+    <string name="fold_timer_empty_subtitle">कोई सक्रिय बेक नहीं। वर्तमान फ़ॉर्मूले से शुरू करें: %1$s.</string>
+    <string name="action_start_formula">%1$s शुरू करें</string>
+    <string name="fold_timer_bake_complete">बेकिंग पूर्ण!</string>
+    <string name="action_finish_clear_bake">समाप्त कर साफ़ करें</string>
+    <string name="action_mark_fold_done">फ़ोल्ड पूर्ण</string>
+    <string name="action_snooze_15m">+15मि</string>
+    <string name="action_resume">फिर शुरू करें</string>
+    <string name="action_pause">रोकें</string>
+    <string name="action_end_bake">समाप्त करें</string>
+    <string name="stage_rail_title">किण्वन चरण सूची</string>
+    <string name="duration_minutes_short">%1$dमि</string>
+    <string name="duration_hours_short">%1$dघं</string>
+    <string name="reverse_pro_title">रिवर्स-टाइम बेक प्लानर और किण्वन गति</string>
+    <string name="reverse_pro_summary">ब्रेड ओवन से बाहर आने का समय चुनें (जैसे 8:00 AM) और स्टार्टर फ़ीड, ऑटोलिज़, फ़ोल्ड व कोल्ड रिटार्ड समय जानें।</string>
+    <string name="reverse_planner_title">रिवर्स-टाइम बेक प्लानर</string>
+    <string name="reverse_planner_subtitle">कुल समय: %1$sघं · अनुमानित बल्क: %2$sघं</string>
+    <string name="label_target_oven_out_hour">लक्ष्य ओवन-आउट समय</string>
+    <string name="label_kitchen_ambient_temp">रसोई का तापमान</string>
+    <string name="label_cold_retard_fridge">कोल्ड रिटार्ड (फ्रिज)</string>
+    <string name="reverse_rate_line">गति: %1$sx · %2$s</string>
+    <string name="reverse_timeline_title">गणना की गई समय-सारणी</string>
+    <string name="starter_tracker_title">स्टार्टर फ़ीडिंग अनुपात ट्रैकर</string>
+    <string name="starter_tracker_subtitle">1:1:1 से 1:5:5 रीफ़्रेशमेंट और अनुमानित पीक समय दर्ज करें</string>
+    <string name="starter_peak_note">पीक अनुमान ~%1$sघं</string>
+    <string name="action_log_starter_feed">%1$s फ़ीड दर्ज करें (25g : %2$dg : %3$dg)</string>
+    <string name="starter_log_row">%1$s · %2$dg / %3$dg · %4$s</string>
+
+    <!-- Journal & AI Crumb Lab Screen -->
+    <string name="journal_pro_title">क्रम्ब जर्नल, तुलना और AI क्रम्ब लैब</string>
+    <string name="journal_pro_summary">क्रम्ब रेटिंग, रसोई ताप/नमी दर्ज करें, फ़ॉर्मूले तुलना करें और AI क्रम्ब ट्रबलशूटर (%1$s) चलाएँ।</string>
+    <string name="journal_header_title">क्रम्ब और बेक जर्नल</string>
+    <string name="journal_header_subtitle">प्रत्येक बेक का क्रम्ब, क्रस्ट, तापमान और नमी ट्रैक करें</string>
+    <string name="action_log_bake_for">%1$s का बेक दर्ज करें</string>
+    <string name="journal_empty_title">आपका बेकिंग जर्नल तैयार है</string>
+    <string name="journal_empty_subtitle">हाइड्रेशन, क्रम्ब और मौसम का रिकॉर्ड बनाने के लिए ऊपर पहला बेक दर्ज करें।</string>
+    <string name="journal_meta_format">%1$s%% हाइड · %2$dg · %3$s · %4$d%% नमी</string>
+    <string name="cd_delete_journal_entry">जर्नल प्रविष्टि हटाएँ</string>
+    <string name="journal_crust_prefix">क्रस्ट: %1$s</string>
+    <string name="journal_crumb_prefix">क्रम्ब: %1$s</string>
+    <string name="journal_photo_ref_prefix">फ़ोटो संदर्भ: %1$s</string>
+    <string name="compare_title">फ़ॉर्मूला तुलना</string>
+    <string name="compare_subtitle">दो फ़ॉर्मूलों के हाइड्रेशन, किण्वन और बेक तापमान की तुलना करें</string>
+    <string name="compare_chip_a">A: %1$s</string>
+    <string name="compare_chip_b">B: %1$s</string>
+    <string name="compare_metric_hydration">हाइड्रेशन</string>
+    <string name="compare_metric_salt">नमक</string>
+    <string name="compare_metric_bulk_time">बल्क समय</string>
+    <string name="compare_metric_cold_retard">कोल्ड रिटार्ड</string>
+    <string name="compare_metric_bake_temp">बेक ताप</string>
+    <string name="ai_lab_title">AI सार्डो और क्रम्ब ट्रबलशूटर</string>
+    <string name="ai_lab_subtitle">इंजन: %1$s</string>
+    <string name="ai_symptom_label">देखा गया लक्षण</string>
+    <string name="ai_actual_bulk_label">वास्तविक बल्क किण्वन</string>
+    <string name="ai_actual_bulk_value">%1$s घं</string>
+    <string name="ai_notes_label">वैकल्पिक नोट्स (स्कोरिंग, आटा ब्रांड, ओवन)</string>
+    <string name="action_diagnose_formula">%1$s का निदान करें</string>
+    <string name="ai_report_badge">%1$s · %2$s</string>
+    <string name="ai_immediate_fixes">तत्काल उपाय</string>
+    <string name="ai_next_bake_adjustments">अगले बेक के लिए सुधार</string>
+    <string name="ai_bullet_item">• %1$s</string>
+    <string name="dialog_journal_title">क्रम्ब और बेक प्रविष्टि दर्ज करें</string>
+    <string name="dialog_journal_rating">क्रम्ब रेटिंग</string>
+    <string name="dialog_journal_rating_value">%1$d / 5</string>
+    <string name="dialog_journal_humidity">रसोई की नमी</string>
+    <string name="dialog_journal_humidity_value">%1$d%%</string>
+    <string name="dialog_journal_crust_label">क्रस्ट और ईयर नोट्स</string>
+    <string name="dialog_journal_crumb_label">क्रम्ब संरचना और स्वाद</string>
+    <string name="dialog_journal_photo_label">फ़ोटो टैग / फ़ाइल संदर्भ (वैकल्पिक)</string>
+    <string name="action_save_entry">प्रविष्टि सहेजें</string>
+
+    <!-- Settings Screen & Dialogs -->
+    <string name="settings_foss_title" formatted="false">100% ऑफ़लाइन बेकर बेंच</string>
+    <string name="settings_foss_subtitle">FOSS संस्करण सभी फ़ॉर्मूले और लॉग बिना किसी ट्रैकर के आपके डिवाइस पर निजी रखता है।</string>
+    <string name="action_export_backup">बैकअप निर्यात करें</string>
+    <string name="action_import_backup">बैकअप आयात करें</string>
+    <string name="settings_account_title">खाता और क्लाउड सिंक</string>
+    <string name="settings_account_subtitle">कस्टम फ़ॉर्मूले, स्टार्टर लॉग और जर्नल का वैकल्पिक बैकअप</string>
+    <string name="settings_account_offline_note">क्रम्रेशियो बिना खाते के ऑफ़लाइन चलता है। डिवाइसों में रेसिपी सहेजने के लिए कभी भी साइन इन करें।</string>
+    <string name="action_sign_in_create">साइन इन / खाता बनाएँ</string>
+    <string name="settings_account_identity_sub">%1$s · %2$s</string>
+    <string name="settings_sync_synced_at">सिंक हुआ %1$s</string>
+    <string name="settings_sync_not_yet">अभी तक सिंक नहीं</string>
+    <string name="settings_sync_banner">%1$s · %2$s</string>
+    <string name="action_sync_now">अभी सिंक करें</string>
+    <string name="action_log_out">लॉग आउट</string>
+    <string name="action_delete_account">खाता हटाएँ</string>
+    <string name="settings_plan_pro_title">क्रम्रेशियो Pro</string>
+    <string name="settings_plan_free_title">क्रम्रेशियो निःशुल्क</string>
+    <string name="settings_plan_pro_subtitle">रिवर्स बेक प्लानर, क्रम्ब जर्नल, प्रिंट करने योग्य कार्ड और AI क्रम्ब लैब सक्रिय हैं।</string>
+    <string name="settings_plan_free_subtitle">रिवर्स शेड्यूलिंग, जर्नल और प्रिंट कार्ड के लिए निःशुल्क बनाम Pro देखें।</string>
+    <string name="action_manage_plan_benefits">प्लान और लाभ प्रबंधित करें</string>
+    <string name="action_view_pro_benefits">Pro प्लान और लाभ देखें</string>
+    <string name="settings_data_title">डेटा, निर्यात और गोपनीयता</string>
+    <string name="settings_data_subtitle">पोर्टेबल JSON पैक, प्रिंट कार्ड और कानूनी सूचनाएँ</string>
+    <string name="action_export_json">JSON पैक निर्यात करें</string>
+    <string name="action_import_json">JSON आयात करें</string>
+    <string name="action_export_pdf">PDF कार्ड निर्यात करें</string>
+    <string name="action_export_png">PNG कार्ड निर्यात करें</string>
+    <string name="action_pdf_png_pro">PDF / PNG कार्ड (Pro)</string>
+    <string name="action_clear_export_cache">कैश साफ़ करें</string>
+    <string name="action_privacy_policy">गोपनीयता नीति</string>
+    <string name="action_terms_of_service">सेवा की शर्तें</string>
+    <string name="settings_prefs_title">बेंच प्राथमिकताएँ</string>
+    <string name="pref_use_celsius_title">सेल्सियस (°C) उपयोग करें</string>
+    <string name="pref_use_celsius_subtitle">DDT और किण्वन में फ़ारेनहाइट (°F) के लिए बंद करें</string>
+    <string name="pref_notifications_title">स्थानीय फ़ोल्ड सूचनाएँ</string>
+    <string name="pref_notifications_subtitle">सक्रिय बेक के दौरान \'फ़ोल्ड पूर्ण\' और \'+15 मिनट\' बटन दिखाएँ</string>
+    <string name="pref_haptics_title">हैप्टिक स्पर्श प्रतिक्रिया</string>
+    <string name="pref_haptics_subtitle">हाइड्रेशन स्टेपर और फ़ोल्ड पूर्ण होने पर हल्का कंपन</string>
+    <string name="pref_dynamic_color_title">Material You डायनामिक रंग</string>
+    <string name="pref_dynamic_color_subtitle">Hearth Bakery रंग पैलेट बनाए रखने के लिए डिफ़ॉल्ट रूप से बंद</string>
+    <string name="pref_theme_mode_label">थीम मोड</string>
+    <string name="settings_language_title">भाषा</string>
+    <string name="settings_language_change">बदलें</string>
+    <string name="settings_language_dialog_title">ऐप की भाषा</string>
+    <string name="language_system_default">सिस्टम डिफ़ॉल्ट</string>
+    <string name="settings_about_title">क्रम्रेशियो के बारे में</string>
+    <string name="settings_version_format">संस्करण %1$s (%2$d) · %3$s</string>
+    <string name="action_rate_app">ऐप रेट करें</string>
+    <string name="action_share">साझा करें</string>
+    <string name="action_feedback">फ़ीडबैक</string>
+    <string name="action_oss_licenses">ओपन-सोर्स लाइसेंस</string>
+    <string name="settings_dev_title">डेवलपर / पूर्वावलोकन</string>
+    <string name="settings_dev_subtitle">निःशुल्क और Pro सुविधाओं का स्थानीय परीक्षण</string>
+    <string name="cd_collapse">समेटें</string>
+    <string name="cd_expand">विस्तार करें</string>
+    <string name="settings_tier_pro">सक्रिय स्तर: PRO पूर्वावलोकन</string>
+    <string name="settings_tier_free">सक्रिय स्तर: मुफ़्त</string>
+    <string name="settings_dev_channel_ai">चैनल: %1$s · AI: %2$s</string>
+    <string name="share_subject" formatted="false">क्रम्रेशियो — ऑफ़लाइन सार्डो और बेकर % कैलकुलेटर</string>
+    <string name="share_body" formatted="false">क्रम्रेशियो के साथ ऑफ़लाइन सटीक सार्डो बेक करें (बेकर %, DDT पानी ताप व फ़ोल्ड टाइमर): https://github.com/maansinghsidhu/crumb-ratio</string>
+    <string name="share_chooser_title">क्रम्रेशियो साझा करें</string>
+    <string name="feedback_subject">CrumbRatio v%1$s फ़ीडबैक</string>
+    <string name="feedback_chooser_title">फ़ीडबैक भेजें</string>
+    <string name="dialog_logout_title">क्लाउड सिंक से लॉग आउट करें?</string>
+    <string name="dialog_logout_body">आपके फ़ॉर्मूले, स्टार्टर लॉग और बेक जर्नल इस डिवाइस पर सुरक्षित रहते हैं। पुनः साइन इन करने तक क्लाउड बैकअप रुक जाएगा।</string>
+    <string name="dialog_delete_step1_title">क्लाउड खाता हटाएँ?</string>
+    <string name="dialog_delete_step1_body">यह आपका क्रम्रेशियो क्लाउड खाता और सभी सिंक किए गए बैकअप व प्राथमिकताएँ स्थायी रूप से हटा देता है।</string>
+    <string name="dialog_delete_step1_preserve">इस डिवाइस पर स्थानीय फ़ॉर्मूले और जर्नल प्रविष्टियाँ सुरक्षित रहती हैं।</string>
+    <string name="action_keep_account">खाता रखें</string>
+    <string name="dialog_delete_step2_title">अंतिम पुष्टि</string>
+    <string name="dialog_delete_step2_body">क्लाउड क्रेडेंशियल और सभी सिंक किए गए फ़ॉर्मूले, प्राथमिकताएँ और जर्नल बैकअप स्थायी रूप से मिटा दिए जाएँगे।</string>
+    <string name="dialog_delete_step2_ack">मैं समझता हूँ कि यह क्लाउड विलोपन पूर्ववत नहीं किया जा सकता।</string>
+    <string name="action_delete_permanently">स्थायी रूप से हटाएँ</string>
+    <string name="dialog_clear_cache_title">निर्यात कैश साफ़ करें?</string>
+    <string name="dialog_clear_cache_body">ऐप कैश से अस्थायी PDF, PNG और JSON फ़ाइलें हटाता है। आपके सहेजे गए फ़ॉर्मूले और जर्नल प्रभावित नहीं होते।</string>
+    <string name="action_clear_cache">कैश साफ़ करें</string>
+    <string name="dialog_import_json_title">रेसिपी पैक JSON आयात करें</string>
+    <string name="dialog_import_json_label">CrumbRatio JSON पैक पेस्ट करें</string>
+
+    <!-- Legal Dialog -->
+    <string name="legal_privacy_title">गोपनीयता नीति</string>
+    <string name="legal_terms_title">सेवा की शर्तें</string>
+    <string name="legal_licenses_title">ओपन-सोर्स लाइसेंस</string>
+    <string name="legal_privacy_p1">क्रम्रेशियो ऑफ़लाइन-प्रथम डिज़ाइन किया गया है। आपके बेकर फ़ॉर्मूले, DDT गणित, टाइमर और क्रम्ब जर्नल डिवाइस पर Android Room डेटाबेस में स्थानीय रहते हैं।</string>
+    <string name="legal_privacy_foss">FOSS संस्करण गारंटी: इस बिल्ड में शून्य एनालिटिक्स, शून्य विज्ञापन SDK, शून्य Google Play सेवाएँ हैं और कोई बैकग्राउंड नेटवर्क कनेक्शन नहीं है।</string>
+    <string name="legal_privacy_play_sync">वैकल्पिक क्लाउड सिंक (Google Play संस्करण): साइन-इन पूरी तरह वैकल्पिक है। Google या ईमेल से साइन इन करने पर केवल आपका खाता आईडी और सिंक डेटा अलग डेटाबेस में रहता है।</string>
+    <string name="legal_privacy_play_delete">खाता विलोपन: आप सेटिंग्स → खाता और क्लाउड सिंक → खाता हटाएँ से कभी भी क्लाउड खाता और डेटा हटा सकते हैं।</string>
+    <string name="legal_privacy_no_sell">डेटा की बिक्री नहीं: क्रम्रेशियो कभी भी आपकी रेसिपी या व्यक्तिगत जानकारी तीसरे पक्ष या विज्ञापनदाताओं को नहीं बेचता या साझा नहीं करता।</string>
+    <string name="legal_terms_p1">1. उद्देश्य: क्रम्रेशियो सूचनात्मक और पाक उपयोग के लिए बेकिंग गणित, हाइड्रेशन गणना, किण्वन समय-सारणी और वैकल्पिक AI निदान प्रदान करता है।</string>
+    <string name="legal_terms_p2">2. आपके फ़ॉर्मूले: आपके द्वारा बनाए या निर्यात किए गए हर कस्टम फ़ॉर्मूले, नोट और जर्नल का पूर्ण स्वामित्व आपका है।</string>
+    <string name="legal_terms_p3">3. सदस्यता और पूर्वावलोकन: कोर स्केलिंग, DDT पानी ताप, 26+ रेसिपी और फ़ोल्ड टाइमर हमेशा मुफ़्त हैं। Pro उन्नत योजना उपकरण अनलॉक करता है।</string>
+    <string name="legal_terms_p4">4. खाद्य सुरक्षा: बेकिंग करते समय ब्रेड का आंतरिक तापमान और रसोई स्वच्छता हमेशा स्वतंत्र रूप से जाँचें।</string>
+    <string name="license_apache_2">Apache लाइसेंस 2.0</string>
+    <string name="license_sil_ofl">SIL ओपन फ़ॉन्ट लाइसेंस 1.1</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_optional_backup">वैकल्पिक बैकअप</string>
+    <string name="cd_continue_offline">ऑफ़लाइन जारी रखें</string>
+    <string name="auth_hero_create">बेकर खाता बनाएँ</string>
+    <string name="auth_hero_signin">अपना बेकिंग बहीखाता सहेजें</string>
+    <string name="auth_hero_body" formatted="false">क्रम्रेशियो हमेशा 100% ऑफ़लाइन काम करता है। डिवाइसों के बीच कस्टम फ़ॉर्मूले, स्टार्टर लॉग और जर्नल का बैकअप रखने के लिए वैकल्पिक रूप से साइन इन करें।</string>
+    <string name="auth_continue_google">Google के साथ जारी रखें</string>
+    <string name="auth_or_with_email">या ईमेल से</string>
+    <string name="auth_forgot_password">पासवर्ड भूल गए?</string>
+    <string name="auth_action_create_account">खाता बनाएँ</string>
+    <string name="auth_action_sign_in_email">ईमेल से साइन इन करें</string>
+    <string name="auth_action_sign_in">साइन इन करें</string>
+    <string name="auth_label_kitchen_name">बेकर / रसोई का नाम</string>
+    <string name="auth_label_email">ईमेल पता</string>
+    <string name="auth_label_password">पासवर्ड (6+ अक्षर)</string>
+    <string name="cd_hide_password">पासवर्ड छिपाएँ</string>
+    <string name="cd_show_password">पासवर्ड दिखाएँ</string>
+    <string name="auth_reset_sent_inline">%1$s को रीसेट निर्देश भेजे गए।</string>
+    <string name="auth_continue_without_account">बिना खाते के जारी रखें (ऑफ़लाइन मोड)</string>
+    <string name="dialog_reset_password_title">पासवर्ड रीसेट करें</string>
+    <string name="dialog_reset_password_body">रीसेट लिंक पाने के लिए अपना खाता ईमेल दर्ज करें।</string>
+    <string name="action_send_reset_link">रीसेट लिंक भेजें</string>
+    <string name="reauth_title">अपनी पहचान सत्यापित करें</string>
+    <string name="reauth_body">क्लाउड डेटा और खाता स्थायी रूप से हटाने से पहले, कृपया अपना हालिया साइन-इन सत्यापित करें।</string>
+    <string name="reauth_google_delete">Google से सत्यापित करें और हटाएँ</string>
+    <string name="reauth_current_password">वर्तमान पासवर्ड</string>
+    <string name="reauth_verify_delete">सत्यापित करें और हटाएँ</string>
+
+    <!-- Subscription Screen -->
+    <string name="cd_back_to_settings">सेटिंग्स पर लौटें</string>
+    <string name="subscription_title">क्रम्रेशियो प्लान</string>
+    <string name="subscription_badge_pro">सक्रिय प्लान: PRO</string>
+    <string name="subscription_badge_free">सक्रिय प्लान: मुफ़्त</string>
+    <string name="subscription_hero_pro">आर्टिसन Pro बेंच अनलॉक</string>
+    <string name="subscription_hero_free">क्रम्रेशियो Pro में अपग्रेड करें</string>
+    <string name="subscription_hero_foss_body">FOSS बिल्ड में ऑफ़लाइन स्थानीय Pro पूर्वावलोकन परीक्षण शामिल है।</string>
+    <string name="subscription_hero_play_body">रिवर्स-टाइम बेक प्लानिंग, क्रम्ब जर्नल विश्लेषण, प्रिंट कार्ड और AI क्रम्ब निदान अनलॉक करें।</string>
+    <string name="subscription_comparison_title">निःशुल्क बनाम Pro तुलना</string>
+    <string name="subscription_comparison_subtitle">उदार ऑफ़लाइन मुख्य उपकरण और उन्नत बेकिंग योजना</string>
+    <string name="subscription_col_feature">सुविधा</string>
+    <string name="subscription_col_free">निःशुल्क</string>
+    <string name="subscription_col_pro">Pro</string>
+    <string name="subscription_status_included">शामिल</string>
+    <string name="subscription_feat_bakers_pct" formatted="false">बेकर % और मल्टी-आटा व्हील</string>
+    <string name="subscription_feat_scaling">लोफ़ और बैनेटन स्केलिंग</string>
+    <string name="subscription_feat_ddt_catalog">DDT पानी ताप और 26+ फ़ॉर्मूले</string>
+    <string name="subscription_feat_fold_widget">फ़ोल्ड टाइमर और Glance विजेट</string>
+    <string name="subscription_feat_reverse">रिवर्स-टाइम बेक प्लानर</string>
+    <string name="subscription_feat_starter">स्टार्टर अनुपात और किण्वन गति</string>
+    <string name="subscription_feat_journal">क्रम्ब जर्नल और फ़ॉर्मूला तुलना</string>
+    <string name="subscription_feat_cards">प्रिंट करने योग्य PDF / PNG कार्ड</string>
+    <string name="subscription_feat_ai">AI क्रम्ब ट्रबलशूटर</string>
+    <string name="subscription_plan_options_title">प्लान विकल्प (पूर्वावलोकन)</string>
+    <string name="plan_monthly_title">मासिक</string>
+    <string name="plan_monthly_price">$2.99 / माह</string>
+    <string name="plan_yearly_title">वार्षिक</string>
+    <string name="plan_yearly_price">$19.99 / वर्ष</string>
+    <string name="plan_yearly_badge" formatted="false">44% बचत</string>
+    <string name="plan_lifetime_title">आजीवन</string>
+    <string name="plan_lifetime_price">$39.99 एक बार</string>
+    <string name="plan_lifetime_badge">एकमुश्त</string>
+    <string name="subscription_cta_switch_free">Pro सक्रिय · निःशुल्क पर लौटें</string>
+    <string name="subscription_cta_preview_pro">%1$s Pro मुफ़्त आज़माएँ</string>
+    <string name="action_restore_purchases">खरीदारी बहाल करें</string>
+    <string name="action_manage_plan">प्लान प्रबंधित करें</string>
+
+    <!-- ViewModel & Account Status Messages -->
+    <string name="status_started_bake">%1$s के लिए बेक टाइमर शुरू किया गया।</string>
+    <string name="status_extended_fold">सक्रिय फ़ोल्ड टाइमर +15 मिनट बढ़ाया गया।</string>
+    <string name="status_logged_starter">%1$s स्टार्टर फ़ीडिंग दर्ज की गई।</string>
+    <string name="status_saved_formula">\'%1$s\' लाइब्रेरी में सहेजा गया।</string>
+    <string name="status_imported_formulas">%1$d फ़ॉर्मूला(ए) आयात किए गए।</string>
+    <string name="status_import_failed">आयात विफल: %1$s</string>
+    <string name="status_added_journal">क्रम्ब जर्नल में बेक जोड़ा गया।</string>
+    <string name="status_pro_restored">क्रम्रेशियो Pro प्लान बहाल हुआ।</string>
+    <string name="status_no_prior_pro">इस डिवाइस पर कोई पिछली Pro खरीदारी नहीं मिली।</string>
+    <string name="status_exported_pdf">प्रिंट करने योग्य PDF कार्ड निर्यात किया गया।</string>
+    <string name="status_exported_png">प्रिंट करने योग्य PNG रेसिपी कार्ड निर्यात किया गया।</string>
+    <string name="status_exported_json">JSON रेसिपी पैक निर्यात किया गया (%1$d फ़ॉर्मूले)।</string>
+    <string name="status_export_error">निर्यात त्रुटि: %1$s</string>
+    <string name="status_switched_tier">प्लान %1$s पर बदला गया।</string>
+    <string name="status_signed_in_as">%1$s के रूप में साइन इन।</string>
+    <string name="status_welcome_back">वापसी पर स्वागत है, %1$s।</string>
+    <string name="status_account_created">%1$s के लिए खाता बनाया गया।</string>
+    <string name="status_password_reset_sent">%1$s को पासवर्ड रीसेट लिंक भेजा गया।</string>
+    <string name="status_cloud_synced">क्लाउड बैकअप सिंक हुआ (%1$d कस्टम, %2$d जर्नल)।</string>
+    <string name="status_cloud_sync_paused">क्लाउड सिंक रुका हुआ। स्थानीय डेटा सुरक्षित है।</string>
+    <string name="status_signed_out">साइन आउट किया गया। आपके स्थानीय फ़ॉर्मूले और जर्नल डिवाइस पर सुरक्षित हैं।</string>
+    <string name="status_account_deleted">क्लाउड खाता हटाया गया। ऑफ़लाइन अतिथि मोड में वापस।</string>
+    <string name="status_cache_cleared">अस्थायी निर्यात कैश साफ़ हुआ (%1$s मुक्त)।</string>
+    <string name="status_generic_error">अनुरोध पूरा नहीं हो सका। कृपया पुनः प्रयास करें।</string>
+</resources>

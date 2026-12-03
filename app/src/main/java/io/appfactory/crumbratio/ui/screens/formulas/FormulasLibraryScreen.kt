@@ -32,8 +32,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.crumbratio.R
 import io.appfactory.crumbratio.domain.engine.DdtCalculatorEngine
 import io.appfactory.crumbratio.domain.model.BreadFormula
 import io.appfactory.crumbratio.domain.model.FormulaCategory
@@ -64,8 +66,8 @@ fun FormulasLibraryScreen(state: CrumbRatioUiState, onAction: (CrumbAction) -> U
     ) {
         item(key = "header") {
             EditorialSectionHeader(
-                title = "Formula Ledger (${state.formulas.size})",
-                subtitle = "26+ offline classic artisan breads, pizzas, sourdoughs & rye loaves",
+                title = stringResource(R.string.formulas_header_title, state.formulas.size),
+                subtitle = stringResource(R.string.formulas_header_subtitle),
             )
         }
 
@@ -77,13 +79,13 @@ fun FormulasLibraryScreen(state: CrumbRatioUiState, onAction: (CrumbAction) -> U
             item(key = "empty") {
                 HearthCard {
                     Text(
-                        text = "No formulas match \"$query\"",
+                        text = stringResource(R.string.formulas_empty_title, query),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Try clearing your search or switching category filters.",
+                        text = stringResource(R.string.formulas_empty_subtitle),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -112,7 +114,7 @@ private fun FormulaSearchAndFilterBar(state: CrumbRatioUiState, onAction: (Crumb
             value = state.formulaSearchQuery,
             onValueChange = { onAction(CrumbAction.SetSearchQuery(it)) },
             leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
-            placeholder = { Text("Search Boule, Ciabatta, Pizza, Rye...") },
+            placeholder = { Text(stringResource(R.string.formulas_search_placeholder)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth().testTag("formula_search_input"),
         )
@@ -123,7 +125,7 @@ private fun FormulaSearchAndFilterBar(state: CrumbRatioUiState, onAction: (Crumb
             FilterChip(
                 selected = state.selectedCategory == null,
                 onClick = { onAction(CrumbAction.SetCategoryFilter(null)) },
-                label = { Text("All", maxLines = 1) },
+                label = { Text(stringResource(R.string.filter_all), maxLines = 1) },
             )
             FormulaCategory.entries.forEach { category ->
                 FilterChip(
@@ -132,7 +134,13 @@ private fun FormulaSearchAndFilterBar(state: CrumbRatioUiState, onAction: (Crumb
                         val next = if (state.selectedCategory == category) null else category
                         onAction(CrumbAction.SetCategoryFilter(next))
                     },
-                    label = { Text(category.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    label = {
+                        Text(
+                            stringResource(category.labelRes),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
                 )
             }
         }
@@ -171,8 +179,8 @@ private fun FormulaLibraryCard(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            MetricBadge("${formula.waterPercent.toInt()}% Hyd")
-            MetricBadge("${formula.defaultTotalWeightG.toInt()}g")
+            MetricBadge(stringResource(R.string.badge_hydration_pct, formula.waterPercent.toInt()))
+            MetricBadge(stringResource(R.string.unit_grams_compact, formula.defaultTotalWeightG.toInt()))
             MetricBadge(DdtCalculatorEngine.formatTemp(formula.bakeTempC.toDouble(), useCelsius))
         }
     }
@@ -196,7 +204,7 @@ private fun FormulaCardHeader(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 Text(
-                    text = formula.category.label.uppercase(),
+                    text = stringResource(formula.category.labelRes).uppercase(),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.secondary,
                     maxLines = 1,
@@ -207,7 +215,7 @@ private fun FormulaCardHeader(
                         shape = RoundedCornerShape(6.dp),
                     ) {
                         Text(
-                            text = "ACTIVE",
+                            text = stringResource(R.string.badge_active),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
@@ -231,7 +239,7 @@ private fun FormulaCardHeader(
             ) {
                 Icon(
                     imageVector = if (formula.isFavorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
-                    contentDescription = "Toggle favorite ${formula.name}",
+                    contentDescription = stringResource(R.string.cd_toggle_favorite, formula.name),
                     tint =
                     if (formula.isFavorite) {
                         MaterialTheme.colorScheme.secondary
@@ -247,7 +255,7 @@ private fun FormulaCardHeader(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.DeleteOutline,
-                        contentDescription = "Delete custom formula",
+                        contentDescription = stringResource(R.string.cd_delete_custom_formula),
                         tint = MaterialTheme.colorScheme.error,
                     )
                 }

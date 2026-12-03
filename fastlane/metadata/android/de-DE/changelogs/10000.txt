@@ -1,0 +1,1 @@
+Erste Version v1.0.0 von CrumbRatio! Mehrfach-Mehl Bäcker-%-Rechner, DDT-Wasserberechnung, Falt-Timer & Offline-Journal.

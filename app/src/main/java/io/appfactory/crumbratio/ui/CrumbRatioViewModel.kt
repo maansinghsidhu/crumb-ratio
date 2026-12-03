@@ -6,12 +6,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import io.appfactory.crumbratio.AppContainer
+import io.appfactory.crumbratio.R
 import io.appfactory.crumbratio.domain.backup.RecipePackCodec
 import io.appfactory.crumbratio.domain.model.CrumbDiagnosticRequest
 import io.appfactory.crumbratio.domain.model.StarterFeedLog
 import io.appfactory.crumbratio.platform.ActiveBakeGlanceWidget
 import io.appfactory.crumbratio.platform.BakeTimerNotificationManager
 import io.appfactory.crumbratio.platform.RecipeCardExporter
+import io.appfactory.crumbratio.platform.localizedString
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -204,7 +206,11 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
                         it.copy(
                             activeTab = CrumbTab.BAKE,
                             activeBakeSubTab = BakeSubTab.TIMER,
-                            statusMessage = "Started bake timer for ${session.formulaName}.",
+                            statusMessage =
+                            container.appContext.localizedString(
+                                R.string.status_started_bake,
+                                session.formulaName,
+                            ),
                         )
                     }
                 }
@@ -219,7 +225,9 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
                     if (updated != null && state.preferences.notificationsEnabled) {
                         BakeTimerNotificationManager.postActiveStageNotification(container.appContext, updated)
                     }
-                    _uiState.update { it.copy(statusMessage = "Extended active fold timer by +15 min.") }
+                    _uiState.update {
+                        it.copy(statusMessage = container.appContext.localizedString(R.string.status_extended_fold))
+                    }
                 }
                 is CrumbAction.TogglePauseBake -> container.repository.togglePauseActiveBake()
                 is CrumbAction.ClearActiveBake -> {
@@ -239,7 +247,15 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
                             notes = action.notes.trim(),
                         )
                     container.journalRepository.addStarterFeedLog(log)
-                    _uiState.update { it.copy(statusMessage = "Logged ${action.ratio.label} starter feeding.") }
+                    _uiState.update {
+                        it.copy(
+                            statusMessage =
+                            container.appContext.localizedString(
+                                R.string.status_logged_starter,
+                                action.ratio.label,
+                            ),
+                        )
+                    }
                 }
                 else -> Unit
             }
@@ -253,7 +269,12 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
                 is CrumbAction.SaveCustomFormula -> {
                     val custom = CrumbActionReducer.buildCustomFormula(_uiState.value, action)
                     container.repository.saveFormula(custom)
-                    _uiState.update { it.copy(statusMessage = "Saved '${custom.name}' to library.") }
+                    _uiState.update {
+                        it.copy(
+                            statusMessage =
+                            container.appContext.localizedString(R.string.status_saved_formula, custom.name),
+                        )
+                    }
                 }
                 is CrumbAction.ToggleFavorite ->
                     container.repository.toggleFavorite(action.formulaId, action.favorite)
@@ -264,15 +285,30 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
                         .decodePack(action.rawJson)
                         .onSuccess { pack ->
                             val count = container.repository.importFormulas(pack.formulas)
-                            _uiState.update { it.copy(statusMessage = "Imported $count formula(s).") }
+                            _uiState.update {
+                                it.copy(
+                                    statusMessage =
+                                    container.appContext.localizedString(R.string.status_imported_formulas, count),
+                                )
+                            }
                         }.onFailure { err ->
-                            _uiState.update { it.copy(statusMessage = "Import failed: ${err.message}") }
+                            _uiState.update {
+                                it.copy(
+                                    statusMessage =
+                                    container.appContext.localizedString(
+                                        R.string.status_import_failed,
+                                        err.message.orEmpty(),
+                                    ),
+                                )
+                            }
                         }
                 is CrumbAction.AddJournalEntry -> {
                     container.journalRepository.addJournalEntry(
                         CrumbActionReducer.buildJournalEntry(_uiState.value, action),
                     )
-                    _uiState.update { it.copy(statusMessage = "Added bake to Crumb Journal.") }
+                    _uiState.update {
+                        it.copy(statusMessage = container.appContext.localizedString(R.string.status_added_journal))
+                    }
                 }
                 is CrumbAction.DeleteJournalEntry -> container.journalRepository.deleteJournalEntry(action.id)
                 is CrumbAction.RunCrumbDiagnosis -> runDiagnosis()
@@ -283,9 +319,9 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
                         it.copy(
                             statusMessage =
                             if (activeTier == io.appfactory.crumbratio.platform.AppTier.PRO) {
-                                "CrumbRatio Pro plan restored."
+                                container.appContext.localizedString(R.string.status_pro_restored)
                             } else {
-                                "No prior Pro purchase found on this device."
+                                container.appContext.localizedString(R.string.status_no_prior_pro)
                             },
                         )
                     }
@@ -335,7 +371,7 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
                             "application/pdf",
                             "${state.activeFormula.name} PDF",
                         )
-                        "Exported printable PDF card."
+                        container.appContext.localizedString(R.string.status_exported_pdf)
                     }
                     "png" -> {
                         val file =
@@ -351,16 +387,23 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
                             "image/png",
                             "${state.activeFormula.name} PNG",
                         )
-                        "Exported printable PNG recipe card."
+                        container.appContext.localizedString(R.string.status_exported_png)
                     }
                     else -> {
                         val file = RecipeCardExporter.exportJsonPack(context, state.formulas)
                         RecipeCardExporter.shareFile(context, file, "application/json", "CrumbRatio Recipe Pack")
-                        "Exported JSON recipe pack (${state.formulas.size} formulas)."
+                        container.appContext.localizedString(R.string.status_exported_json, state.formulas.size)
                     }
                 }
             }.onSuccess { msg -> _uiState.update { it.copy(statusMessage = msg) } }
-                .onFailure { err -> _uiState.update { it.copy(statusMessage = "Export error: ${err.message}") } }
+                .onFailure { err ->
+                    _uiState.update {
+                        it.copy(
+                            statusMessage =
+                            container.appContext.localizedString(R.string.status_export_error, err.message.orEmpty()),
+                        )
+                    }
+                }
         }
     }
 
@@ -374,7 +417,7 @@ private suspend fun applySettingsAction(container: AppContainer, action: CrumbAc
     when (action) {
         is CrumbAction.SetPreviewTier -> {
             container.entitlementRepository.setPreviewTier(action.tier)
-            onStatus("Switched plan to ${action.tier.name}.")
+            onStatus(container.appContext.localizedString(R.string.status_switched_tier, action.tier.name))
         }
         is CrumbAction.SetUseCelsius -> container.preferencesRepository.setUseCelsius(action.useCelsius)
         is CrumbAction.SetDynamicColor -> container.preferencesRepository.setDynamicColor(action.enabled)

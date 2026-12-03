@@ -44,11 +44,13 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.appfactory.crumbratio.R
 import io.appfactory.crumbratio.domain.model.FlourType
 import io.appfactory.crumbratio.domain.model.FlourWheelSlice
 import io.appfactory.crumbratio.domain.model.ScaledFormulaBreakdown
@@ -89,14 +91,18 @@ fun HydrationCompositionWheel(breakdown: ScaledFormulaBreakdown, modifier: Modif
         modifier = modifier.fillMaxWidth().testTag("hydration_composition_wheel"),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        val wheelDescription =
+            stringResource(
+                R.string.cd_hydration_wheel,
+                breakdown.trueHydrationPercent.toString(),
+                breakdown.flourSlices.size,
+            )
         Box(
             modifier =
             Modifier
                 .size(220.dp)
                 .semantics {
-                    contentDescription =
-                        "Hydration wheel ${breakdown.trueHydrationPercent}% across " +
-                        "${breakdown.flourSlices.size} flours"
+                    contentDescription = wheelDescription
                 }.pointerInput(Unit) {
                     detectTapGestures { offset ->
                         val hit = hitTestSlice(offset, size.width / 2f, size.height / 2f, latestSlices)
@@ -216,14 +222,14 @@ private fun WheelCenterReadout(breakdown: ScaledFormulaBreakdown, inspectedSlice
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = "TRUE HYDRATION",
+                    text = stringResource(R.string.wheel_true_hydration),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = "${breakdown.totalDoughWeightG.toInt()} g",
+                    text = stringResource(R.string.unit_grams_value, breakdown.totalDoughWeightG.toInt()),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -245,7 +251,7 @@ private fun WheelCenterReadout(breakdown: ScaledFormulaBreakdown, inspectedSlice
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = "${slice.grams} g total",
+                    text = stringResource(R.string.wheel_grams_total, slice.grams.toString()),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,

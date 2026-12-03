@@ -1,5 +1,7 @@
 package io.appfactory.crumbratio.domain.model
 
+import androidx.annotation.StringRes
+import io.appfactory.crumbratio.R
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -11,6 +13,20 @@ enum class FlourType(val displayName: String, val absorptionBiasPercent: Double)
     SPELT_EINKORN("Spelt / Einkorn", -2.0),
     TIPO_00("Tipo 00", -4.0),
     SEMOLINA("Semolina", 2.0),
+    ;
+
+    @get:StringRes
+    val displayNameRes: Int
+        get() =
+            when (this) {
+                BREAD -> R.string.flour_type_bread
+                ALL_PURPOSE -> R.string.flour_type_all_purpose
+                WHOLE_WHEAT -> R.string.flour_type_whole_wheat
+                RYE -> R.string.flour_type_rye
+                SPELT_EINKORN -> R.string.flour_type_spelt_einkorn
+                TIPO_00 -> R.string.flour_type_tipo_00
+                SEMOLINA -> R.string.flour_type_semolina
+            }
 }
 
 @Serializable
@@ -19,6 +35,27 @@ enum class PrefermentType(val displayName: String, val defaultHydrationPercent: 
     LEVAIN("Sourdough Levain", 100.0),
     POOLISH("Poolish", 100.0),
     BIGA("Biga", 55.0),
+    ;
+
+    @get:StringRes
+    val displayNameRes: Int
+        get() =
+            when (this) {
+                NONE -> R.string.preferment_none_full
+                LEVAIN -> R.string.preferment_levain_full
+                POOLISH -> R.string.preferment_poolish_full
+                BIGA -> R.string.preferment_biga_full
+            }
+
+    @get:StringRes
+    val chipLabelRes: Int
+        get() =
+            when (this) {
+                NONE -> R.string.preferment_chip_none
+                LEVAIN -> R.string.preferment_chip_levain
+                POOLISH -> R.string.preferment_chip_poolish
+                BIGA -> R.string.preferment_chip_biga
+            }
 }
 
 @Serializable
@@ -29,6 +66,19 @@ enum class FormulaCategory(val label: String) {
     ENRICHED("Enriched"),
     FLATBREAD("Flatbread"),
     RYE_GRAIN("Rye & Grain"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                SOURDOUGH -> R.string.category_sourdough
+                RUSTIC -> R.string.category_rustic
+                PIZZA -> R.string.category_pizza
+                ENRICHED -> R.string.category_enriched
+                FLATBREAD -> R.string.category_flatbread
+                RYE_GRAIN -> R.string.category_rye_grain
+            }
 }
 
 @Serializable
@@ -36,6 +86,16 @@ enum class ScalingMode(val label: String) {
     TOTAL_WEIGHT("Total Weight"),
     LOAF_COUNT("Loaf Count"),
     PAN_BANNETON("Pan / Banneton"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                TOTAL_WEIGHT -> R.string.scaling_mode_total_weight
+                LOAF_COUNT -> R.string.scaling_mode_loaf_count
+                PAN_BANNETON -> R.string.scaling_mode_pan_banneton
+            }
 }
 
 @Serializable
@@ -46,6 +106,19 @@ enum class PanPreset(val label: String, val targetDoughG: Double, val shapeNote:
     FOCACCIA_13X9("13x9\" Focaccia Pan", 1100.0, "Quarter-sheet olive oil pan"),
     PIZZA_12_NEAPOLITAN("12\" Neapolitan Ball", 260.0, "Single 60-90s deck pizza"),
     PIZZA_DETROIT_10X14("10x14\" Detroit Pan", 650.0, "Thick caramelized-edge pan"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                BANNETON_9_ROUND -> R.string.pan_banneton_9_round
+                BANNETON_10_OVAL -> R.string.pan_banneton_10_oval
+                LOAF_TIN_9X5 -> R.string.pan_loaf_tin_9x5
+                FOCACCIA_13X9 -> R.string.pan_focaccia_13x9
+                PIZZA_12_NEAPOLITAN -> R.string.pan_pizza_12_neapolitan
+                PIZZA_DETROIT_10X14 -> R.string.pan_pizza_detroit_10x14
+            }
 }
 
 @Serializable
@@ -121,6 +194,17 @@ enum class MixerFrictionPreset(val label: String, val frictionC: Double) {
     SPIRAL_MIXER("Spiral Mixer", 4.5),
     PLANETARY_STAND("Stand Mixer (Hook)", 7.0),
     INTENSIVE_MIX("Intensive High-Speed", 10.0),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                HAND_MIX -> R.string.mixer_hand_mix
+                SPIRAL_MIXER -> R.string.mixer_spiral
+                PLANETARY_STAND -> R.string.mixer_stand
+                INTENSIVE_MIX -> R.string.mixer_intensive
+            }
 }
 
 enum class WaterTempStatus(val label: String) {
@@ -130,6 +214,31 @@ enum class WaterTempStatus(val label: String) {
     ROOM("Room Temp Water"),
     WARM("Warm Water"),
     HOT_CAUTION("Too Hot — Lower DDT"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                ICE_WATER -> R.string.water_status_ice
+                CHILLED -> R.string.water_status_chilled
+                COOL -> R.string.water_status_cool
+                ROOM -> R.string.water_status_room
+                WARM -> R.string.water_status_warm
+                HOT_CAUTION -> R.string.water_status_hot
+            }
+
+    @get:StringRes
+    val advisoryRes: Int
+        get() =
+            when (this) {
+                ICE_WATER -> R.string.water_advisory_ice
+                CHILLED -> R.string.water_advisory_chilled
+                COOL -> R.string.water_advisory_cool
+                ROOM -> R.string.water_advisory_room
+                WARM -> R.string.water_advisory_warm
+                HOT_CAUTION -> R.string.water_advisory_hot
+            }
 }
 
 data class DdtInput(
@@ -272,6 +381,20 @@ enum class CrumbSymptom(val label: String) {
     NO_OVEN_SPRING("Weak Oven Spring / No Ear"),
     TOO_SOUR("Overly Sour / Acetic"),
     STICKY_UNMANAGEABLE("Too Sticky to Shape"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                GUMMY_CRUMB -> R.string.symptom_gummy_crumb
+                DENSE_FLAT -> R.string.symptom_dense_flat
+                FOOLS_CRUMB -> R.string.symptom_fools_crumb
+                OVERPROOFED_COLLAPSE -> R.string.symptom_overproofed_collapse
+                NO_OVEN_SPRING -> R.string.symptom_no_oven_spring
+                TOO_SOUR -> R.string.symptom_too_sour
+                STICKY_UNMANAGEABLE -> R.string.symptom_sticky_unmanageable
+            }
 }
 
 data class CrumbDiagnosticRequest(

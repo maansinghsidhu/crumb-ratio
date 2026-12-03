@@ -1,0 +1,16 @@
+CrumbRatio est l'outil hors ligne ultime de pourcentage boulanger et d'hydratation réelle, avec planificateur de rabats et calculateur de température de l'eau (DDT) pour les boulangers artisans.
+
+Que vous prépariez des miches au levain, ciabatta, pizza napolitaine, focaccia ou pain au seigle, CrumbRatio vous offre des calculs précis sans publicité ni inscription obligatoire.
+
+FONCTIONNALITÉS CLÉS :
+- Moteur de pourcentage boulanger : Calculez mélanges de farines (T65, complète, seigle, épeautre), hydratation du levain, sel, eau et garnitures.
+- Roue interactive des farines : Visualisation et ajustements dynamiques des proportions entre vos farines.
+- Calculateur de température de base (DDT) : Température d'eau exacte selon pièce, farine, levain et échauffement de pétrissage.
+- Plus de 26 recettes intégrées : Formules artisanales testées, prêtes à l'emploi hors ligne.
+- Minuteur de rabats et widgets Glance : Compte à rebours de pointage et rabats avec notifications locales et widget d'accueil.
+- Outils Pro optionnels : Planificateur inversé (« Pain sorti du four à 8h00 »), suivi des rafraîchis de levain, journal de mie et fiches PDF/PNG imprimables.
+- Diagnostic IA de la mie : Analysez temps de pousse, hydratation et alvéolage (Gemini via Firebase AI Logic sur Play, moteur heuristique local sur FOSS).
+- Sauvegarde cloud optionnelle : Sauvegarde facultative Google/E-mail dans l'édition Play.
+
+GARANTIE DE CONFIDENTIALITÉ & OPEN SOURCE :
+CrumbRatio est 100 % open source. La version FOSS ne contient aucun traceur ni télémétrie et fonctionne sans compte ni Internet.

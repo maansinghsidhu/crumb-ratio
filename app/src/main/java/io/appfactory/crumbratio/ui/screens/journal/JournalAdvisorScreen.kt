@@ -45,8 +45,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.crumbratio.R
 import io.appfactory.crumbratio.domain.engine.DdtCalculatorEngine
 import io.appfactory.crumbratio.domain.model.BakeJournalEntry
 import io.appfactory.crumbratio.domain.model.CrumbDiagnosticReport
@@ -76,7 +78,7 @@ fun JournalAdvisorScreen(state: CrumbRatioUiState, onAction: (CrumbAction) -> Un
                     icon = {},
                     modifier = Modifier.testTag(tag),
                 ) {
-                    Text(subTab.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(subTab.labelRes), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -85,10 +87,8 @@ fun JournalAdvisorScreen(state: CrumbRatioUiState, onAction: (CrumbAction) -> Un
             LazyColumn(contentPadding = PaddingValues(16.dp)) {
                 item {
                     ProPreviewGateCard(
-                        featureTitle = "Crumb Journal, Comparison & AI Crumb Lab",
-                        featureSummary =
-                        "Log crumb ratings, kitchen temp/humidity, compare formulas side-by-side, and run the " +
-                            "AI Sourdough & Crumb Troubleshooter (${state.aiBackendLabel}).",
+                        featureTitle = stringResource(R.string.journal_pro_title),
+                        featureSummary = stringResource(R.string.journal_pro_summary, state.aiBackendLabel),
                         onUnlockProPreview = { onAction(CrumbAction.SetPreviewTier(AppTier.PRO)) },
                     )
                 }
@@ -114,8 +114,8 @@ private fun BakeJournalSection(state: CrumbRatioUiState, onAction: (CrumbAction)
         item(key = "add_cta") {
             HearthCard {
                 EditorialSectionHeader(
-                    title = "Crumb & Bake Journal",
-                    subtitle = "Track crumb openness, crust blister, kitchen temp & humidity per bake",
+                    title = stringResource(R.string.journal_header_title),
+                    subtitle = stringResource(R.string.journal_header_subtitle),
                 )
                 Spacer(modifier = Modifier.height(10.dp))
                 Button(
@@ -123,7 +123,11 @@ private fun BakeJournalSection(state: CrumbRatioUiState, onAction: (CrumbAction)
                     modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp).testTag("add_journal_entry_btn"),
                 ) {
                     Icon(Icons.Rounded.Add, contentDescription = null)
-                    Text(" Log Bake for ${state.activeFormula.name}", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        " " + stringResource(R.string.action_log_bake_for, state.activeFormula.name),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
         }
@@ -136,15 +140,13 @@ private fun BakeJournalSection(state: CrumbRatioUiState, onAction: (CrumbAction)
             item(key = "empty_journal") {
                 HearthCard {
                     Text(
-                        text = "Your baking journal is ready",
+                        text = stringResource(R.string.journal_empty_title),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text =
-                        "Record your first bake above to build a searchable timeline of " +
-                            "hydration, crumb & ambient conditions.",
+                        text = stringResource(R.string.journal_empty_subtitle),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -190,9 +192,13 @@ private fun JournalEntryCard(entry: BakeJournalEntry, useCelsius: Boolean, onDel
                 )
                 Text(
                     text =
-                    "${entry.trueHydrationPercent}% hyd · ${entry.totalWeightG.toInt()}g · " +
-                        "${DdtCalculatorEngine.formatTemp(entry.ambientTempC, useCelsius)} · " +
-                        "${entry.humidityPercent}% RH",
+                    stringResource(
+                        R.string.journal_meta_format,
+                        entry.trueHydrationPercent.toString(),
+                        entry.totalWeightG.toInt(),
+                        DdtCalculatorEngine.formatTemp(entry.ambientTempC, useCelsius),
+                        entry.humidityPercent,
+                    ),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary,
                     maxLines = 1,
@@ -203,7 +209,7 @@ private fun JournalEntryCard(entry: BakeJournalEntry, useCelsius: Boolean, onDel
                 onClick = onDelete,
                 modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp),
             ) {
-                Icon(Icons.Rounded.DeleteOutline, contentDescription = "Delete journal entry")
+                Icon(Icons.Rounded.DeleteOutline, contentDescription = stringResource(R.string.cd_delete_journal_entry))
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -216,16 +222,19 @@ private fun JournalEntryCard(entry: BakeJournalEntry, useCelsius: Boolean, onDel
             }
         }
         Spacer(modifier = Modifier.height(6.dp))
-        Text("Crust: ${entry.crustNotes}", style = MaterialTheme.typography.bodySmall)
         Text(
-            "Crumb: ${entry.crumbNotes}",
+            text = stringResource(R.string.journal_crust_prefix, entry.crustNotes),
+            style = MaterialTheme.typography.bodySmall,
+        )
+        Text(
+            stringResource(R.string.journal_crumb_prefix, entry.crumbNotes),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         if (entry.photoUri.isNotBlank()) {
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Photo Ref: ${entry.photoUri}",
+                text = stringResource(R.string.journal_photo_ref_prefix, entry.photoUri),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.secondary,
                 maxLines = 1,
@@ -245,8 +254,8 @@ private fun FormulaComparisonCard(state: CrumbRatioUiState, onAction: (CrumbActi
 
     HearthCard {
         EditorialSectionHeader(
-            title = "Side-by-Side Formula Comparison",
-            subtitle = "Compare hydration, fermentation & bake temp across two formulas",
+            title = stringResource(R.string.compare_title),
+            subtitle = stringResource(R.string.compare_subtitle),
         )
         Spacer(modifier = Modifier.height(10.dp))
         Row(
@@ -254,7 +263,7 @@ private fun FormulaComparisonCard(state: CrumbRatioUiState, onAction: (CrumbActi
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             FormulaCycleChip(
-                label = "A: ${formulaA.name}",
+                label = stringResource(R.string.compare_chip_a, formulaA.name),
                 onClick = {
                     val idx = state.formulas.indexOfFirst { it.id == formulaA.id }.coerceAtLeast(0)
                     val next = state.formulas[(idx + 1) % state.formulas.size]
@@ -263,7 +272,7 @@ private fun FormulaComparisonCard(state: CrumbRatioUiState, onAction: (CrumbActi
                 modifier = Modifier.weight(1f),
             )
             FormulaCycleChip(
-                label = "B: ${formulaB.name}",
+                label = stringResource(R.string.compare_chip_b, formulaB.name),
                 onClick = {
                     val idx = state.formulas.indexOfFirst { it.id == formulaB.id }.coerceAtLeast(0)
                     val next = state.formulas[(idx + 1) % state.formulas.size]
@@ -273,12 +282,28 @@ private fun FormulaComparisonCard(state: CrumbRatioUiState, onAction: (CrumbActi
             )
         }
         Spacer(modifier = Modifier.height(10.dp))
-        CompareMetricRow("Hydration", "${formulaA.waterPercent.toInt()}%", "${formulaB.waterPercent.toInt()}%")
-        CompareMetricRow("Salt", "${formulaA.saltPercent}%", "${formulaB.saltPercent}%")
-        CompareMetricRow("Bulk Time", "${formulaA.defaultBulkMinutes}m", "${formulaB.defaultBulkMinutes}m")
-        CompareMetricRow("Cold Retard", "${formulaA.defaultColdRetardHours}h", "${formulaB.defaultColdRetardHours}h")
         CompareMetricRow(
-            "Bake Temp",
+            stringResource(R.string.compare_metric_hydration),
+            "${formulaA.waterPercent.toInt()}%",
+            "${formulaB.waterPercent.toInt()}%",
+        )
+        CompareMetricRow(
+            stringResource(R.string.compare_metric_salt),
+            "${formulaA.saltPercent}%",
+            "${formulaB.saltPercent}%",
+        )
+        CompareMetricRow(
+            stringResource(R.string.compare_metric_bulk_time),
+            stringResource(R.string.duration_minutes_short, formulaA.defaultBulkMinutes),
+            stringResource(R.string.duration_minutes_short, formulaB.defaultBulkMinutes),
+        )
+        CompareMetricRow(
+            stringResource(R.string.compare_metric_cold_retard),
+            stringResource(R.string.duration_hours_short, formulaA.defaultColdRetardHours),
+            stringResource(R.string.duration_hours_short, formulaB.defaultColdRetardHours),
+        )
+        CompareMetricRow(
+            stringResource(R.string.compare_metric_bake_temp),
             DdtCalculatorEngine.formatTemp(formulaA.bakeTempC.toDouble(), state.preferences.useCelsius),
             DdtCalculatorEngine.formatTemp(formulaB.bakeTempC.toDouble(), state.preferences.useCelsius),
         )
@@ -324,12 +349,12 @@ private fun AiCrumbLabSection(state: CrumbRatioUiState, onAction: (CrumbAction) 
         item(key = "ai_inputs") {
             HearthCard {
                 EditorialSectionHeader(
-                    title = "AI Sourdough & Crumb Troubleshooter",
-                    subtitle = "Engine: ${state.aiBackendLabel}",
+                    title = stringResource(R.string.ai_lab_title),
+                    subtitle = stringResource(R.string.ai_lab_subtitle, state.aiBackendLabel),
                 )
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
-                    text = "Observed Bake Symptom",
+                    text = stringResource(R.string.ai_symptom_label),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -342,14 +367,20 @@ private fun AiCrumbLabSection(state: CrumbRatioUiState, onAction: (CrumbAction) 
                         FilterChip(
                             selected = state.selectedSymptom == symptom,
                             onClick = { onAction(CrumbAction.SelectSymptom(symptom)) },
-                            label = { Text(symptom.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                            label = {
+                                Text(
+                                    stringResource(symptom.labelRes),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            },
                         )
                     }
                 }
                 Spacer(modifier = Modifier.height(10.dp))
                 MetricStepperRow(
-                    label = "Actual Bulk Fermentation",
-                    valueText = "${state.diagnosticBulkHours} h",
+                    label = stringResource(R.string.ai_actual_bulk_label),
+                    valueText = stringResource(R.string.ai_actual_bulk_value, state.diagnosticBulkHours.toString()),
                     onDecrement = { onAction(CrumbAction.AdjustDiagnosticBulkHours(-0.5)) },
                     onIncrement = { onAction(CrumbAction.AdjustDiagnosticBulkHours(0.5)) },
                 )
@@ -357,7 +388,7 @@ private fun AiCrumbLabSection(state: CrumbRatioUiState, onAction: (CrumbAction) 
                 OutlinedTextField(
                     value = state.diagnosticNotes,
                     onValueChange = { onAction(CrumbAction.SetDiagnosticNotes(it)) },
-                    label = { Text("Optional Bake Notes (scoring, flour brand, oven)") },
+                    label = { Text(stringResource(R.string.ai_notes_label)) },
                     maxLines = 2,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -371,7 +402,11 @@ private fun AiCrumbLabSection(state: CrumbRatioUiState, onAction: (CrumbAction) 
                         CircularProgressIndicator(strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimary)
                     } else {
                         Icon(Icons.Rounded.AutoAwesome, contentDescription = null)
-                        Text(" Diagnose ${state.activeFormula.name}", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(
+                            " " + stringResource(R.string.action_diagnose_formula, state.activeFormula.name),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
                 }
             }
@@ -393,7 +428,7 @@ private fun DiagnosticReportCard(report: CrumbDiagnosticReport) {
             shape = RoundedCornerShape(8.dp),
         ) {
             Text(
-                text = "${report.engineSource} · ${report.confidenceLabel}",
+                text = stringResource(R.string.ai_report_badge, report.engineSource, report.confidenceLabel),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onTertiaryContainer,
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
@@ -410,18 +445,30 @@ private fun DiagnosticReportCard(report: CrumbDiagnosticReport) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(modifier = Modifier.height(10.dp))
-        Text("Immediate Fixes", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+        Text(
+            stringResource(R.string.ai_immediate_fixes),
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.primary,
+        )
         report.immediateFixes.forEach { fix ->
-            Text("• $fix", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 3.dp))
+            Text(
+                stringResource(R.string.ai_bullet_item, fix),
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(top = 3.dp),
+            )
         }
         Spacer(modifier = Modifier.height(10.dp))
         Text(
-            text = "Next Bake Adjustments",
+            text = stringResource(R.string.ai_next_bake_adjustments),
             style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.secondary,
         )
         report.nextBakeAdjustments.forEach { adj ->
-            Text("• $adj", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 3.dp))
+            Text(
+                stringResource(R.string.ai_bullet_item, adj),
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(top = 3.dp),
+            )
         }
     }
 }
@@ -440,39 +487,39 @@ private fun AddJournalEntryDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Log Crumb & Bake Entry") },
+        title = { Text(stringResource(R.string.dialog_journal_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 MetricStepperRow(
-                    label = "Crumb Rating",
-                    valueText = "$rating / 5",
+                    label = stringResource(R.string.dialog_journal_rating),
+                    valueText = stringResource(R.string.dialog_journal_rating_value, rating),
                     onDecrement = { rating = (rating - 1).coerceAtLeast(1) },
                     onIncrement = { rating = (rating + 1).coerceAtMost(5) },
                 )
                 MetricStepperRow(
-                    label = "Kitchen Humidity",
-                    valueText = "$humidity%",
+                    label = stringResource(R.string.dialog_journal_humidity),
+                    valueText = stringResource(R.string.dialog_journal_humidity_value, humidity),
                     onDecrement = { humidity = (humidity - 5).coerceAtLeast(15) },
                     onIncrement = { humidity = (humidity + 5).coerceAtMost(95) },
                 )
                 OutlinedTextField(
                     value = crustNotes,
                     onValueChange = { crustNotes = it },
-                    label = { Text("Crust & Ear Notes") },
+                    label = { Text(stringResource(R.string.dialog_journal_crust_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 OutlinedTextField(
                     value = crumbNotes,
                     onValueChange = { crumbNotes = it },
-                    label = { Text("Crumb Structure & Flavor") },
+                    label = { Text(stringResource(R.string.dialog_journal_crumb_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 OutlinedTextField(
                     value = photoLabel,
                     onValueChange = { photoLabel = it },
-                    label = { Text("Photo Tag / File Ref (Optional)") },
+                    label = { Text(stringResource(R.string.dialog_journal_photo_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -480,11 +527,11 @@ private fun AddJournalEntryDialog(
         },
         confirmButton = {
             TextButton(onClick = { onConfirm(defaultTempC, humidity, rating, crustNotes, crumbNotes, photoLabel) }) {
-                Text("Save Entry")
+                Text(stringResource(R.string.action_save_entry))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }

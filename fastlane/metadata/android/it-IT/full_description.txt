@@ -1,0 +1,16 @@
+CrumbRatio è il motore offline definitivo per percentuali da panettiere, idratazione reale dell'impasto, timer per pieghe e temperatura dell'acqua DDT.
+
+Che tu prepari pagnotte a lievitazione naturale, ciabatta, pizza napoletana, focaccia o pane di segale, CrumbRatio offre calcoli precisi senza pubblicità né registrazione obbligatoria.
+
+FUNZIONALITÀ PRINCIPALI:
+- Motore percentuali panettiere: Calcola miscele di farine (manitoba, integrale, segale, farro), idratazione del lievito madre/biga/poolish, sale e acqua.
+- Ruota interattiva delle farine: Grafico chiaro e regolazione immediata delle proporzioni.
+- Calcolatore DDT: Temperatura esatta dell'acqua considerando ambiente, farina, lievito madre e attrito dell'impastatrice.
+- Oltre 26 ricette incluse: Formule artigianali testate pronte subito offline.
+- Timer pieghe e widget Glance: Conto alla rovescia per puntatura e pieghe con notifiche locali e widget sulla home.
+- Strumenti Pro opzionali: Pianificatore inverso ("Pane sfornato alle 8:00"), registro rinfreschi, diario della mollica e schede PDF/PNG stampabili.
+- Diagnostica IA della mollica: Analizza tempi di fermentazione, idratazione e alveolatura (Gemini via Firebase AI Logic su Play, motore offline su FOSS).
+- Backup cloud opzionale: Sincronizzazione facoltativa con Google o e-mail nella versione Play.
+
+GARANZIA PRIVACY & OPEN SOURCE:
+CrumbRatio è 100% open source. La versione FOSS ha zero tracciamento, zero analisi e non richiede account o connessione.

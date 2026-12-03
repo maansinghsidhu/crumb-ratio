@@ -1,0 +1,16 @@
+CrumbRatio é o motor definitivo offline de porcentagem de padeiro e hidratação real, agendador de dobras de fermentação e calculadora de temperatura de água DDT para padeiros artesanais.
+
+Seja para assar pães rústicos, ciabatta, pizza napolitana, focaccia ou pão de centeio integral, o CrumbRatio entrega matemática culinária precisa sem anúncios ou cadastro obrigatório.
+
+RECURSOS PRINCIPAIS:
+- Motor de porcentagem de padeiro: Calcule blends de farinhas (forte, integral, centeio, espelta), hidratação do levain/pré-fermento, sal, água e inclusões.
+- Roda interativa de farinhas: Visualização clara e ajustes dinâmicos de proporção entre seus grãos favoritos.
+- Calculadora de temperatura desejada da massa (DDT): Fórmulas exatas considerando temperatura ambiente, farinha, levain e fator de atrito.
+- Mais de 26 receitas incluídas: Fórmulas artesanais testadas prontas para usar offline imediatamente.
+- Timer de dobras e widgets Glance: Contagem regressiva para fermentação e dobras com notificações locais e widgets na tela inicial.
+- Ferramentas Pro opcionais: Planejador reverso ("Quero pão saindo do forno às 8:00"), rastreador de alimentação do levain, diário de miolo e cartões PDF/PNG imprimíveis.
+- Diagnosticador IA de miolo: Diagnostique tempo de fermentação, ajustes de hidratação e estrutura do miolo (Gemini via Firebase AI Logic na edição Play, motor local no FOSS).
+- Backup na nuvem opcional: Backup seguro com Google ou e-mail na edição Play.
+
+GARANTIA DE PRIVACIDADE E CÓDIGO ABERTO:
+O CrumbRatio é 100% código aberto. A variante FOSS possui zero análises, zero rastreadores e dispensa conta ou internet.

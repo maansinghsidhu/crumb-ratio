@@ -1,0 +1,16 @@
+CrumbRatio es el motor definitivo sin conexión de porcentaje de panadero e hidratación real, planificador de pliegues y calculadora de temperatura del agua DDT para panaderos artesanales.
+
+Tanto si horneas hogazas de masa madre, ciabatta, pizza napolitana, focaccia o pan de centeno, CrumbRatio te ofrece cálculo culinario exacto sin anuncios, ventanas emergentes ni registros obligatorios.
+
+CARACTERÍSTICAS CLAVE:
+- Motor de porcentaje de panadero: Calcula mezclas multiharina (fuerza, integral, centeno, espelta), hidratación real del prefermento o levain, sal, agua e inclusiones.
+- Rueda interactiva de harinas: Desglose visual y ajustes dinámicos de proporción para tus harinas favoritas.
+- Calculadora de temperatura deseada (DDT): Fórmula precisa del agua considerando temperatura ambiente, harina, masa madre y fricción de amasado.
+- Más de 26 recetas incluidas: Fórmulas artesanales probadas listas para usar al instante sin conexión.
+- Temporizador de pliegues y widgets Glance: Cuenta atrás para fermentación en bloque y pliegues con notificaciones locales y widgets en pantalla de inicio.
+- Herramientas Pro opcionales: Planificador inverso ("Quiero el pan listo a las 8:00 AM"), registro de refrescos de masa madre, diario de miga y tarjetas imprimibles PDF/PNG.
+- Diagnosticador IA de miga: Diagnostica tiempos de fermentación, ajustes de hidratación y estructura de miga (Gemini vía Firebase AI Logic en edición Play, motor de reglas offline en FOSS).
+- Respaldo en la nube opcional: Copia de seguridad opcional con Google o correo en la edición Play.
+
+GARANTÍA DE PRIVACIDAD Y CÓDIGO ABIERTO:
+CrumbRatio es 100 % código abierto. La versión FOSS contiene cero analíticas, cero rastreadores y no requiere cuenta ni conexión a internet.

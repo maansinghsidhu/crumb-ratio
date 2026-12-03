@@ -32,8 +32,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.crumbratio.R
 import io.appfactory.crumbratio.ui.theme.MonoMetricStyle
 
 val LocalHapticsEnabled = staticCompositionLocalOf { true }
@@ -119,7 +121,10 @@ fun MetricStepperRow(
                     .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                     .then(if (decrementTag.isNotEmpty()) Modifier.testTag(decrementTag) else Modifier),
             ) {
-                Icon(Icons.Rounded.Remove, contentDescription = "Decrease $label")
+                Icon(
+                    Icons.Rounded.Remove,
+                    contentDescription = stringResource(R.string.cd_decrease_metric, label),
+                )
             }
             Text(
                 text = valueText,
@@ -141,7 +146,10 @@ fun MetricStepperRow(
                     .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                     .then(if (incrementTag.isNotEmpty()) Modifier.testTag(incrementTag) else Modifier),
             ) {
-                Icon(Icons.Rounded.Add, contentDescription = "Increase $label")
+                Icon(
+                    Icons.Rounded.Add,
+                    contentDescription = stringResource(R.string.cd_increase_metric, label),
+                )
             }
         }
     }
@@ -164,7 +172,7 @@ fun LedgerIngredientRow(name: String, grams: Double, percent: Double, modifier: 
                 modifier = Modifier.weight(1f).padding(end = 10.dp),
             )
             Text(
-                text = "${grams}g",
+                text = stringResource(R.string.ledger_grams_format, grams.toString()),
                 style = MonoMetricStyle,
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
@@ -175,7 +183,7 @@ fun LedgerIngredientRow(name: String, grams: Double, percent: Double, modifier: 
                 shape = RoundedCornerShape(8.dp),
             ) {
                 Text(
-                    text = "$percent%",
+                    text = stringResource(R.string.ledger_percent_format, percent.toString()),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
                     maxLines = 1,
@@ -214,7 +222,7 @@ fun ProPreviewGateCard(
                         tint = MaterialTheme.colorScheme.secondary,
                     )
                     Text(
-                        text = "PRO PREVIEW",
+                        text = stringResource(R.string.badge_pro_preview),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                         maxLines = 1,
@@ -247,7 +255,7 @@ fun ProPreviewGateCard(
                 .testTag("unlock_pro_preview_button"),
         ) {
             Text(
-                text = "Try Pro Features (Preview)",
+                text = stringResource(R.string.cta_try_pro_preview),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

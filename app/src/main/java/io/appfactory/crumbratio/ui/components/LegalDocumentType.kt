@@ -1,5 +1,6 @@
 package io.appfactory.crumbratio.ui.components
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,15 +16,27 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
+import io.appfactory.crumbratio.R
 import io.appfactory.crumbratio.platform.DistributionInfo
 
 enum class LegalDocumentType(val title: String) {
     PRIVACY("Privacy Policy"),
     TERMS("Terms of Service"),
     LICENSES("Open-Source Licenses"),
+    ;
+
+    @get:StringRes
+    val titleRes: Int
+        get() =
+            when (this) {
+                PRIVACY -> R.string.legal_privacy_title
+                TERMS -> R.string.legal_terms_title
+                LICENSES -> R.string.legal_licenses_title
+            }
 }
 
 @OptIn(ExperimentalComposeUiApi::class)
@@ -34,7 +47,7 @@ fun LegalDocumentDialog(type: LegalDocumentType, onDismiss: () -> Unit) {
         modifier = Modifier.semantics { testTagsAsResourceId = true }.testTag("legal_document_dialog"),
         title = {
             Text(
-                text = type.title,
+                text = stringResource(type.titleRes),
                 style = MaterialTheme.typography.titleLarge,
             )
         },
@@ -56,7 +69,7 @@ fun LegalDocumentDialog(type: LegalDocumentType, onDismiss: () -> Unit) {
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("Close")
+                Text(stringResource(R.string.action_close))
             }
         },
     )
@@ -65,39 +78,27 @@ fun LegalDocumentDialog(type: LegalDocumentType, onDismiss: () -> Unit) {
 @Composable
 private fun PrivacyPolicyContent() {
     Text(
-        text =
-        "CrumbRatio is designed offline-first. Your baker's formulas, DDT math, fermentation timers, " +
-            "and crumb journal entries are stored locally on your device in an encrypted-at-rest Android Room " +
-            "database.",
+        text = stringResource(R.string.legal_privacy_p1),
         style = MaterialTheme.typography.bodySmall,
     )
     if (DistributionInfo.IS_FOSS) {
         Text(
-            text =
-            "FOSS Edition Guarantee: This build contains zero analytics, zero advertising SDKs, zero Google Play " +
-                "Services, and makes zero background network connections.",
+            text = stringResource(R.string.legal_privacy_foss),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.tertiary,
         )
     } else {
         Text(
-            text =
-            "Optional Cloud Sync (Google Play Edition): Account sign-in is strictly optional. If you choose to " +
-                "sign in with Google or Email/Password, only your account identifier and the formulas, journal " +
-                "entries, and bench preferences you sync are stored in CrumbRatio's isolated cloud database.",
+            text = stringResource(R.string.legal_privacy_play_sync),
             style = MaterialTheme.typography.bodySmall,
         )
         Text(
-            text =
-            "Account Deletion: You can permanently delete your cloud account and all synced cloud records at any " +
-                "time from Settings → Account & Cloud Sync → Delete Account.",
+            text = stringResource(R.string.legal_privacy_play_delete),
             style = MaterialTheme.typography.bodySmall,
         )
     }
     Text(
-        text =
-        "No Personal Data Sold: CrumbRatio never sells, rents, or shares your recipes or personal information " +
-            "with third-party data brokers or advertisers.",
+        text = stringResource(R.string.legal_privacy_no_sell),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -106,27 +107,19 @@ private fun PrivacyPolicyContent() {
 @Composable
 private fun TermsOfServiceContent() {
     Text(
-        text =
-        "1. Purpose: CrumbRatio provides baking math, hydration calculations, fermentation timelines, and " +
-            "optional AI crumb diagnostics for informational and culinary use.",
+        text = stringResource(R.string.legal_terms_p1),
         style = MaterialTheme.typography.bodySmall,
     )
     Text(
-        text =
-        "2. Your Formulas & Content: You retain full ownership of every custom bread formula, tasting note, " +
-            "and bake journal entry you create or export.",
+        text = stringResource(R.string.legal_terms_p2),
         style = MaterialTheme.typography.bodySmall,
     )
     Text(
-        text =
-        "3. Subscriptions & Previews: Core scaling, DDT water temperature, 26+ bundled recipes, and the " +
-            "fold timer are free forever. Optional Pro upgrades unlock advanced planning and export tools.",
+        text = stringResource(R.string.legal_terms_p3),
         style = MaterialTheme.typography.bodySmall,
     )
     Text(
-        text =
-        "4. Food Safety: Always verify internal bread temperatures and kitchen food-safety practices " +
-            "independently when baking.",
+        text = stringResource(R.string.legal_terms_p4),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -134,13 +127,15 @@ private fun TermsOfServiceContent() {
 
 @Composable
 private fun OpenSourceLicensesContent() {
+    val apache2 = stringResource(R.string.license_apache_2)
+    val silOfl = stringResource(R.string.license_sil_ofl)
     val libraries =
         listOf(
-            "Kotlin & Kotlin Coroutines" to "Apache License 2.0",
-            "AndroidX Jetpack Compose, Material 3 & Glance" to "Apache License 2.0",
-            "AndroidX Room & DataStore" to "Apache License 2.0",
-            "Kotlinx Serialization" to "Apache License 2.0",
-            "Newsreader, Plus Jakarta Sans & DM Mono Fonts" to "SIL Open Font License 1.1",
+            "Kotlin & Kotlin Coroutines" to apache2,
+            "AndroidX Jetpack Compose, Material 3 & Glance" to apache2,
+            "AndroidX Room & DataStore" to apache2,
+            "Kotlinx Serialization" to apache2,
+            "Newsreader, Plus Jakarta Sans & DM Mono Fonts" to silOfl,
         )
     libraries.forEach { (name, license) ->
         Column(modifier = Modifier.fillMaxWidth()) {

@@ -1,0 +1,1 @@
+CrumbRatio v1.0.0 yayında! Çoklu un fırıncı % motoru, DDT su sıcaklığı, katlama zamanlayıcı ve çevrimdışı günlük.

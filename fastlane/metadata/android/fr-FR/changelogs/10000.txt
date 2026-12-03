@@ -1,0 +1,1 @@
+Sortie v1.0.0 de CrumbRatio ! Moteur % boulanger multifarine, calcul d'eau DDT, minuteur de rabats et journal hors ligne.

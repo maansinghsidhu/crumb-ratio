@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">크럼레이시오</string>
+
+    <!-- App Shortcuts & Widget -->
+    <string name="shortcut_quick_scale_short">빠른 배합 계산</string>
+    <string name="shortcut_quick_scale_long">반죽 배합 빠르게 계산하기</string>
+    <string name="shortcut_ddt_short">DDT 물 온도</string>
+    <string name="shortcut_ddt_long">목표 반죽 온도(DDT) 물 온도 계산기</string>
+    <string name="shortcut_start_bake_short">베이킹 시작</string>
+    <string name="shortcut_start_bake_long">폴딩 및 1차 발효 타이머 열기</string>
+    <string name="widget_active_bake_description">진행 중인 베이킹 단계 및 다음 폴딩 타이머</string>
+    <string name="widget_title_active_bake">크럼레이시오 · 진행 중</string>
+    <string name="widget_no_active_bake">진행 중인 베이킹 없음</string>
+    <string name="widget_tap_to_start">탭하여 배합과 폴딩 타이머 시작</string>
+    <string name="widget_zero_stages">0 / 0 단계</string>
+    <string name="widget_all_stages_complete">모든 발효 단계 완료</string>
+    <string name="widget_paused_min_left">일시정지 · %1$d분 남음</string>
+    <string name="widget_due_now">완료 시간 · 탭하여 폴딩 완료 표시</string>
+    <string name="widget_next_fold_min">다음 폴딩까지 %1$d분</string>
+    <string name="widget_bake_complete">베이킹 완료</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">발효 및 폴딩 타이머</string>
+    <string name="notif_channel_description">스트레치 앤 폴드 간격 및 1차 발효 오프라인 알림.</string>
+    <string name="notif_bake_complete_title">베이킹 완료</string>
+    <string name="notif_stage_body">%1$s · %2$s (%3$d분)</string>
+    <string name="notif_done_body">%1$s — 모든 발효 단계가 끝났습니다!</string>
+    <string name="notif_action_mark_fold_done">폴딩 완료</string>
+    <string name="notif_action_snooze_15_min">+15분</string>
+
+    <!-- Bottom Navigation & Sub-tabs -->
+    <string name="nav_scale">배합</string>
+    <string name="nav_formulas">레시피</string>
+    <string name="nav_bake">발효·굽기</string>
+    <string name="nav_journal">일지</string>
+    <string name="nav_settings">설정</string>
+    <string name="bake_subtab_ddt">DDT 온도</string>
+    <string name="bake_subtab_timer">폴딩 타이머</string>
+    <string name="bake_subtab_reverse">역산 일정</string>
+    <string name="journal_subtab_log">베이킹 일지</string>
+    <string name="journal_subtab_ai">AI 크럼 랩</string>
+
+    <!-- Domain Enums -->
+    <string name="flour_type_bread">강력분</string>
+    <string name="flour_type_all_purpose">중력분</string>
+    <string name="flour_type_whole_wheat">통밀가루</string>
+    <string name="flour_type_rye">다크 호밀가루</string>
+    <string name="flour_type_spelt_einkorn">스펠트 / 아인콘</string>
+    <string name="flour_type_tipo_00">Tipo 00</string>
+    <string name="flour_type_semolina">세몰리나</string>
+
+    <string name="preferment_none_full">스트레이트 반죽 (사전발효종 없음)</string>
+    <string name="preferment_levain_full">천연 발효종 (르방)</string>
+    <string name="preferment_poolish_full">폴리쉬</string>
+    <string name="preferment_biga_full">비가</string>
+    <string name="preferment_chip_none">없음</string>
+    <string name="preferment_chip_levain">르방</string>
+    <string name="preferment_chip_poolish">폴리쉬</string>
+    <string name="preferment_chip_biga">비가</string>
+
+    <string name="category_sourdough">사워도우</string>
+    <string name="category_rustic">러스틱</string>
+    <string name="category_pizza">피자</string>
+    <string name="category_enriched">리치 반죽</string>
+    <string name="category_flatbread">플랫브레드</string>
+    <string name="category_rye_grain">호밀 &amp; 통곡물</string>
+
+    <string name="scaling_mode_total_weight">총 중량</string>
+    <string name="scaling_mode_loaf_count">덩어리 수</string>
+    <string name="scaling_mode_pan_banneton">틀 / 반느통</string>
+
+    <string name="pan_banneton_9_round">9\" 원형 반느통</string>
+    <string name="pan_banneton_10_oval">10\" 타원형 반느통</string>
+    <string name="pan_loaf_tin_9x5">9x5\" 식빵 틀</string>
+    <string name="pan_focaccia_13x9">13x9\" 포카치아 팬</string>
+    <string name="pan_pizza_12_neapolitan">12\" 나폴리 피자 도우볼</string>
+    <string name="pan_pizza_detroit_10x14">10x14\" 디트로이트 팬</string>
+
+    <string name="mixer_hand_mix">손반죽 / 루보법</string>
+    <string name="mixer_spiral">스파이럴 믹서</string>
+    <string name="mixer_stand">스탠드 믹서 (훅)</string>
+    <string name="mixer_intensive">고속 집중 반죽</string>
+
+    <string name="water_status_ice">얼음물 사용</string>
+    <string name="water_status_chilled">냉장 찬물</string>
+    <string name="water_status_cool">시원한 수돗물</string>
+    <string name="water_status_room">실온 물</string>
+    <string name="water_status_warm">미지근한 물</string>
+    <string name="water_status_hot">너무 뜨거움 — DDT 낮추기</string>
+
+    <string name="water_advisory_ice" formatted="false">반죽 온도 과열을 막기 위해 물 무게의 20-35%를 간 얼음으로 대체하세요.</string>
+    <string name="water_advisory_chilled">1차 발효 속도를 안정적으로 유지하려면 냉장 보관한 찬물을 사용하세요.</string>
+    <string name="water_advisory_cool">시원한 수돗물로 글루텐에 무리를 주지 않고 목표 DDT를 맞출 수 있습니다.</string>
+    <string name="water_advisory_room">야생 효모가 꾸준히 활동하기 좋은 이상적인 실온 물 구간입니다.</string>
+    <string name="water_advisory_warm">차가운 밀가루 온도를 부드럽게 높입니다. 탐침 온도계로 확인하세요.</string>
+    <string name="water_advisory_hot">42°C 이상의 물은 효모를 손상시킬 수 있습니다. 밀가루나 볼을 살짝 데우세요.</string>
+
+    <string name="symptom_gummy_crumb">떡진 / 축축한 내상</string>
+    <string name="symptom_dense_flat">밀도가 높고 납작한 빵</string>
+    <string name="symptom_fools_crumb">바보 기공 (큰 구멍 + 뭉친 바닥)</string>
+    <string name="symptom_overproofed_collapse">과발효 / 주저앉음</string>
+    <string name="symptom_no_oven_spring">오븐 스프링 약함 / 이어 없음</string>
+    <string name="symptom_too_sour">신맛·아세트산 과다</string>
+    <string name="symptom_sticky_unmanageable">너무 질어 성형 불가</string>
+
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">이메일 및 비밀번호</string>
+    <string name="auth_provider_local_preview">로컬 미리보기</string>
+    <string name="auth_provider_foss_local">오프라인 기기</string>
+
+    <string name="sync_status_idle">준비됨</string>
+    <string name="sync_status_syncing">동기화 중...</string>
+    <string name="sync_status_synced">동기화 완료</string>
+    <string name="sync_status_error">동기화 일시중지</string>
+
+    <string name="theme_system">시스템</string>
+    <string name="theme_light">라이트</string>
+    <string name="theme_dark">다크</string>
+
+    <!-- Common Actions & Components -->
+    <string name="action_cancel">취소</string>
+    <string name="action_save">저장</string>
+    <string name="action_close">닫기</string>
+    <string name="action_continue">계속</string>
+    <string name="action_import">가져오기</string>
+    <string name="cd_decrease_metric">%1$s 줄이기</string>
+    <string name="cd_increase_metric">%1$s 늘리기</string>
+    <string name="ledger_grams_format">%1$sg</string>
+    <string name="ledger_percent_format">%1$s%%</string>
+    <string name="badge_pro_preview">PRO 미리보기</string>
+    <string name="cta_try_pro_preview">Pro 기능 체험하기 (미리보기)</string>
+
+    <!-- Hydration Wheel -->
+    <string name="cd_hydration_wheel">%2$d종 밀가루 수분율 %1$s%% 휠</string>
+    <string name="wheel_true_hydration">실질 수분율</string>
+    <string name="wheel_grams_total">총 %1$s g</string>
+    <string name="unit_grams_value">%1$d g</string>
+    <string name="unit_grams_compact">%1$dg</string>
+
+    <!-- Scale Formula Screen -->
+    <string name="onboarding_title">오프라인 제빵 계산 벤치</string>
+    <string name="onboarding_subtitle">휠을 탭해 밀가루를 확인하고 중량이나 반느통으로 배합을 조절한 뒤 타이머를 시작하세요.</string>
+    <string name="cd_dismiss_welcome_tip">안내 닫기</string>
+    <string name="cd_save_custom_formula">사용자 레시피 저장</string>
+    <string name="stat_total_flour">총 밀가루</string>
+    <string name="stat_total_water">총 물</string>
+    <string name="stat_per_loaf">개당 중량</string>
+    <string name="cta_start_bake_timer">베이킹 및 폴딩 타이머 시작</string>
+    <string name="scale_section_title">즉시 반죽 스케일링</string>
+    <string name="scale_section_subtitle">총 반죽 중량, 개수 또는 반느통/틀 크기로 자동 계산</string>
+    <string name="label_target_total_dough">목표 총 반죽 중량</string>
+    <string name="label_loaf_ball_count">빵 / 도우볼 개수</string>
+    <string name="label_weight_per_loaf">개당 중량</string>
+    <string name="label_number_of_pans">팬 개수</string>
+    <string name="pan_preset_chip_format">%1$s (%2$dg)</string>
+    <string name="hydration_section_title">수분율, 르방 및 밀가루 블렌드</string>
+    <string name="hydration_section_subtitle">실질 수분율은 발효종 속 밀가루와 물까지 반영합니다</string>
+    <string name="label_true_hydration">실질 수분율</string>
+    <string name="label_sea_salt">천일염</string>
+    <string name="label_preferment_type">사전발효종 종류</string>
+    <string name="label_preferment_flour_share">발효종 밀가루 비율</string>
+    <string name="label_flour_blend_count">밀가루 블렌드 (%1$d)</string>
+    <string name="action_add_flour">밀가루 추가</string>
+    <string name="weights_ledger_title">베이커스 중량 계량표</string>
+    <string name="weights_ledger_subtitle">총 베이커스 %%: %1$s%% · 통곡물: %2$d%%</string>
+    <string name="ledger_water_direct">물 (본반죽)</string>
+    <string name="ledger_preferment_hyd">%1$s (%2$s%% 수분)</string>
+    <string name="ledger_preferment_flour">  ↳ 발효종 밀가루</string>
+    <string name="ledger_preferment_water">  ↳ 발효종 물</string>
+    <string name="ledger_fine_sea_salt">고운 천일염</string>
+    <string name="ledger_instant_yeast">인스턴트 드라이 이스트</string>
+    <string name="ledger_olive_oil_butter">올리브 오일 / 버터</string>
+    <string name="ledger_honey_sugar">꿀 / 설탕</string>
+    <string name="dialog_add_flour_title">블렌드에 밀가루 추가</string>
+    <string name="dialog_add_flour_label">제분소 / 이름 (선택)</string>
+    <string name="dialog_add_flour_confirm" formatted="false">추가 (15%)</string>
+    <string name="dialog_save_formula_title">사용자 레시피 저장</string>
+    <string name="dialog_save_formula_default_name">%1$s (커스텀)</string>
+    <string name="dialog_save_formula_name_label">레시피 이름</string>
+    <string name="dialog_save_formula_notes_label">풍미 / 제법 메모</string>
+
+    <!-- Formulas Library Screen -->
+    <string name="formulas_header_title">레시피 라이브러리 (%1$d)</string>
+    <string name="formulas_header_subtitle">오프라인으로 바로 쓰는 26종 이상의 정통 사워도우·피자·호밀빵</string>
+    <string name="formulas_empty_title">\"%1$s\"에 일치하는 레시피가 없습니다</string>
+    <string name="formulas_empty_subtitle">검색어를 지우거나 카테고리 필터를 변경해 보세요.</string>
+    <string name="formulas_search_placeholder">불, 치아바타, 피자, 호밀 검색...</string>
+    <string name="filter_all">전체</string>
+    <string name="badge_hydration_pct">수분 %1$d%%</string>
+    <string name="badge_active">사용 중</string>
+    <string name="cd_toggle_favorite">%1$s 즐겨찾기 전환</string>
+    <string name="cd_delete_custom_formula">사용자 레시피 삭제</string>
+
+    <!-- Bake Tools Screen -->
+    <string name="ddt_result_header">필요한 반죽 물 온도 (%1$d계수법)</string>
+    <string name="ddt_inputs_title">주방 및 재료 온도</string>
+    <string name="ddt_inputs_subtitle">실내 온도, 가루 온도, 스타터 온도 및 마찰계수 조정</string>
+    <string name="label_desired_dough_temp">목표 반죽 온도 (DDT)</string>
+    <string name="label_ambient_room_temp">실내 온도</string>
+    <string name="label_flour_temperature">밀가루 온도</string>
+    <string name="label_include_levain_starter">르방 / 스타터 포함</string>
+    <string name="label_starter_levain_temp">스타터 / 르방 온도</string>
+    <string name="label_mixer_friction_factor">믹서 마찰계수 (%1$s)</string>
+    <string name="fold_timer_empty_title">1차 발효 및 폴딩 타이머</string>
+    <string name="fold_timer_empty_subtitle">진행 중인 베이킹이 없습니다. 현재 레시피로 시작하세요: %1$s.</string>
+    <string name="action_start_formula">%1$s 시작</string>
+    <string name="fold_timer_bake_complete">베이킹 완료!</string>
+    <string name="action_finish_clear_bake">완료 및 초기화</string>
+    <string name="action_mark_fold_done">폴딩 완료</string>
+    <string name="action_snooze_15m">+15분</string>
+    <string name="action_resume">재개</string>
+    <string name="action_pause">일시정지</string>
+    <string name="action_end_bake">종료</string>
+    <string name="stage_rail_title">발효 단계 현황</string>
+    <string name="duration_minutes_short">%1$d분</string>
+    <string name="duration_hours_short">%1$d시간</string>
+    <string name="reverse_pro_title">역산 베이킹 플래너 및 발효 속도</string>
+    <string name="reverse_pro_summary">오븐에서 빵이 나올 시각(예: 오전 8:00)을 선택하면 발효종 리프레시, 오토리즈, 폴딩, 저온숙성 시간을 자동 계산합니다.</string>
+    <string name="reverse_planner_title">역산 베이킹 플래너</string>
+    <string name="reverse_planner_subtitle">총 준비시간: %1$sh · 예상 1차발효: %2$sh</string>
+    <string name="label_target_oven_out_hour">목표 오븐 완료 시각</string>
+    <string name="label_kitchen_ambient_temp">주방 실내 온도</string>
+    <string name="label_cold_retard_fridge">저온 숙성 (냉장고)</string>
+    <string name="reverse_rate_line">발효 속도: %1$sx · %2$s</string>
+    <string name="reverse_timeline_title">계산된 베이킹 타임라인</string>
+    <string name="starter_tracker_title">스타터 급여 비율 기록기</string>
+    <string name="starter_tracker_subtitle">1:1:1 ~ 1:5:5 리프레시 및 예상 피크 시간 기록</string>
+    <string name="starter_peak_note">피크 예상 ~%1$sh</string>
+    <string name="action_log_starter_feed">%1$s 리프레시 기록 (25g : %2$dg : %3$dg)</string>
+    <string name="starter_log_row">%1$s · %2$dg / %3$dg · %4$s</string>
+
+    <!-- Journal & AI Crumb Lab Screen -->
+    <string name="journal_pro_title">크럼 일지, 비교 및 AI 크럼 랩</string>
+    <string name="journal_pro_summary">내상 평점, 주방 온습도를 기록하고 두 레시피를 나란히 비교하며 AI 크럼 진단기(%1$s)를 실행하세요.</string>
+    <string name="journal_header_title">크럼 &amp; 베이킹 일지</string>
+    <string name="journal_header_subtitle">베이킹별 기공, 크러스트, 온도 및 습도 추적</string>
+    <string name="action_log_bake_for">%1$s 베이킹 기록</string>
+    <string name="journal_empty_title">베이킹 일지가 준비되었습니다</string>
+    <string name="journal_empty_subtitle">위에서 첫 베이킹을 기록해 수분율과 내상, 환경 타임라인을 만들어 보세요.</string>
+    <string name="journal_meta_format">수분 %1$s%% · %2$dg · %3$s · 습도 %4$d%%</string>
+    <string name="cd_delete_journal_entry">일지 항목 삭제</string>
+    <string name="journal_crust_prefix">크러스트: %1$s</string>
+    <string name="journal_crumb_prefix">크럼: %1$s</string>
+    <string name="journal_photo_ref_prefix">사진 메모: %1$s</string>
+    <string name="compare_title">레시피 나란히 비교</string>
+    <string name="compare_subtitle">두 레시피의 수분율, 발효 시간 및 굽기 온도 비교</string>
+    <string name="compare_chip_a">A: %1$s</string>
+    <string name="compare_chip_b">B: %1$s</string>
+    <string name="compare_metric_hydration">수분율</string>
+    <string name="compare_metric_salt">소금</string>
+    <string name="compare_metric_bulk_time">1차 발효</string>
+    <string name="compare_metric_cold_retard">저온 숙성</string>
+    <string name="compare_metric_bake_temp">굽기 온도</string>
+    <string name="ai_lab_title">AI 사워도우 &amp; 크럼 진단기</string>
+    <string name="ai_lab_subtitle">엔진: %1$s</string>
+    <string name="ai_symptom_label">관찰된 베이킹 증상</string>
+    <string name="ai_actual_bulk_label">실제 1차 발효 시간</string>
+    <string name="ai_actual_bulk_value">%1$s 시간</string>
+    <string name="ai_notes_label">추가 메모 (쿠프, 밀가루 브랜드, 오븐)</string>
+    <string name="action_diagnose_formula">%1$s 진단하기</string>
+    <string name="ai_report_badge">%1$s · %2$s</string>
+    <string name="ai_immediate_fixes">즉시 조치 사항</string>
+    <string name="ai_next_bake_adjustments">다음 베이킹 조정 사항</string>
+    <string name="ai_bullet_item">• %1$s</string>
+    <string name="dialog_journal_title">크럼 및 베이킹 기록 추가</string>
+    <string name="dialog_journal_rating">크럼 평점</string>
+    <string name="dialog_journal_rating_value">%1$d / 5</string>
+    <string name="dialog_journal_humidity">주방 습도</string>
+    <string name="dialog_journal_humidity_value">%1$d%%</string>
+    <string name="dialog_journal_crust_label">크러스트 및 이어 메모</string>
+    <string name="dialog_journal_crumb_label">내상 구조 및 풍미</string>
+    <string name="dialog_journal_photo_label">사진 태그 / 파일 참조 (선택)</string>
+    <string name="action_save_entry">기록 저장</string>
+
+    <!-- Settings Screen & Dialogs -->
+    <string name="settings_foss_title" formatted="false">100% 오프라인 제빵 벤치</string>
+    <string name="settings_foss_subtitle">FOSS 버전은 추적기 없이 모든 레시피와 일지를 기기에만 안전하게 저장합니다.</string>
+    <string name="action_export_backup">백업 내보내기</string>
+    <string name="action_import_backup">백업 가져오기</string>
+    <string name="settings_account_title">계정 및 클라우드 동기화</string>
+    <string name="settings_account_subtitle">사용자 레시피, 스타터 기록 및 일지 선택적 백업</string>
+    <string name="settings_account_offline_note">크럼레이시오는 계정 없이 오프라인으로 작동합니다. 기기 간 레시피를 백업하려면 로그인하세요.</string>
+    <string name="action_sign_in_create">로그인 / 계정 만들기</string>
+    <string name="settings_account_identity_sub">%1$s · %2$s</string>
+    <string name="settings_sync_synced_at">동기화됨 %1$s</string>
+    <string name="settings_sync_not_yet">아직 동기화 안 됨</string>
+    <string name="settings_sync_banner">%1$s · %2$s</string>
+    <string name="action_sync_now">지금 동기화</string>
+    <string name="action_log_out">로그아웃</string>
+    <string name="action_delete_account">계정 삭제</string>
+    <string name="settings_plan_pro_title">크럼레이시오 Pro</string>
+    <string name="settings_plan_free_title">크럼레이시오 무료</string>
+    <string name="settings_plan_pro_subtitle">역산 플래너, 크럼 일지, 인쇄용 카드 및 AI 크럼 랩 활성.</string>
+    <string name="settings_plan_free_subtitle">역산 일정, 일지 및 인쇄용 카드를 위한 무료 vs Pro 비교.</string>
+    <string name="action_manage_plan_benefits">플랜 및 혜택 관리</string>
+    <string name="action_view_pro_benefits">Pro 플랜 및 혜택 보기</string>
+    <string name="settings_data_title">데이터, 내보내기 및 개인정보</string>
+    <string name="settings_data_subtitle">휴대용 JSON 팩, 인쇄용 카드 및 법적 고지</string>
+    <string name="action_export_json">JSON 팩 내보내기</string>
+    <string name="action_import_json">JSON 가져오기</string>
+    <string name="action_export_pdf">PDF 카드 내보내기</string>
+    <string name="action_export_png">PNG 카드 내보내기</string>
+    <string name="action_pdf_png_pro">PDF / PNG 카드 (Pro)</string>
+    <string name="action_clear_export_cache">캐시 비우기</string>
+    <string name="action_privacy_policy">개인정보 처리방침</string>
+    <string name="action_terms_of_service">이용약관</string>
+    <string name="settings_prefs_title">작업대 설정</string>
+    <string name="pref_use_celsius_title">섭씨 (°C) 사용</string>
+    <string name="pref_use_celsius_subtitle">끄면 DDT 및 발효 도구에 화씨 (°F) 적용</string>
+    <string name="pref_notifications_title">로컬 폴딩 알림</string>
+    <string name="pref_notifications_subtitle">진행 중인 베이킹에 \'폴딩 완료\' 및 \'+15분\' 버튼 표시</string>
+    <string name="pref_haptics_title">촉각 진동 피드백</string>
+    <string name="pref_haptics_subtitle">수분 조절 및 폴딩 완료 시 은은한 햅틱 반응</string>
+    <string name="pref_dynamic_color_title">Material You 다이내믹 컬러</string>
+    <string name="pref_dynamic_color_subtitle">밀가루와 크러스트 색상 테마 유지를 위해 기본 꺼짐</string>
+    <string name="pref_theme_mode_label">테마 모드</string>
+    <string name="settings_language_title">언어</string>
+    <string name="settings_language_change">변경</string>
+    <string name="settings_language_dialog_title">앱 언어</string>
+    <string name="language_system_default">시스템 기본값</string>
+    <string name="settings_about_title">크럼레이시오 정보</string>
+    <string name="settings_version_format">버전 %1$s (%2$d) · %3$s</string>
+    <string name="action_rate_app">앱 평가</string>
+    <string name="action_share">공유</string>
+    <string name="action_feedback">피드백</string>
+    <string name="action_oss_licenses">오픈소스 라이선스</string>
+    <string name="settings_dev_title">개발자 / 미리보기</string>
+    <string name="settings_dev_subtitle">무료 및 Pro 기능 로컬 미리보기</string>
+    <string name="cd_collapse">접기</string>
+    <string name="cd_expand">펼치기</string>
+    <string name="settings_tier_pro">활성 등급: PRO 미리보기</string>
+    <string name="settings_tier_free">활성 등급: 무료</string>
+    <string name="settings_dev_channel_ai">채널: %1$s · AI: %2$s</string>
+    <string name="share_subject" formatted="false">크럼레이시오 — 오프라인 사워도우 &amp; 베이커스 % 계산기</string>
+    <string name="share_body" formatted="false">크럼레이시오로 오프라인에서 일관된 사워도우를 구워보세요 (베이커스 %, DDT 물 온도, 폴딩 타이머): https://github.com/maansinghsidhu/crumb-ratio</string>
+    <string name="share_chooser_title">크럼레이시오 공유</string>
+    <string name="feedback_subject">CrumbRatio v%1$s 피드백</string>
+    <string name="feedback_chooser_title">피드백 보내기</string>
+    <string name="dialog_logout_title">클라우드 동기화에서 로그아웃할까요?</string>
+    <string name="dialog_logout_body">레시피, 스타터 기록 및 일지는 기기에 안전하게 보관됩니다. 다시 로그인할 때까지 클라우드 백업이 일시 중지됩니다.</string>
+    <string name="dialog_delete_step1_title">클라우드 계정을 삭제할까요?</string>
+    <string name="dialog_delete_step1_body">크럼레이시오 클라우드 계정과 동기화된 모든 백업 및 설정이 영구 삭제됩니다.</string>
+    <string name="dialog_delete_step1_preserve">이 기기의 로컬 레시피와 일지는 유지됩니다.</string>
+    <string name="action_keep_account">계정 유지</string>
+    <string name="dialog_delete_step2_title">최종 확인</string>
+    <string name="dialog_delete_step2_body">클라우드 자격 증명과 동기화된 모든 레시피, 설정, 일지 백업이 영구적으로 삭제됩니다.</string>
+    <string name="dialog_delete_step2_ack">이 클라우드 삭제는 되돌릴 수 없음을 이해합니다.</string>
+    <string name="action_delete_permanently">영구 삭제</string>
+    <string name="dialog_clear_cache_title">내보내기 캐시를 비울까요?</string>
+    <string name="dialog_clear_cache_body">앱 캐시에서 임시 PDF, PNG, JSON 내보내기 파일을 제거합니다. 저장된 레시피와 일지는 유지됩니다.</string>
+    <string name="action_clear_cache">캐시 비우기</string>
+    <string name="dialog_import_json_title">레시피 팩 JSON 가져오기</string>
+    <string name="dialog_import_json_label">CrumbRatio JSON 팩 붙여넣기</string>
+
+    <!-- Legal Dialog -->
+    <string name="legal_privacy_title">개인정보 처리방침</string>
+    <string name="legal_terms_title">이용약관</string>
+    <string name="legal_licenses_title">오픈소스 라이선스</string>
+    <string name="legal_privacy_p1">크럼레이시오는 오프라인 우선으로 설계되었습니다. 배합 데이터, DDT 계산, 타이머, 크럼 일지는 기기의 Android Room 데이터베이스에 로컬 저장됩니다.</string>
+    <string name="legal_privacy_foss">FOSS 에디션 보증: 이 빌드에는 분석, 광고 SDK, Google Play 서비스가 없으며 백그라운드 네트워크 연결도 수행하지 않습니다.</string>
+    <string name="legal_privacy_play_sync">선택적 클라우드 동기화(Google Play 버전): 로그인은 선택 사항입니다. Google 또는 이메일로 로그인하면 계정 ID와 동기화한 데이터만 격리된 클라우드 DB에 저장됩니다.</string>
+    <string name="legal_privacy_play_delete">계정 삭제: 설정 → 계정 및 클라우드 동기화 → 계정 삭제에서 언제든 클라우드 계정과 기록을 영구 삭제할 수 있습니다.</string>
+    <string name="legal_privacy_no_sell">개인정보 판매 금지: 크럼레이시오는 사용자의 레시피나 정보를 제3자 데이터 브로커나 광고주에게 판매·공유하지 않습니다.</string>
+    <string name="legal_terms_p1">1. 목적: 크럼레이시오는 정보 제공 및 조리 목적으로 제빵 계산, 수분율, 발효 일정 및 선택적 AI 크럼 진단을 제공합니다.</string>
+    <string name="legal_terms_p2">2. 사용자 콘텐츠: 생성하거나 내보낸 모든 맞춤 레시피, 시식 메모, 일지 기록의 소유권은 사용자에게 있습니다.</string>
+    <string name="legal_terms_p3">3. 구독 및 미리보기: 기본 배합, DDT 물 온도, 26+ 기본 레시피 및 폴딩 타이머는 평생 무료입니다. Pro는 고급 계획 도구를 제공합니다.</string>
+    <string name="legal_terms_p4">4. 식품 안전: 제빵 시 빵 내부 온도와 주방 위생 기준을 항상 직접 확인하세요.</string>
+    <string name="license_apache_2">Apache License 2.0</string>
+    <string name="license_sil_ofl">SIL Open Font License 1.1</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_optional_backup">선택적 백업</string>
+    <string name="cd_continue_offline">오프라인으로 계속</string>
+    <string name="auth_hero_create">제빵사 계정 만들기</string>
+    <string name="auth_hero_signin">베이킹 장부 백업</string>
+    <string name="auth_hero_body" formatted="false">크럼레이시오는 항상 100% 오프라인으로 작동합니다. 기기 간 맞춤 레시피, 스타터 기록, 일지를 백업하려면 선택적으로 로그인하세요.</string>
+    <string name="auth_continue_google">Google로 계속하기</string>
+    <string name="auth_or_with_email">또는 이메일로</string>
+    <string name="auth_forgot_password">비밀번호를 잊으셨나요?</string>
+    <string name="auth_action_create_account">계정 만들기</string>
+    <string name="auth_action_sign_in_email">이메일로 로그인</string>
+    <string name="auth_action_sign_in">로그인</string>
+    <string name="auth_label_kitchen_name">제빵사 / 주방 이름</string>
+    <string name="auth_label_email">이메일 주소</string>
+    <string name="auth_label_password">비밀번호 (6자 이상)</string>
+    <string name="cd_hide_password">비밀번호 숨기기</string>
+    <string name="cd_show_password">비밀번호 표시</string>
+    <string name="auth_reset_sent_inline">%1$s(으)로 재설정 안내를 보냈습니다.</string>
+    <string name="auth_continue_without_account">계정 없이 계속하기 (오프라인 모드)</string>
+    <string name="dialog_reset_password_title">비밀번호 재설정</string>
+    <string name="dialog_reset_password_body">재설정 링크를 받을 계정 이메일을 입력하세요.</string>
+    <string name="action_send_reset_link">재설정 링크 보내기</string>
+    <string name="reauth_title">본인 확인</string>
+    <string name="reauth_body">클라우드 데이터와 계정을 영구 삭제하기 전에 최근 로그인을 확인해 주세요.</string>
+    <string name="reauth_google_delete">Google로 확인 후 삭제</string>
+    <string name="reauth_current_password">현재 비밀번호</string>
+    <string name="reauth_verify_delete">확인 후 삭제</string>
+
+    <!-- Subscription Screen -->
+    <string name="cd_back_to_settings">설정으로 돌아가기</string>
+    <string name="subscription_title">크럼레이시오 플랜</string>
+    <string name="subscription_badge_pro">활성 플랜: PRO</string>
+    <string name="subscription_badge_free">활성 플랜: 무료</string>
+    <string name="subscription_hero_pro">아티잔 Pro 벤치 잠금 해제됨</string>
+    <string name="subscription_hero_free">크럼레이시오 Pro 업그레이드</string>
+    <string name="subscription_hero_foss_body">FOSS 빌드에는 오프라인 로컬 Pro 미리보기 테스트가 포함되어 있습니다.</string>
+    <string name="subscription_hero_play_body">역산 베이킹 계획, 크럼 일지 분석, 인쇄용 카드 및 AI 크럼 진단을 잠금 해제하세요.</string>
+    <string name="subscription_comparison_title">무료 vs Pro 비교</string>
+    <string name="subscription_comparison_subtitle">충실한 오프라인 핵심 도구와 전문가용 베이킹 계획</string>
+    <string name="subscription_col_feature">기능</string>
+    <string name="subscription_col_free">무료</string>
+    <string name="subscription_col_pro">Pro</string>
+    <string name="subscription_status_included">포함됨</string>
+    <string name="subscription_feat_bakers_pct" formatted="false">베이커스 % &amp; 다중 밀가루 휠</string>
+    <string name="subscription_feat_scaling">덩어리 &amp; 반느통 즉시 배합</string>
+    <string name="subscription_feat_ddt_catalog">DDT 물 온도 &amp; 26+ 레시피</string>
+    <string name="subscription_feat_fold_widget">폴딩 타이머 &amp; Glance 위젯</string>
+    <string name="subscription_feat_reverse">역산 베이킹 플래너</string>
+    <string name="subscription_feat_starter">스타터 급여 비율 &amp; 발효 속도</string>
+    <string name="subscription_feat_journal">크럼 일지 &amp; 레시피 비교</string>
+    <string name="subscription_feat_cards">인쇄용 PDF / PNG 카드</string>
+    <string name="subscription_feat_ai">AI 크럼 문제 해결사</string>
+    <string name="subscription_plan_options_title">플랜 옵션 (미리보기)</string>
+    <string name="plan_monthly_title">월간</string>
+    <string name="plan_monthly_price">$2.99 / 월</string>
+    <string name="plan_yearly_title">연간</string>
+    <string name="plan_yearly_price">$19.99 / 년</string>
+    <string name="plan_yearly_badge" formatted="false">44% 할인</string>
+    <string name="plan_lifetime_title">평생 소장</string>
+    <string name="plan_lifetime_price">$39.99 1회</string>
+    <string name="plan_lifetime_badge">일회성 결제</string>
+    <string name="subscription_cta_switch_free">Pro 활성 · 무료로 돌아가기</string>
+    <string name="subscription_cta_preview_pro">%1$s Pro 무료 미리보기</string>
+    <string name="action_restore_purchases">구매 복원</string>
+    <string name="action_manage_plan">플랜 관리</string>
+
+    <!-- ViewModel & Account Status Messages -->
+    <string name="status_started_bake">%1$s 베이킹 타이머를 시작했습니다.</string>
+    <string name="status_extended_fold">진행 중인 폴딩 타이머를 +15분 연장했습니다.</string>
+    <string name="status_logged_starter">%1$s 스타터 급여를 기록했습니다.</string>
+    <string name="status_saved_formula">\'%1$s\' 레시피를 라이브러리에 저장했습니다.</string>
+    <string name="status_imported_formulas">%1$d개 레시피를 가져왔습니다.</string>
+    <string name="status_import_failed">가져오기 실패: %1$s</string>
+    <string name="status_added_journal">크럼 일지에 베이킹을 추가했습니다.</string>
+    <string name="status_pro_restored">크럼레이시오 Pro 플랜을 복원했습니다.</string>
+    <string name="status_no_prior_pro">이 기기에서 이전 Pro 구매 내역을 찾을 수 없습니다.</string>
+    <string name="status_exported_pdf">인쇄용 PDF 카드를 내보냈습니다.</string>
+    <string name="status_exported_png">인쇄용 PNG 레시피 카드를 내보냈습니다.</string>
+    <string name="status_exported_json">JSON 레시피 팩을 내보냈습니다 (%1$d개).</string>
+    <string name="status_export_error">내보내기 오류: %1$s</string>
+    <string name="status_switched_tier">플랜을 %1$s(으)로 전환했습니다.</string>
+    <string name="status_signed_in_as">%1$s(으)로 로그인했습니다.</string>
+    <string name="status_welcome_back">다시 오신 것을 환영합니다, %1$s님.</string>
+    <string name="status_account_created">%1$s 계정이 생성되었습니다.</string>
+    <string name="status_password_reset_sent">%1$s(으)로 재설정 링크를 보냈습니다.</string>
+    <string name="status_cloud_synced">클라우드 백업 완료 (커스텀 %1$d, 일지 %2$d).</string>
+    <string name="status_cloud_sync_paused">클라우드 동기화 일시중지. 로컬 데이터는 안전합니다.</string>
+    <string name="status_signed_out">로그아웃했습니다. 로컬 레시피와 일지는 기기에 안전하게 남아 있습니다.</string>
+    <string name="status_account_deleted">클라우드 계정이 삭제되었습니다. 오프라인 게스트 모드로 전환되었습니다.</string>
+    <string name="status_cache_cleared">임시 내보내기 캐시를 비웠습니다 (%1$s 확보).</string>
+    <string name="status_generic_error">요청을 완료할 수 없습니다. 다시 시도해 주세요.</string>
+</resources>

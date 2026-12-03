@@ -1,11 +1,13 @@
 package io.appfactory.crumbratio
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import io.appfactory.crumbratio.platform.AppLocaleManager
 import io.appfactory.crumbratio.ui.CrumbRatioApp
 import io.appfactory.crumbratio.ui.CrumbRatioViewModel
 
@@ -13,6 +15,10 @@ class MainActivity : ComponentActivity() {
     private val viewModel: CrumbRatioViewModel by viewModels {
         val app = application as CrumbRatioApplication
         CrumbRatioViewModel.Factory(app.container)
+    }
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocaleManager.wrapContext(newBase))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

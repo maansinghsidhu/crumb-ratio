@@ -1,0 +1,1 @@
+Prima versione v1.0.0 di CrumbRatio! Motore % panettiere multifarina, calcolo acqua DDT, timer pieghe e diario offline.

@@ -1,0 +1,16 @@
+CrumbRatio ist der ultimative Offline-Rechner für Bäckerprozente, echte Teighydration, Gär-Falt-Timer und gewünschte Teigtemperatur (DDT) für leidenschaftliche Brotbäcker.
+
+Ob Bauernbrot, Ciabatta, Neapolitanische Pizza, Focaccia oder Roggenvollkornbrot – CrumbRatio liefert präzise Backmathematik ohne Werbung, Pop-ups oder Kontozwang.
+
+HAUPTFUNKTIONEN:
+- Bäckerprozent-Rechner: Berechne Mehlmischungen (Weizen, Vollkorn, Roggen, Dinkel), Sauerteig-/Levain-Hydration, Salz, Wasser und Einlagen.
+- Interaktives Mehl-Rad: Visuelle Aufteilung und dynamische Anpassung deiner Lieblingsmehle.
+- DDT-Wassertemperatur-Rechner: Exakte Schüttwassertemperatur unter Berücksichtigung von Raum-, Mehl-, Startertemperatur und Kneterwärmung.
+- 26+ integrierte Rezepte: Erprobte Artisan-Formeln sofort offline nutzbar.
+- Falt-Timer & Glance-Widgets: Countdown für Stockgare und Dehnen & Falten mit lokalen Benachrichtigungen und Startbildschirm-Widget.
+- Optionale Pro-Werkzeuge: Rückwärts-Backplaner („Frisches Brot um 8:00 Uhr“), Anstellgut-Tracker, Krumenjournal und druckbare PDF/PNG-Karten.
+- KI-Krumendiagnose: Analysiere Gärzeiten, Hydration und Krumenstruktur (Gemini über Firebase AI Logic in Play, Offline-Regelwerk in FOSS).
+- Optionales Cloud-Backup: Freiwillige Google-/E-Mail-Sicherung in der Play-Edition.
+
+DATENSCHUTZ & OPEN SOURCE:
+CrumbRatio ist zu 100 % Open Source. Die FOSS-Variante enthält null Tracking, null Analysen und benötigt weder Konto noch Internet.

@@ -1,5 +1,7 @@
 package io.appfactory.crumbratio.ui
 
+import androidx.annotation.StringRes
+import io.appfactory.crumbratio.R
 import io.appfactory.crumbratio.data.preferences.ThemeMode
 import io.appfactory.crumbratio.data.preferences.UserPreferences
 import io.appfactory.crumbratio.domain.catalog.BundledFormulasCatalog
@@ -37,17 +39,48 @@ enum class CrumbTab(val route: String, val label: String) {
     BAKE("bake", "Bake"),
     JOURNAL("journal", "Journal"),
     SETTINGS("settings", "Settings"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                SCALE -> R.string.nav_scale
+                FORMULAS -> R.string.nav_formulas
+                BAKE -> R.string.nav_bake
+                JOURNAL -> R.string.nav_journal
+                SETTINGS -> R.string.nav_settings
+            }
 }
 
 enum class BakeSubTab(val label: String) {
     DDT("DDT Temp"),
     TIMER("Fold Timer"),
     REVERSE("Reverse Plan"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                DDT -> R.string.bake_subtab_ddt
+                TIMER -> R.string.bake_subtab_timer
+                REVERSE -> R.string.bake_subtab_reverse
+            }
 }
 
 enum class JournalSubTab(val label: String) {
     LOG("Bake Journal"),
     AI_LAB("AI Crumb Lab"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                LOG -> R.string.journal_subtab_log
+                AI_LAB -> R.string.journal_subtab_ai
+            }
 }
 
 data class CrumbRatioUiState(

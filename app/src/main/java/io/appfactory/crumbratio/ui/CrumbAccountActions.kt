@@ -3,9 +3,11 @@ package io.appfactory.crumbratio.ui
 import android.app.Activity
 import android.content.Context
 import io.appfactory.crumbratio.AppContainer
+import io.appfactory.crumbratio.R
 import io.appfactory.crumbratio.platform.AccountState
 import io.appfactory.crumbratio.platform.DeleteAccountResult
 import io.appfactory.crumbratio.platform.RecipeCardExporter
+import io.appfactory.crumbratio.platform.localizedString
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
@@ -30,10 +32,13 @@ class CrumbAccountActions(
                             isAuthBusy = false,
                             showAuthScreen = false,
                             authErrorMessage = null,
-                            statusMessage = "Signed in as ${signedIn.displayName}.",
+                            statusMessage =
+                            container.appContext.localizedString(R.string.status_signed_in_as, signedIn.displayName),
                         )
                     }
-                }.onFailure { err -> uiState.applyAuthError(err) }
+                }.onFailure { err ->
+                    uiState.applyAuthError(err, container.appContext.localizedString(R.string.status_generic_error))
+                }
         }
     }
 
@@ -47,10 +52,13 @@ class CrumbAccountActions(
                             isAuthBusy = false,
                             showAuthScreen = false,
                             authErrorMessage = null,
-                            statusMessage = "Welcome back, ${signedIn.displayName}.",
+                            statusMessage =
+                            container.appContext.localizedString(R.string.status_welcome_back, signedIn.displayName),
                         )
                     }
-                }.onFailure { err -> uiState.applyAuthError(err) }
+                }.onFailure { err ->
+                    uiState.applyAuthError(err, container.appContext.localizedString(R.string.status_generic_error))
+                }
         }
     }
 
@@ -64,10 +72,16 @@ class CrumbAccountActions(
                             isAuthBusy = false,
                             showAuthScreen = false,
                             authErrorMessage = null,
-                            statusMessage = "Account created for ${signedIn.displayName}.",
+                            statusMessage =
+                            container.appContext.localizedString(
+                                R.string.status_account_created,
+                                signedIn.displayName,
+                            ),
                         )
                     }
-                }.onFailure { err -> uiState.applyAuthError(err) }
+                }.onFailure { err ->
+                    uiState.applyAuthError(err, container.appContext.localizedString(R.string.status_generic_error))
+                }
         }
     }
 
@@ -81,10 +95,13 @@ class CrumbAccountActions(
                             isAuthBusy = false,
                             authErrorMessage = null,
                             passwordResetSentTo = email.trim(),
-                            statusMessage = "Password reset link sent to ${email.trim()}.",
+                            statusMessage =
+                            container.appContext.localizedString(R.string.status_password_reset_sent, email.trim()),
                         )
                     }
-                }.onFailure { err -> uiState.applyAuthError(err) }
+                }.onFailure { err ->
+                    uiState.applyAuthError(err, container.appContext.localizedString(R.string.status_generic_error))
+                }
         }
     }
 
@@ -101,13 +118,19 @@ class CrumbAccountActions(
                     uiState.update {
                         it.copy(
                             statusMessage =
-                            "Cloud backup synced (${synced.syncedFormulaCount} custom, " +
-                                "${synced.syncedJournalCount} journal).",
+                            container.appContext.localizedString(
+                                R.string.status_cloud_synced,
+                                synced.syncedFormulaCount,
+                                synced.syncedJournalCount,
+                            ),
                         )
                     }
                 }.onFailure { err ->
                     uiState.update {
-                        it.copy(statusMessage = err.message ?: "Cloud sync paused. Local data is safe.")
+                        it.copy(
+                            statusMessage =
+                            err.message ?: container.appContext.localizedString(R.string.status_cloud_sync_paused),
+                        )
                     }
                 }
         }
@@ -121,7 +144,7 @@ class CrumbAccountActions(
                 it.copy(
                     requiresRecentLoginForDelete = false,
                     authErrorMessage = null,
-                    statusMessage = "Signed out. Your local formulas and bake journal remain safe on this device.",
+                    statusMessage = container.appContext.localizedString(R.string.status_signed_out),
                 )
             }
         }
@@ -142,7 +165,7 @@ class CrumbAccountActions(
                             isAuthBusy = false,
                             requiresRecentLoginForDelete = false,
                             authErrorMessage = null,
-                            statusMessage = "Cloud account deleted. Returned to offline guest mode.",
+                            statusMessage = container.appContext.localizedString(R.string.status_account_deleted),
                         )
                     }
                 }
@@ -173,7 +196,9 @@ class CrumbAccountActions(
             container.accountAuthRepository
                 .reauthenticateWithGoogle(activity)
                 .onSuccess { deleteAccount() }
-                .onFailure { err -> uiState.applyAuthError(err) }
+                .onFailure { err ->
+                    uiState.applyAuthError(err, container.appContext.localizedString(R.string.status_generic_error))
+                }
         }
     }
 
@@ -182,7 +207,9 @@ class CrumbAccountActions(
             container.accountAuthRepository
                 .reauthenticateWithEmail(password)
                 .onSuccess { deleteAccount() }
-                .onFailure { err -> uiState.applyAuthError(err) }
+                .onFailure { err ->
+                    uiState.applyAuthError(err, container.appContext.localizedString(R.string.status_generic_error))
+                }
         }
     }
 
@@ -195,7 +222,9 @@ class CrumbAccountActions(
                 } else {
                     "$freed B"
                 }
-            uiState.update { it.copy(statusMessage = "Cleared temporary export cache ($label freed).") }
+            uiState.update {
+                it.copy(statusMessage = container.appContext.localizedString(R.string.status_cache_cleared, label))
+            }
         }
     }
 }
@@ -209,8 +238,8 @@ private fun launchAuthCall(
     scope.launch { block() }
 }
 
-private fun MutableStateFlow<CrumbRatioUiState>.applyAuthError(err: Throwable) {
-    val message = err.message ?: "Unable to complete request. Please try again."
+private fun MutableStateFlow<CrumbRatioUiState>.applyAuthError(err: Throwable, fallback: String) {
+    val message = err.message ?: fallback
     update {
         it.copy(
             isAuthBusy = false,

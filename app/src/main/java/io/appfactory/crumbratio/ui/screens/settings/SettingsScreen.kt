@@ -53,9 +53,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.crumbratio.BuildConfig
+import io.appfactory.crumbratio.R
 import io.appfactory.crumbratio.data.preferences.ThemeMode
 import io.appfactory.crumbratio.platform.AccountState
 import io.appfactory.crumbratio.platform.AppTier
@@ -78,6 +80,7 @@ private enum class SettingsDialogType {
     DELETE_STEP_1,
     DELETE_STEP_2,
     CLEAR_CACHE,
+    LANGUAGE,
 }
 
 @Composable
@@ -117,6 +120,9 @@ fun SettingsScreen(
             )
         }
         item(key = "prefs_card") { PreferencesCard(state = state, onAction = onAction) }
+        item(key = "language_card") {
+            LanguageSectionCard(onOpenLanguagePicker = { activeDialog = SettingsDialogType.LANGUAGE })
+        }
         item(key = "data_privacy_card") {
             DataAndPrivacyCard(
                 state = state,
@@ -191,6 +197,7 @@ private fun SettingsDialogsHost(
                     onClearCache()
                 },
             )
+        SettingsDialogType.LANGUAGE -> LanguagePickerDialog(onDismiss = onDismissDialog)
         null -> Unit
     }
     activeLegalDoc?.let { doc -> LegalDocumentDialog(type = doc, onDismiss = onDismissLegal) }
@@ -230,9 +237,9 @@ private fun FossOfflineAccountContent(onExportJson: () -> Unit, onImportJson: ()
     ) {
         HearthWheatEmblem(size = 48.dp)
         Column(modifier = Modifier.weight(1f)) {
-            Text("100% Offline Baker Bench", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_foss_title), style = MaterialTheme.typography.titleMedium)
             Text(
-                text = "FOSS edition stores all formulas and logs privately on your device with zero trackers.",
+                text = stringResource(R.string.settings_foss_subtitle),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -247,13 +254,13 @@ private fun FossOfflineAccountContent(onExportJson: () -> Unit, onImportJson: ()
             onClick = onExportJson,
             modifier = Modifier.weight(1f).sizeIn(minHeight = 48.dp),
         ) {
-            Text("Export Backup", maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.action_export_backup), maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         OutlinedButton(
             onClick = onImportJson,
             modifier = Modifier.weight(1f).sizeIn(minHeight = 48.dp),
         ) {
-            Text("Import Backup", maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.action_import_backup), maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -267,8 +274,8 @@ private fun PlayAccountAndSyncContent(
     onRequestDelete: () -> Unit,
 ) {
     EditorialSectionHeader(
-        title = "Account & Cloud Sync",
-        subtitle = "Optional backup for custom formulas, starter logs & bake journal",
+        title = stringResource(R.string.settings_account_title),
+        subtitle = stringResource(R.string.settings_account_subtitle),
     )
     Spacer(modifier = Modifier.height(10.dp))
     when (val account = state.accountState) {
@@ -280,9 +287,7 @@ private fun PlayAccountAndSyncContent(
             ) {
                 HearthWheatEmblem(size = 48.dp)
                 Text(
-                    text =
-                    "CrumbRatio works offline without an account. Sign in anytime to back up " +
-                        "your custom recipes across devices.",
+                    text = stringResource(R.string.settings_account_offline_note),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
@@ -293,7 +298,7 @@ private fun PlayAccountAndSyncContent(
                 onClick = onOpenAuth,
                 modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp).testTag("open_auth_btn"),
             ) {
-                Text("Sign In / Create Account", maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.action_sign_in_create), maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
         is AccountState.SignedIn -> {
@@ -352,7 +357,12 @@ private fun AccountIdentityRow(account: AccountState.SignedIn) {
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = "${account.email} · ${account.provider.label}",
+                text =
+                stringResource(
+                    R.string.settings_account_identity_sub,
+                    account.email,
+                    stringResource(account.provider.labelRes),
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 2,
@@ -394,10 +404,11 @@ private fun CloudSyncStatusBanner(state: CrumbRatioUiState, onSyncNow: () -> Uni
                 val timeLabel =
                     sync.lastSyncedAtMs?.let { ts ->
                         val fmt = SimpleDateFormat("MMM d, HH:mm", Locale.getDefault())
-                        "Synced ${fmt.format(Date(ts))}"
-                    } ?: "Not synced yet"
+                        stringResource(R.string.settings_sync_synced_at, fmt.format(Date(ts)))
+                    } ?: stringResource(R.string.settings_sync_not_yet)
+                val statusLabel = stringResource(sync.status.labelRes)
                 Text(
-                    text = "${sync.status.label} · $timeLabel",
+                    text = stringResource(R.string.settings_sync_banner, statusLabel, timeLabel),
                     style = MaterialTheme.typography.labelSmall,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -410,7 +421,7 @@ private fun CloudSyncStatusBanner(state: CrumbRatioUiState, onSyncNow: () -> Uni
             ) {
                 Icon(Icons.Rounded.Sync, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.size(4.dp))
-                Text("Sync Now", maxLines = 1)
+                Text(stringResource(R.string.action_sync_now), maxLines = 1)
             }
         }
     }
@@ -428,7 +439,7 @@ private fun AccountManagementActions(onRequestLogout: () -> Unit, onRequestDelet
             onClick = onRequestLogout,
             modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("logout_btn"),
         ) {
-            Text("Log Out", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.action_log_out), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         TextButton(
             onClick = onRequestDelete,
@@ -442,7 +453,7 @@ private fun AccountManagementActions(onRequestLogout: () -> Unit, onRequestDelet
             )
             Spacer(modifier = Modifier.size(4.dp))
             Text(
-                text = "Delete Account",
+                text = stringResource(R.string.action_delete_account),
                 color = MaterialTheme.colorScheme.error,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -461,17 +472,22 @@ private fun SubscriptionSummaryCard(state: CrumbRatioUiState, onOpenSubscription
         ) {
             Column(modifier = Modifier.weight(1f).padding(end = 10.dp)) {
                 Text(
-                    text = if (state.isPro) "CrumbRatio Pro" else "CrumbRatio Free",
+                    text =
+                    stringResource(
+                        if (state.isPro) R.string.settings_plan_pro_title else R.string.settings_plan_free_title,
+                    ),
                     style = MaterialTheme.typography.titleLarge,
                     color = if (state.isPro) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary,
                 )
                 Text(
                     text =
-                    if (state.isPro) {
-                        "Reverse bake planner, crumb journal, printable cards & AI crumb lab active."
-                    } else {
-                        "Compare Free vs Pro for reverse scheduling, crumb journal & printable bench cards."
-                    },
+                    stringResource(
+                        if (state.isPro) {
+                            R.string.settings_plan_pro_subtitle
+                        } else {
+                            R.string.settings_plan_free_subtitle
+                        },
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -488,7 +504,14 @@ private fun SubscriptionSummaryCard(state: CrumbRatioUiState, onOpenSubscription
             modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp).testTag("open_subscription_btn"),
         ) {
             Text(
-                text = if (state.isPro) "Manage Plan & Benefits" else "View Pro Plans & Benefits",
+                text =
+                stringResource(
+                    if (state.isPro) {
+                        R.string.action_manage_plan_benefits
+                    } else {
+                        R.string.action_view_pro_benefits
+                    },
+                ),
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -508,8 +531,8 @@ private fun DataAndPrivacyCard(
 ) {
     HearthCard {
         EditorialSectionHeader(
-            title = "Data, Exports & Privacy",
-            subtitle = "Portable JSON formula packs, printable bench cards & legal notices",
+            title = stringResource(R.string.settings_data_title),
+            subtitle = stringResource(R.string.settings_data_subtitle),
         )
         Spacer(modifier = Modifier.height(10.dp))
         FlowRow(
@@ -519,25 +542,25 @@ private fun DataAndPrivacyCard(
             OutlinedButton(
                 onClick = { onExport("json") },
                 modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("export_json_btn"),
-            ) { Text("Export JSON Pack") }
+            ) { Text(stringResource(R.string.action_export_json)) }
             OutlinedButton(
                 onClick = onImportClick,
                 modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("import_json_btn"),
-            ) { Text("Import JSON") }
+            ) { Text(stringResource(R.string.action_import_json)) }
             if (state.isPro) {
                 Button(
                     onClick = { onExport("pdf") },
                     modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("export_pdf_btn"),
-                ) { Text("Export PDF Card") }
+                ) { Text(stringResource(R.string.action_export_pdf)) }
                 OutlinedButton(
                     onClick = { onExport("png") },
                     modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("export_png_btn"),
-                ) { Text("Export PNG Card") }
+                ) { Text(stringResource(R.string.action_export_png)) }
             } else {
                 OutlinedButton(
                     onClick = { onAction(CrumbAction.OpenSubscriptionScreen) },
                     modifier = Modifier.sizeIn(minHeight = 48.dp),
-                ) { Text("PDF / PNG Cards (Pro)") }
+                ) { Text(stringResource(R.string.action_pdf_png_pro)) }
             }
         }
         Spacer(modifier = Modifier.height(10.dp))
@@ -550,15 +573,15 @@ private fun DataAndPrivacyCard(
             TextButton(
                 onClick = onClearCacheClick,
                 modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("clear_cache_btn"),
-            ) { Text("Clear Export Cache") }
+            ) { Text(stringResource(R.string.action_clear_export_cache)) }
             TextButton(
                 onClick = { onOpenLegal(LegalDocumentType.PRIVACY) },
                 modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("privacy_policy_btn"),
-            ) { Text("Privacy Policy") }
+            ) { Text(stringResource(R.string.action_privacy_policy)) }
             TextButton(
                 onClick = { onOpenLegal(LegalDocumentType.TERMS) },
                 modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("terms_of_service_btn"),
-            ) { Text("Terms of Service") }
+            ) { Text(stringResource(R.string.action_terms_of_service)) }
         }
     }
 }
@@ -567,39 +590,39 @@ private fun DataAndPrivacyCard(
 @Composable
 private fun PreferencesCard(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit) {
     HearthCard {
-        EditorialSectionHeader(title = "Bench Preferences")
+        EditorialSectionHeader(title = stringResource(R.string.settings_prefs_title))
         Spacer(modifier = Modifier.height(10.dp))
         ToggleRow(
-            title = "Use Celsius (°C)",
-            subtitle = "Switch off for Fahrenheit (°F) in DDT & fermentation tools",
+            title = stringResource(R.string.pref_use_celsius_title),
+            subtitle = stringResource(R.string.pref_use_celsius_subtitle),
             checked = state.preferences.useCelsius,
             onCheckedChange = { onAction(CrumbAction.SetUseCelsius(it)) },
             tag = "temp_unit_switch",
         )
         ToggleRow(
-            title = "Local Fold Notifications",
-            subtitle = "Show 'Mark Fold Done' & '+15 min' actions during active bakes",
+            title = stringResource(R.string.pref_notifications_title),
+            subtitle = stringResource(R.string.pref_notifications_subtitle),
             checked = state.preferences.notificationsEnabled,
             onCheckedChange = { onAction(CrumbAction.SetNotificationsEnabled(it)) },
             tag = "notifications_switch",
         )
         ToggleRow(
-            title = "Tactile Haptics",
-            subtitle = "Subtle detents on hydration steppers & fold completion",
+            title = stringResource(R.string.pref_haptics_title),
+            subtitle = stringResource(R.string.pref_haptics_subtitle),
             checked = state.preferences.hapticsEnabled,
             onCheckedChange = { onAction(CrumbAction.SetHapticsEnabled(it)) },
             tag = "haptics_switch",
         )
         ToggleRow(
-            title = "Material You Dynamic Color",
-            subtitle = "Off by default to preserve Hearth Bakery flour & crust palette",
+            title = stringResource(R.string.pref_dynamic_color_title),
+            subtitle = stringResource(R.string.pref_dynamic_color_subtitle),
             checked = state.preferences.dynamicColor,
             onCheckedChange = { onAction(CrumbAction.SetDynamicColor(it)) },
             tag = "dynamic_color_switch",
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = "Theme Mode",
+            text = stringResource(R.string.pref_theme_mode_label),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -609,7 +632,7 @@ private fun PreferencesCard(state: CrumbRatioUiState, onAction: (CrumbAction) ->
                 FilterChip(
                     selected = state.preferences.themeMode == mode,
                     onClick = { onAction(CrumbAction.SetThemeMode(mode)) },
-                    label = { Text(mode.name.lowercase().replaceFirstChar { it.uppercase() }, maxLines = 1) },
+                    label = { Text(stringResource(mode.labelRes), maxLines = 1) },
                 )
             }
         }
@@ -652,9 +675,14 @@ private fun ToggleRow(
 private fun AboutAndGrowthCard(onOpenLegal: (LegalDocumentType) -> Unit) {
     val context = LocalContext.current
     val versionLine =
-        "Version ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · ${DistributionInfo.CHANNEL}"
+        stringResource(
+            R.string.settings_version_format,
+            BuildConfig.VERSION_NAME,
+            BuildConfig.VERSION_CODE,
+            DistributionInfo.CHANNEL,
+        )
     HearthCard {
-        EditorialSectionHeader(title = "About CrumbRatio", subtitle = versionLine)
+        EditorialSectionHeader(title = stringResource(R.string.settings_about_title), subtitle = versionLine)
         Spacer(modifier = Modifier.height(10.dp))
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -666,7 +694,7 @@ private fun AboutAndGrowthCard(onOpenLegal: (LegalDocumentType) -> Unit) {
             ) {
                 Icon(Icons.Rounded.StarRate, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.size(6.dp))
-                Text("Rate App")
+                Text(stringResource(R.string.action_rate_app))
             }
             OutlinedButton(
                 onClick = { shareCrumbRatio(context) },
@@ -674,7 +702,7 @@ private fun AboutAndGrowthCard(onOpenLegal: (LegalDocumentType) -> Unit) {
             ) {
                 Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.size(6.dp))
-                Text("Share")
+                Text(stringResource(R.string.action_share))
             }
             OutlinedButton(
                 onClick = { sendFeedbackEmail(context) },
@@ -682,7 +710,7 @@ private fun AboutAndGrowthCard(onOpenLegal: (LegalDocumentType) -> Unit) {
             ) {
                 Icon(Icons.Rounded.Feedback, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.size(6.dp))
-                Text("Feedback")
+                Text(stringResource(R.string.action_feedback))
             }
         }
         Spacer(modifier = Modifier.height(6.dp))
@@ -690,7 +718,7 @@ private fun AboutAndGrowthCard(onOpenLegal: (LegalDocumentType) -> Unit) {
             onClick = { onOpenLegal(LegalDocumentType.LICENSES) },
             modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("oss_licenses_btn"),
         ) {
-            Text("Open-Source Licenses")
+            Text(stringResource(R.string.action_oss_licenses))
         }
     }
 }
@@ -711,16 +739,16 @@ private fun CollapsibleDeveloperPreviewCard(state: CrumbRatioUiState, onAction: 
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
-                Text("Developer / Preview", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.settings_dev_title), style = MaterialTheme.typography.titleSmall)
                 Text(
-                    text = "Preview Free & Pro features locally",
+                    text = stringResource(R.string.settings_dev_subtitle),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             Icon(
                 imageVector = if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                contentDescription = if (expanded) "Collapse" else "Expand",
+                contentDescription = stringResource(if (expanded) R.string.cd_collapse else R.string.cd_expand),
             )
         }
         AnimatedVisibility(visible = expanded) {
@@ -732,7 +760,10 @@ private fun CollapsibleDeveloperPreviewCard(state: CrumbRatioUiState, onAction: 
                 ) {
                     Column(modifier = Modifier.weight(1f).padding(end = 10.dp)) {
                         Text(
-                            text = if (state.isPro) "Active Tier: PRO PREVIEW" else "Active Tier: FREE",
+                            text =
+                            stringResource(
+                                if (state.isPro) R.string.settings_tier_pro else R.string.settings_tier_free,
+                            ),
                             style = MaterialTheme.typography.titleSmall,
                             color =
                             if (state.isPro) {
@@ -743,7 +774,12 @@ private fun CollapsibleDeveloperPreviewCard(state: CrumbRatioUiState, onAction: 
                             modifier = Modifier.testTag("active_tier_label"),
                         )
                         Text(
-                            text = "Channel: ${DistributionInfo.CHANNEL} · AI: ${state.aiBackendLabel}",
+                            text =
+                            stringResource(
+                                R.string.settings_dev_channel_ai,
+                                DistributionInfo.CHANNEL,
+                                state.aiBackendLabel,
+                            ),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 2,
@@ -777,21 +813,19 @@ private fun shareCrumbRatio(context: Context) {
     val share =
         Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
-            putExtra(Intent.EXTRA_SUBJECT, "CrumbRatio — Offline Sourdough & Baker's % Calculator")
-            putExtra(
-                Intent.EXTRA_TEXT,
-                "Bake consistent sourdough offline with CrumbRatio (baker's %, DDT water temp, & fold timer): " +
-                    "https://github.com/maansinghsidhu/crumb-ratio",
-            )
+            putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.share_subject))
+            putExtra(Intent.EXTRA_TEXT, context.getString(R.string.share_body))
         }
-    runCatching { context.startActivity(Intent.createChooser(share, "Share CrumbRatio")) }
+    runCatching { context.startActivity(Intent.createChooser(share, context.getString(R.string.share_chooser_title))) }
 }
 
 private fun sendFeedbackEmail(context: Context) {
     val intent =
         Intent(Intent.ACTION_SENDTO).apply {
             data = Uri.parse("mailto:")
-            putExtra(Intent.EXTRA_SUBJECT, "CrumbRatio v${BuildConfig.VERSION_NAME} Feedback")
+            putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.feedback_subject, BuildConfig.VERSION_NAME))
         }
-    runCatching { context.startActivity(Intent.createChooser(intent, "Send Feedback")) }
+    runCatching {
+        context.startActivity(Intent.createChooser(intent, context.getString(R.string.feedback_chooser_title)))
+    }
 }

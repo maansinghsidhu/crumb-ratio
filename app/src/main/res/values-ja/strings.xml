@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">クラムレシオ</string>
+
+    <!-- App Shortcuts & Widget -->
+    <string name="shortcut_quick_scale_short">クイック計算</string>
+    <string name="shortcut_quick_scale_long">生地配合をすばやく計算</string>
+    <string name="shortcut_ddt_short">仕込水温 DDT</string>
+    <string name="shortcut_ddt_long">目標捏上温度（DDT）水温計算</string>
+    <string name="shortcut_start_bake_short">焼成を開始</string>
+    <string name="shortcut_start_bake_long">パンチ＆一次発酵タイマーを開く</string>
+    <string name="widget_active_bake_description">進行中の工程と次のパンチタイマー</string>
+    <string name="widget_title_active_bake">クラムレシオ · 進行中の焼成</string>
+    <string name="widget_no_active_bake">進行中の焼成はありません</string>
+    <string name="widget_tap_to_start">タップしてレシピとタイマーを開始</string>
+    <string name="widget_zero_stages">0 / 0 工程</string>
+    <string name="widget_all_stages_complete">すべての発酵工程が完了しました</string>
+    <string name="widget_paused_min_left">一時停止 · 残り %1$d分</string>
+    <string name="widget_due_now">時間です · タップしてパンチ完了</string>
+    <string name="widget_next_fold_min">次のパンチまで %1$d分</string>
+    <string name="widget_bake_complete">焼成完了</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">発酵＆パンチタイマー</string>
+    <string name="notif_channel_description">ストレッチ＆フォールドや一次発酵のオフライン通知。</string>
+    <string name="notif_bake_complete_title">焼成完了</string>
+    <string name="notif_stage_body">%1$s · %2$s (%3$d 分)</string>
+    <string name="notif_done_body">%1$s — すべての発酵工程が完了しました！</string>
+    <string name="notif_action_mark_fold_done">パンチ完了</string>
+    <string name="notif_action_snooze_15_min">+15分</string>
+
+    <!-- Bottom Navigation & Sub-tabs -->
+    <string name="nav_scale">配合計算</string>
+    <string name="nav_formulas">レシピ</string>
+    <string name="nav_bake">焼成</string>
+    <string name="nav_journal">記録</string>
+    <string name="nav_settings">設定</string>
+    <string name="bake_subtab_ddt">DDT水温</string>
+    <string name="bake_subtab_timer">タイマー</string>
+    <string name="bake_subtab_reverse">逆算予定</string>
+    <string name="journal_subtab_log">焼成日誌</string>
+    <string name="journal_subtab_ai">AI診断</string>
+
+    <!-- Domain Enums -->
+    <string name="flour_type_bread">強力粉</string>
+    <string name="flour_type_all_purpose">中力粉</string>
+    <string name="flour_type_whole_wheat">全粒粉</string>
+    <string name="flour_type_rye">ライ麦粉（ダーク）</string>
+    <string name="flour_type_spelt_einkorn">スペルト／アインコーン</string>
+    <string name="flour_type_tipo_00">Tipo 00</string>
+    <string name="flour_type_semolina">セモリナ粉</string>
+
+    <string name="preferment_none_full">ストレート法（中種なし）</string>
+    <string name="preferment_levain_full">ルヴァン（天然酵母）</string>
+    <string name="preferment_poolish_full">ポーリッシュ</string>
+    <string name="preferment_biga_full">ビガ</string>
+    <string name="preferment_chip_none">なし</string>
+    <string name="preferment_chip_levain">ルヴァン</string>
+    <string name="preferment_chip_poolish">ポーリッシュ</string>
+    <string name="preferment_chip_biga">ビガ</string>
+
+    <string name="category_sourdough">サワードウ</string>
+    <string name="category_rustic">ハード系</string>
+    <string name="category_pizza">ピザ</string>
+    <string name="category_enriched">リッチ系</string>
+    <string name="category_flatbread">フラットブレッド</string>
+    <string name="category_rye_grain">ライ麦・雑穀</string>
+
+    <string name="scaling_mode_total_weight">総生地量</string>
+    <string name="scaling_mode_loaf_count">個数指定</string>
+    <string name="scaling_mode_pan_banneton">型・発酵カゴ</string>
+
+    <string name="pan_banneton_9_round">9\" 丸型バネトン</string>
+    <string name="pan_banneton_10_oval">10\" 楕円バネトン</string>
+    <string name="pan_loaf_tin_9x5">9x5\" 食パン型</string>
+    <string name="pan_focaccia_13x9">13x9\" フォカッチャ天板</string>
+    <string name="pan_pizza_12_neapolitan">12\" ナポリピザ玉</string>
+    <string name="pan_pizza_detroit_10x14">10x14\" デトロイト型</string>
+
+    <string name="mixer_hand_mix">手ごね / ルボー法</string>
+    <string name="mixer_spiral">スパイラルミキサー</string>
+    <string name="mixer_stand">スタンドミキサー（フック）</string>
+    <string name="mixer_intensive">高速集中ミキシング</string>
+
+    <string name="water_status_ice">氷水を使用</string>
+    <string name="water_status_chilled">冷水を使用</string>
+    <string name="water_status_cool">冷たい水道水</string>
+    <string name="water_status_room">常温の水</string>
+    <string name="water_status_warm">ぬるま湯</string>
+    <string name="water_status_hot">高温注意 — DDTを下げてください</string>
+
+    <string name="water_advisory_ice" formatted="false">生地の温度上昇を防ぐため、水分の20-35%を砕いた氷に置き換えてください。</string>
+    <string name="water_advisory_chilled">一次発酵を安定させるため、冷蔵庫で冷やした水を使用してください。</string>
+    <string name="water_advisory_cool">冷たい水道水でグルテンに負担をかけず目標DDTに合わせられます。</string>
+    <string name="water_advisory_room">野生酵母が安定して働く理想的な常温帯です。</string>
+    <string name="water_advisory_warm">冷えた粉を温めます。温度計で水温を確認してください。</string>
+    <string name="water_advisory_hot">42°C以上の湯は酵母を傷める恐れがあります。粉やボウルを温めてください。</string>
+
+    <string name="symptom_gummy_crumb">ねっとり・生焼け風の内相</string>
+    <string name="symptom_dense_flat">目が詰まり平たい</string>
+    <string name="symptom_fools_crumb">大きな空洞と底部の詰まり</string>
+    <string name="symptom_overproofed_collapse">過発酵・窯落ち</string>
+    <string name="symptom_no_oven_spring">窯伸び不足・エッジが立たない</string>
+    <string name="symptom_too_sour">酸味が強すぎる</string>
+    <string name="symptom_sticky_unmanageable">べたついて成形できない</string>
+
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">メール＆パスワード</string>
+    <string name="auth_provider_local_preview">ローカルプレビュー</string>
+    <string name="auth_provider_foss_local">オフライン端末</string>
+
+    <string name="sync_status_idle">待機中</string>
+    <string name="sync_status_syncing">同期中...</string>
+    <string name="sync_status_synced">同期済み</string>
+    <string name="sync_status_error">同期一時停止</string>
+
+    <string name="theme_system">システム</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
+
+    <!-- Common Actions & Components -->
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_save">保存</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_continue">続行</string>
+    <string name="action_import">インポート</string>
+    <string name="cd_decrease_metric">%1$sを減らす</string>
+    <string name="cd_increase_metric">%1$sを増やす</string>
+    <string name="ledger_grams_format">%1$sg</string>
+    <string name="ledger_percent_format">%1$s%%</string>
+    <string name="badge_pro_preview">PRO プレビュー</string>
+    <string name="cta_try_pro_preview">Pro機能を試す（プレビュー）</string>
+
+    <!-- Hydration Wheel -->
+    <string name="cd_hydration_wheel">%2$d種類の粉の加水率ホイール %1$s%%</string>
+    <string name="wheel_true_hydration">実質加水率</string>
+    <string name="wheel_grams_total">合計 %1$s g</string>
+    <string name="unit_grams_value">%1$d g</string>
+    <string name="unit_grams_compact">%1$dg</string>
+
+    <!-- Scale Formula Screen -->
+    <string name="onboarding_title">オフライン製パン計算ベンチ</string>
+    <string name="onboarding_subtitle">ホイールをタップして粉の割合を確認し、重量やカゴで調整してタイマーを開始できます。</string>
+    <string name="cd_dismiss_welcome_tip">ヒントを閉じる</string>
+    <string name="cd_save_custom_formula">カスタムレシピを保存</string>
+    <string name="stat_total_flour">総粉量</string>
+    <string name="stat_total_water">総水量</string>
+    <string name="stat_per_loaf">1個あたり</string>
+    <string name="cta_start_bake_timer">焼成＆パンチタイマー開始</string>
+    <string name="scale_section_title">生地量の即時スケーリング</string>
+    <string name="scale_section_subtitle">総重量・個数・発酵カゴのサイズで自動計算</string>
+    <string name="label_target_total_dough">目標総生地量</string>
+    <string name="label_loaf_ball_count">分割数</string>
+    <string name="label_weight_per_loaf">1個あたりの重量</string>
+    <string name="label_number_of_pans">型の数</string>
+    <string name="pan_preset_chip_format">%1$s (%2$dg)</string>
+    <string name="hydration_section_title">加水率・ルヴァン・粉ブレンド</string>
+    <string name="hydration_section_subtitle">中種の粉と水分を含めた実質加水率を計算します</string>
+    <string name="label_true_hydration">実質加水率</string>
+    <string name="label_sea_salt">海塩</string>
+    <string name="label_preferment_type">中種・元種の種類</string>
+    <string name="label_preferment_flour_share">元種の粉比率</string>
+    <string name="label_flour_blend_count">粉ブレンド (%1$d)</string>
+    <string name="action_add_flour">粉を追加</string>
+    <string name="weights_ledger_title">ベーカーズ重量台帳</string>
+    <string name="weights_ledger_subtitle">総ベーカーズ%%: %1$s%% · 全粒粉・ライ比率: %2$d%%</string>
+    <string name="ledger_water_direct">水（本捏ね）</string>
+    <string name="ledger_preferment_hyd">%1$s (加水 %2$s%%)</string>
+    <string name="ledger_preferment_flour">  ↳ 元種の粉</string>
+    <string name="ledger_preferment_water">  ↳ 元種の水</string>
+    <string name="ledger_fine_sea_salt">細粒海塩</string>
+    <string name="ledger_instant_yeast">インスタントドライイースト</string>
+    <string name="ledger_olive_oil_butter">オリーブオイル / バター</string>
+    <string name="ledger_honey_sugar">はちみつ / 砂糖</string>
+    <string name="dialog_add_flour_title">ブレンドに粉を追加</string>
+    <string name="dialog_add_flour_label">銘柄 / ラベル（任意）</string>
+    <string name="dialog_add_flour_confirm" formatted="false">追加 (15%)</string>
+    <string name="dialog_save_formula_title">カスタムレシピを保存</string>
+    <string name="dialog_save_formula_default_name">%1$s (カスタム)</string>
+    <string name="dialog_save_formula_name_label">レシピ名</string>
+    <string name="dialog_save_formula_notes_label">風味・製法メモ</string>
+
+    <!-- Formulas Library Screen -->
+    <string name="formulas_header_title">レシピ台帳 (%1$d)</string>
+    <string name="formulas_header_subtitle">26種以上の本格パン・ピザ・サワードウ・ライ麦パンをオフライン収録</string>
+    <string name="formulas_empty_title">「%1$s」に一致するレシピはありません</string>
+    <string name="formulas_empty_subtitle">検索語をクリアするかカテゴリを変更してください。</string>
+    <string name="formulas_search_placeholder">ブール、チャバタ、ピザ、ライ麦を検索...</string>
+    <string name="filter_all">すべて</string>
+    <string name="badge_hydration_pct">加水 %1$d%%</string>
+    <string name="badge_active">選択中</string>
+    <string name="cd_toggle_favorite">%1$sのお気に入り切替</string>
+    <string name="cd_delete_custom_formula">カスタムレシピを削除</string>
+
+    <!-- Bake Tools Screen -->
+    <string name="ddt_result_header">必要な仕込水温（%1$d係数法）</string>
+    <string name="ddt_inputs_title">室温・材料温度の設定</string>
+    <string name="ddt_inputs_subtitle">室温・粉温・元種温度・ミキサー摩擦熱を調整</string>
+    <string name="label_desired_dough_temp">目標捏上温度 (DDT)</string>
+    <string name="label_ambient_room_temp">室温</string>
+    <string name="label_flour_temperature">粉温</string>
+    <string name="label_include_levain_starter">ルヴァン／元種を含める</string>
+    <string name="label_starter_levain_temp">元種・ルヴァン温度</string>
+    <string name="label_mixer_friction_factor">摩擦係数 (%1$s)</string>
+    <string name="fold_timer_empty_title">一次発酵＆パンチタイマー</string>
+    <string name="fold_timer_empty_subtitle">進行中の焼成はありません。現在のレシピから開始: %1$s</string>
+    <string name="action_start_formula">%1$s を開始</string>
+    <string name="fold_timer_bake_complete">焼成完了！</string>
+    <string name="action_finish_clear_bake">完了してリセット</string>
+    <string name="action_mark_fold_done">パンチ完了</string>
+    <string name="action_snooze_15m">+15分</string>
+    <string name="action_resume">再開</string>
+    <string name="action_pause">一時停止</string>
+    <string name="action_end_bake">終了</string>
+    <string name="stage_rail_title">発酵ステージ一覧</string>
+    <string name="duration_minutes_short">%1$d分</string>
+    <string name="duration_hours_short">%1$d時間</string>
+    <string name="reverse_pro_title">逆算焼成プランナー＆発酵予測</string>
+    <string name="reverse_pro_summary">焼き上がり希望時刻（例: 8:00 AM）を指定すると、元種掛け継ぎ・オートリーズ・パンチ・冷蔵発酵を逆算します。</string>
+    <string name="reverse_planner_title">逆算焼成プランナー</string>
+    <string name="reverse_planner_subtitle">総所要時間: %1$sh · 推定一次発酵: %2$sh</string>
+    <string name="label_target_oven_out_hour">焼き上がり目標時刻</string>
+    <string name="label_kitchen_ambient_temp">キッチンの室温</string>
+    <string name="label_cold_retard_fridge">冷蔵オーバーナイト</string>
+    <string name="reverse_rate_line">発酵速度: %1$sx · %2$s</string>
+    <string name="reverse_timeline_title">逆算タイムライン</string>
+    <string name="starter_tracker_title">元種リフレッシュ記録</string>
+    <string name="starter_tracker_subtitle">1:1:1〜1:5:5の継ぎ比率とピーク予測時間を記録</string>
+    <string name="starter_peak_note">ピーク予測 ~%1$sh</string>
+    <string name="action_log_starter_feed">%1$s 掛け継ぎを記録 (25g : %2$dg : %3$dg)</string>
+    <string name="starter_log_row">%1$s · %2$dg / %3$dg · %4$s</string>
+
+    <!-- Journal & AI Crumb Lab Screen -->
+    <string name="journal_pro_title">焼成日誌・レシピ比較＆AI診断</string>
+    <string name="journal_pro_summary">内相の評価・温湿度を記録し、レシピ比較やAIクラム診断（%1$s）を活用できます。</string>
+    <string name="journal_header_title">クラム＆焼成日誌</string>
+    <string name="journal_header_subtitle">気泡の入り方・クラスト・室温と湿度を記録</string>
+    <string name="action_log_bake_for">%1$s の焼成を記録</string>
+    <string name="journal_empty_title">焼成日誌の準備ができました</string>
+    <string name="journal_empty_subtitle">上から最初の焼成を記録すると、加水率や温湿度の履歴を作成できます。</string>
+    <string name="journal_meta_format">加水%1$s%% · %2$dg · %3$s · 湿度%4$d%%</string>
+    <string name="cd_delete_journal_entry">記録を削除</string>
+    <string name="journal_crust_prefix">クラスト: %1$s</string>
+    <string name="journal_crumb_prefix">クラム: %1$s</string>
+    <string name="journal_photo_ref_prefix">写真メモ: %1$s</string>
+    <string name="compare_title">レシピ並列比較</string>
+    <string name="compare_subtitle">2つのレシピの加水率・発酵時間・焼成温度を比較</string>
+    <string name="compare_chip_a">A: %1$s</string>
+    <string name="compare_chip_b">B: %1$s</string>
+    <string name="compare_metric_hydration">加水率</string>
+    <string name="compare_metric_salt">塩分</string>
+    <string name="compare_metric_bulk_time">一次発酵</string>
+    <string name="compare_metric_cold_retard">冷蔵発酵</string>
+    <string name="compare_metric_bake_temp">焼成温度</string>
+    <string name="ai_lab_title">AIサワードウ＆内相診断</string>
+    <string name="ai_lab_subtitle">エンジン: %1$s</string>
+    <string name="ai_symptom_label">確認された症状</string>
+    <string name="ai_actual_bulk_label">実際の一次発酵時間</string>
+    <string name="ai_actual_bulk_value">%1$s 時間</string>
+    <string name="ai_notes_label">補足メモ（クープ・銘柄・オーブンなど）</string>
+    <string name="action_diagnose_formula">%1$s を診断</string>
+    <string name="ai_report_badge">%1$s · %2$s</string>
+    <string name="ai_immediate_fixes">今すぐできる対策</string>
+    <string name="ai_next_bake_adjustments">次回の調整ポイント</string>
+    <string name="ai_bullet_item">• %1$s</string>
+    <string name="dialog_journal_title">焼成と内相を記録</string>
+    <string name="dialog_journal_rating">内相の評価</string>
+    <string name="dialog_journal_rating_value">%1$d / 5</string>
+    <string name="dialog_journal_humidity">キッチンの湿度</string>
+    <string name="dialog_journal_humidity_value">%1$d%%</string>
+    <string name="dialog_journal_crust_label">クラスト・エッジのメモ</string>
+    <string name="dialog_journal_crumb_label">内相・風味のメモ</string>
+    <string name="dialog_journal_photo_label">写真タグ / ファイル参照（任意）</string>
+    <string name="action_save_entry">記録を保存</string>
+
+    <!-- Settings Screen & Dialogs -->
+    <string name="settings_foss_title" formatted="false">100% オフライン製パンベンチ</string>
+    <string name="settings_foss_subtitle">FOSS版はトラッカーなしで全レシピと日誌を端末内に安全保存します。</string>
+    <string name="action_export_backup">バックアップ書き出し</string>
+    <string name="action_import_backup">バックアップ読み込み</string>
+    <string name="settings_account_title">アカウント＆クラウド同期</string>
+    <string name="settings_account_subtitle">カスタムレシピ・元種記録・日誌の任意バックアップ</string>
+    <string name="settings_account_offline_note">クラムレシオはアカウントなしでオフライン動作します。複数端末で同期したい場合のみサインインしてください。</string>
+    <string name="action_sign_in_create">サインイン / アカウント作成</string>
+    <string name="settings_account_identity_sub">%1$s · %2$s</string>
+    <string name="settings_sync_synced_at">同期済み %1$s</string>
+    <string name="settings_sync_not_yet">未同期</string>
+    <string name="settings_sync_banner">%1$s · %2$s</string>
+    <string name="action_sync_now">今すぐ同期</string>
+    <string name="action_log_out">ログアウト</string>
+    <string name="action_delete_account">アカウント削除</string>
+    <string name="settings_plan_pro_title">クラムレシオ Pro</string>
+    <string name="settings_plan_free_title">クラムレシオ 無料版</string>
+    <string name="settings_plan_pro_subtitle">逆算プランナー・焼成日誌・印刷用カード・AI診断が有効です。</string>
+    <string name="settings_plan_free_subtitle">逆算スケジュール・日誌・印刷用レシピカード向けのProプランを比較。</string>
+    <string name="action_manage_plan_benefits">プランと特典を管理</string>
+    <string name="action_view_pro_benefits">Proプランと特典を見る</string>
+    <string name="settings_data_title">データ・書き出し＆プライバシー</string>
+    <string name="settings_data_subtitle">ポータブルJSONパック・印刷用レシピカード・法的情報</string>
+    <string name="action_export_json">JSONパック書き出し</string>
+    <string name="action_import_json">JSON読み込み</string>
+    <string name="action_export_pdf">PDFカード出力</string>
+    <string name="action_export_png">PNGカード出力</string>
+    <string name="action_pdf_png_pro">PDF / PNGカード (Pro)</string>
+    <string name="action_clear_export_cache">キャッシュ消去</string>
+    <string name="action_privacy_policy">プライバシーポリシー</string>
+    <string name="action_terms_of_service">利用規約</string>
+    <string name="settings_prefs_title">作業台の設定</string>
+    <string name="pref_use_celsius_title">摂氏 (°C) を使用</string>
+    <string name="pref_use_celsius_subtitle">オフにするとDDTと発酵で華氏 (°F) を使用します</string>
+    <string name="pref_notifications_title">ローカルパンチ通知</string>
+    <string name="pref_notifications_subtitle">焼成中に「パンチ完了」「+15分」ボタンを通知に表示</string>
+    <string name="pref_haptics_title">触覚フィードバック</string>
+    <string name="pref_haptics_subtitle">加水ステップやパンチ完了時の繊細な振動</string>
+    <string name="pref_dynamic_color_title">Material You ダイナミックカラー</string>
+    <string name="pref_dynamic_color_subtitle">小麦と焼き色の独自パレットを保つため初期設定はオフです</string>
+    <string name="pref_theme_mode_label">テーマモード</string>
+    <string name="settings_language_title">言語</string>
+    <string name="settings_language_change">変更</string>
+    <string name="settings_language_dialog_title">アプリの言語</string>
+    <string name="language_system_default">システムのデフォルト</string>
+    <string name="settings_about_title">クラムレシオについて</string>
+    <string name="settings_version_format">バージョン %1$s (%2$d) · %3$s</string>
+    <string name="action_rate_app">アプリを評価</string>
+    <string name="action_share">共有</string>
+    <string name="action_feedback">フィードバック</string>
+    <string name="action_oss_licenses">オープンソースライセンス</string>
+    <string name="settings_dev_title">開発者 / プレビュー</string>
+    <string name="settings_dev_subtitle">無料版とPro機能をローカルで試用</string>
+    <string name="cd_collapse">折りたたむ</string>
+    <string name="cd_expand">展開</string>
+    <string name="settings_tier_pro">現在のプラン: PRO プレビュー</string>
+    <string name="settings_tier_free">現在のプラン: FREE</string>
+    <string name="settings_dev_channel_ai">配布元: %1$s · AI: %2$s</string>
+    <string name="share_subject" formatted="false">クラムレシオ — オフライン サワードウ＆ベーカーズ%計算</string>
+    <string name="share_body" formatted="false">クラムレシオで安定したパン作りを（ベーカーズ%、DDT仕込水温、パンチタイマー）: https://github.com/maansinghsidhu/crumb-ratio</string>
+    <string name="share_chooser_title">クラムレシオを共有</string>
+    <string name="feedback_subject">CrumbRatio v%1$s フィードバック</string>
+    <string name="feedback_chooser_title">フィードバックを送信</string>
+    <string name="dialog_logout_title">クラウド同期からログアウトしますか？</string>
+    <string name="dialog_logout_body">レシピ、元種記録、焼成日誌は端末内に安全に残ります。再サインインまでクラウド同期が一時停止します。</string>
+    <string name="dialog_delete_step1_title">クラウドアカウントを削除しますか？</string>
+    <string name="dialog_delete_step1_body">クラムレシオのクラウドアカウントと同期済みバックアップ・設定を完全に削除します。</string>
+    <string name="dialog_delete_step1_preserve">端末内のローカルレシピと焼成日誌はそのまま残ります。</string>
+    <string name="action_keep_account">アカウントを残す</string>
+    <string name="dialog_delete_step2_title">最終確認</string>
+    <string name="dialog_delete_step2_body">クラウド認証情報と同期された全レシピ・設定・日誌バックアップが完全に消去されます。</string>
+    <string name="dialog_delete_step2_ack">このクラウド削除は取り消せないことを理解しました。</string>
+    <string name="action_delete_permanently">完全に削除</string>
+    <string name="dialog_clear_cache_title">書き出しキャッシュを消去しますか？</string>
+    <string name="dialog_clear_cache_body">アプリキャッシュ内の一時PDF・PNG・JSONファイルを削除します。保存済みのレシピと日誌には影響しません。</string>
+    <string name="action_clear_cache">キャッシュ消去</string>
+    <string name="dialog_import_json_title">レシピパックJSONを読み込む</string>
+    <string name="dialog_import_json_label">CrumbRatio JSONパックを貼り付け</string>
+
+    <!-- Legal Dialog -->
+    <string name="legal_privacy_title">プライバシーポリシー</string>
+    <string name="legal_terms_title">利用規約</string>
+    <string name="legal_licenses_title">オープンソースライセンス</string>
+    <string name="legal_privacy_p1">クラムレシオはオフライン優先で設計されています。配合データ、DDT計算、タイマー、焼成日誌は端末内のAndroid Roomデータベースに保存されます。</string>
+    <string name="legal_privacy_foss">FOSS版保証：このビルドには解析ツール、広告SDK、Google Play開発者サービスは含まれず、バックグラウンド通信も行いません。</string>
+    <string name="legal_privacy_play_sync">任意クラウド同期（Google Play版）：サインインは完全任意です。Googleまたはメールでサインインした場合のみ、アカウントIDと同期データが専用の隔離データベースに保存されます。</string>
+    <string name="legal_privacy_play_delete">アカウント削除：設定 → アカウント＆クラウド同期 → アカウント削除 からいつでもクラウドデータを完全削除できます。</string>
+    <string name="legal_privacy_no_sell">データ販売なし：レシピや個人情報を第三者のデータブローカーや広告主に販売・提供することは一切ありません。</string>
+    <string name="legal_terms_p1">1. 目的：クラムレシオは製パン計算、加水率、発酵スケジュール、任意のAI診断を情報提供および調理支援として提供します。</string>
+    <string name="legal_terms_p2">2. レシピの権利：作成または書き出したすべてのカスタム配合・メモ・日誌の権利はユーザーに帰属します。</string>
+    <string name="legal_terms_p3">3. プランとプレビュー：配合計算、DDT水温、26種以上の収録レシピ、パンチタイマーは永久無料です。Proで高度な予定表などが使えます。</string>
+    <string name="legal_terms_p4">4. 食品安全：パンの中心温度や調理衛生は常に各自でご確認ください。</string>
+    <string name="license_apache_2">Apache License 2.0</string>
+    <string name="license_sil_ofl">SIL Open Font License 1.1</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_optional_backup">任意バックアップ</string>
+    <string name="cd_continue_offline">オフラインで続ける</string>
+    <string name="auth_hero_create">ベーカーアカウントを作成</string>
+    <string name="auth_hero_signin">製パン台帳をバックアップ</string>
+    <string name="auth_hero_body" formatted="false">クラムレシオは常に100%オフラインで動作します。複数端末でレシピ・元種記録・日誌を共有したい場合のみサインインしてください。</string>
+    <string name="auth_continue_google">Googleで続行</string>
+    <string name="auth_or_with_email">またはメールで</string>
+    <string name="auth_forgot_password">パスワードをお忘れですか？</string>
+    <string name="auth_action_create_account">アカウント作成</string>
+    <string name="auth_action_sign_in_email">メールでサインイン</string>
+    <string name="auth_action_sign_in">サインイン</string>
+    <string name="auth_label_kitchen_name">パン職人 / キッチン名</string>
+    <string name="auth_label_email">メールアドレス</string>
+    <string name="auth_label_password">パスワード（6文字以上）</string>
+    <string name="cd_hide_password">パスワードを隠す</string>
+    <string name="cd_show_password">パスワードを表示</string>
+    <string name="auth_reset_sent_inline">%1$s にリセット手順を送信しました。</string>
+    <string name="auth_continue_without_account">アカウントなしで続行（オフライン）</string>
+    <string name="dialog_reset_password_title">パスワードをリセット</string>
+    <string name="dialog_reset_password_body">再設定リンクを受け取るメールアドレスを入力してください。</string>
+    <string name="action_send_reset_link">リンクを送信</string>
+    <string name="reauth_title">本人確認</string>
+    <string name="reauth_body">クラウドデータとアカウントを完全削除する前に、最近のサインインを確認してください。</string>
+    <string name="reauth_google_delete">Googleで確認して削除</string>
+    <string name="reauth_current_password">現在のパスワード</string>
+    <string name="reauth_verify_delete">確認して削除</string>
+
+    <!-- Subscription Screen -->
+    <string name="cd_back_to_settings">設定に戻る</string>
+    <string name="subscription_title">クラムレシオ プラン</string>
+    <string name="subscription_badge_pro">現在のプラン: PRO</string>
+    <string name="subscription_badge_free">現在のプラン: 無料</string>
+    <string name="subscription_hero_pro">アルチザンProベンチ解放済み</string>
+    <string name="subscription_hero_free">クラムレシオ Proへアップグレード</string>
+    <string name="subscription_hero_foss_body">FOSSビルドではオフラインのローカルProプレビュー機能を利用できます。</string>
+    <string name="subscription_hero_play_body">逆算焼成プランナー、焼成日誌分析、印刷用カード、AI内相診断をアンロック。</string>
+    <string name="subscription_comparison_title">無料版 vs Pro 比較</string>
+    <string name="subscription_comparison_subtitle">充実したオフライン基本ツールと本格的な製パン計画</string>
+    <string name="subscription_col_feature">機能</string>
+    <string name="subscription_col_free">無料</string>
+    <string name="subscription_col_pro">Pro</string>
+    <string name="subscription_status_included">標準搭載</string>
+    <string name="subscription_feat_bakers_pct" formatted="false">ベーカーズ%＆多穀粉ホイール</string>
+    <string name="subscription_feat_scaling">個数・バネトン即時スケーリング</string>
+    <string name="subscription_feat_ddt_catalog">DDT水温＆26種以上のレシピ</string>
+    <string name="subscription_feat_fold_widget">パンチタイマー＆Glanceウィジェット</string>
+    <string name="subscription_feat_reverse">逆算焼成プランナー</string>
+    <string name="subscription_feat_starter">元種リフレッシュ＆発酵速度</string>
+    <string name="subscription_feat_journal">焼成日誌＆レシピ比較</string>
+    <string name="subscription_feat_cards">印刷用 PDF / PNG レシピカード</string>
+    <string name="subscription_feat_ai">AIクラムトラブル診断</string>
+    <string name="subscription_plan_options_title">プラン一覧（プレビュー）</string>
+    <string name="plan_monthly_title">月額</string>
+    <string name="plan_monthly_price">$2.99 / 月</string>
+    <string name="plan_yearly_title">年額</string>
+    <string name="plan_yearly_price">$19.99 / 年</string>
+    <string name="plan_yearly_badge" formatted="false">44% お得</string>
+    <string name="plan_lifetime_title">買い切り</string>
+    <string name="plan_lifetime_price">$39.99 1回</string>
+    <string name="plan_lifetime_badge">永久ライセンス</string>
+    <string name="subscription_cta_switch_free">Pro有効中 · 無料版に戻す</string>
+    <string name="subscription_cta_preview_pro">%1$s Proを無料で試す</string>
+    <string name="action_restore_purchases">購入を復元</string>
+    <string name="action_manage_plan">プランを管理</string>
+
+    <!-- ViewModel & Account Status Messages -->
+    <string name="status_started_bake">%1$s の焼成タイマーを開始しました。</string>
+    <string name="status_extended_fold">パンチタイマーを +15分 延長しました。</string>
+    <string name="status_logged_starter">%1$s の元種リフレッシュを記録しました。</string>
+    <string name="status_saved_formula">「%1$s」をライブラリに保存しました。</string>
+    <string name="status_imported_formulas">%1$d 件のレシピを読み込みました。</string>
+    <string name="status_import_failed">読み込み失敗: %1$s</string>
+    <string name="status_added_journal">焼成日誌に追加しました。</string>
+    <string name="status_pro_restored">クラムレシオ Pro プランを復元しました。</string>
+    <string name="status_no_prior_pro">この端末で過去のPro購入が見つかりませんでした。</string>
+    <string name="status_exported_pdf">印刷用PDFカードを書き出しました。</string>
+    <string name="status_exported_png">印刷用PNGレシピカードを書き出しました。</string>
+    <string name="status_exported_json">JSONレシピパックを書き出しました（%1$d 件）。</string>
+    <string name="status_export_error">書き出しエラー: %1$s</string>
+    <string name="status_switched_tier">プランを %1$s に切り替えました。</string>
+    <string name="status_signed_in_as">%1$s としてサインインしました。</string>
+    <string name="status_welcome_back">おかえりなさい、%1$s さん。</string>
+    <string name="status_account_created">%1$s のアカウントを作成しました。</string>
+    <string name="status_password_reset_sent">%1$s にパスワードリセットリンクを送信しました。</string>
+    <string name="status_cloud_synced">クラウド同期完了（カスタム %1$d 件、日誌 %2$d 件）。</string>
+    <string name="status_cloud_sync_paused">クラウド同期を一時停止中。ローカルデータは安全です。</string>
+    <string name="status_signed_out">ログアウトしました。ローカルのレシピと日誌は端末に保持されます。</string>
+    <string name="status_account_deleted">クラウドアカウントを削除しました。オフラインモードに戻りました。</string>
+    <string name="status_cache_cleared">一時書き出しキャッシュを消去しました（%1$s 解放）。</string>
+    <string name="status_generic_error">リクエストを完了できませんでした。もう一度お試しください。</string>
+</resources>

@@ -45,8 +45,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.crumbratio.R
 import io.appfactory.crumbratio.domain.engine.DdtCalculatorEngine
 import io.appfactory.crumbratio.domain.engine.FermentationScheduleEngine
 import io.appfactory.crumbratio.domain.model.ActiveBakeSession
@@ -88,7 +90,7 @@ fun BakeToolsScreen(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit, m
                     icon = {},
                     modifier = Modifier.testTag(tag),
                 ) {
-                    Text(subTab.label, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(subTab.labelRes), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -123,7 +125,7 @@ private fun DdtResultCard(state: CrumbRatioUiState) {
         }
     HearthCard {
         Text(
-            text = "REQUIRED MIX WATER TEMPERATURE (${state.ddtResult.factorMultiplier}-FACTOR)",
+            text = stringResource(R.string.ddt_result_header, state.ddtResult.factorMultiplier),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 2,
@@ -146,7 +148,7 @@ private fun DdtResultCard(state: CrumbRatioUiState) {
                 shape = RoundedCornerShape(10.dp),
             ) {
                 Text(
-                    text = state.ddtResult.status.label,
+                    text = stringResource(state.ddtResult.status.labelRes),
                     style = MaterialTheme.typography.labelMedium,
                     color = statusColor,
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
@@ -157,7 +159,7 @@ private fun DdtResultCard(state: CrumbRatioUiState) {
         }
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = state.ddtResult.advisory,
+            text = stringResource(state.ddtResult.status.advisoryRes),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -170,12 +172,12 @@ private fun DdtInputsCard(state: CrumbRatioUiState, onAction: (CrumbAction) -> U
     val useC = state.preferences.useCelsius
     HearthCard {
         EditorialSectionHeader(
-            title = "Kitchen & Ingredient Temperatures",
-            subtitle = "Dial in room, flour, starter, and mixer friction factor",
+            title = stringResource(R.string.ddt_inputs_title),
+            subtitle = stringResource(R.string.ddt_inputs_subtitle),
         )
         Spacer(modifier = Modifier.height(10.dp))
         MetricStepperRow(
-            label = "Desired Dough Temp (DDT)",
+            label = stringResource(R.string.label_desired_dough_temp),
             valueText = DdtCalculatorEngine.formatTemp(state.ddtInput.desiredDoughTempC, useC),
             onDecrement = {
                 onAction(
@@ -196,7 +198,7 @@ private fun DdtInputsCard(state: CrumbRatioUiState, onAction: (CrumbAction) -> U
         )
         Spacer(modifier = Modifier.height(6.dp))
         MetricStepperRow(
-            label = "Ambient Room Temp",
+            label = stringResource(R.string.label_ambient_room_temp),
             valueText = DdtCalculatorEngine.formatTemp(state.ddtInput.ambientTempC, useC),
             onDecrement = {
                 onAction(CrumbAction.UpdateDdt { it.copy(ambientTempC = (it.ambientTempC - 1.0).coerceIn(10.0, 38.0)) })
@@ -207,7 +209,7 @@ private fun DdtInputsCard(state: CrumbRatioUiState, onAction: (CrumbAction) -> U
         )
         Spacer(modifier = Modifier.height(6.dp))
         MetricStepperRow(
-            label = "Flour Temperature",
+            label = stringResource(R.string.label_flour_temperature),
             valueText = DdtCalculatorEngine.formatTemp(state.ddtInput.flourTempC, useC),
             onDecrement = {
                 onAction(CrumbAction.UpdateDdt { it.copy(flourTempC = (it.flourTempC - 1.0).coerceIn(10.0, 35.0)) })
@@ -230,7 +232,7 @@ private fun DdtStarterAndFrictionSection(state: CrumbRatioUiState, onAction: (Cr
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Text("Include Levain / Starter", style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(R.string.label_include_levain_starter), style = MaterialTheme.typography.bodyMedium)
         Switch(
             checked = state.ddtInput.includeStarter,
             onCheckedChange = { checked ->
@@ -240,7 +242,7 @@ private fun DdtStarterAndFrictionSection(state: CrumbRatioUiState, onAction: (Cr
     }
     if (state.ddtInput.includeStarter) {
         MetricStepperRow(
-            label = "Starter / Levain Temp",
+            label = stringResource(R.string.label_starter_levain_temp),
             valueText = DdtCalculatorEngine.formatTemp(state.ddtInput.starterTempC, useC),
             onDecrement = {
                 onAction(
@@ -267,7 +269,7 @@ private fun DdtStarterAndFrictionSection(state: CrumbRatioUiState, onAction: (Cr
             "+$deltaF°F"
         }
     Text(
-        text = "Mixer Friction Factor ($frictionLabel)",
+        text = stringResource(R.string.label_mixer_friction_factor, frictionLabel),
         style = MaterialTheme.typography.labelLarge,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -280,7 +282,7 @@ private fun DdtStarterAndFrictionSection(state: CrumbRatioUiState, onAction: (Cr
             FilterChip(
                 selected = state.ddtInput.frictionFactorC == preset.frictionC,
                 onClick = { onAction(CrumbAction.ApplyMixerPreset(preset)) },
-                label = { Text(preset.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                label = { Text(stringResource(preset.labelRes), maxLines = 1, overflow = TextOverflow.Ellipsis) },
             )
         }
     }
@@ -323,8 +325,8 @@ private fun FoldTimerSection(state: CrumbRatioUiState, onAction: (CrumbAction) -
 private fun EmptyFoldTimerCard(formulaName: String, onStart: () -> Unit) {
     HearthCard {
         EditorialSectionHeader(
-            title = "Bulk Fermentation & Fold Timer",
-            subtitle = "No active bake running. Launch from your current formula: $formulaName.",
+            title = stringResource(R.string.fold_timer_empty_title),
+            subtitle = stringResource(R.string.fold_timer_empty_subtitle, formulaName),
         )
         Spacer(modifier = Modifier.height(14.dp))
         Button(
@@ -332,7 +334,11 @@ private fun EmptyFoldTimerCard(formulaName: String, onStart: () -> Unit) {
             modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp).testTag("start_fold_timer_btn"),
         ) {
             Icon(Icons.Rounded.PlayArrow, contentDescription = null)
-            Text(" Start $formulaName", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                " " + stringResource(R.string.action_start_formula, formulaName),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }
@@ -358,7 +364,7 @@ private fun ActiveFoldTimerCard(session: ActiveBakeSession, nowMs: Long, onActio
         )
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            text = activeStage?.title ?: "Bake Complete!",
+            text = activeStage?.title ?: stringResource(R.string.fold_timer_bake_complete),
             style = MaterialTheme.typography.headlineSmall,
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 2,
@@ -388,7 +394,7 @@ private fun ActiveFoldTimerCard(session: ActiveBakeSession, nowMs: Long, onActio
                 onClick = { onAction(CrumbAction.ClearActiveBake) },
                 modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp),
             ) {
-                Text("Finish & Clear Active Bake")
+                Text(stringResource(R.string.action_finish_clear_bake))
             }
         }
     }
@@ -411,13 +417,13 @@ private fun ActiveFoldActionButtons(isPaused: Boolean, onAction: (CrumbAction) -
             },
             modifier = Modifier.weight(1f).sizeIn(minHeight = 48.dp).testTag("mark_fold_done_btn"),
         ) {
-            Text("Mark Fold Done", maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(R.string.action_mark_fold_done), maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         OutlinedButton(
             onClick = { onAction(CrumbAction.SnoozeFold15Min) },
             modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("snooze_15_min_btn"),
         ) {
-            Text("+15m", maxLines = 1)
+            Text(stringResource(R.string.action_snooze_15m), maxLines = 1)
         }
     }
     Spacer(modifier = Modifier.height(6.dp))
@@ -431,13 +437,22 @@ private fun ActiveFoldActionButtons(isPaused: Boolean, onAction: (CrumbAction) -
         ) {
             val icon = if (isPaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause
             Icon(imageVector = icon, contentDescription = null)
-            Text(if (isPaused) " Resume" else " Pause", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                " " + stringResource(if (isPaused) R.string.action_resume else R.string.action_pause),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
         TextButton(
             onClick = { onAction(CrumbAction.ClearActiveBake) },
             modifier = Modifier.sizeIn(minHeight = 48.dp),
         ) {
-            Text("End Bake", color = MaterialTheme.colorScheme.error, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                stringResource(R.string.action_end_bake),
+                color = MaterialTheme.colorScheme.error,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }
@@ -445,7 +460,7 @@ private fun ActiveFoldActionButtons(isPaused: Boolean, onAction: (CrumbAction) -
 @Composable
 private fun StageRailCard(stages: List<BakeStage>) {
     HearthCard {
-        EditorialSectionHeader(title = "Fermentation Stage Rail")
+        EditorialSectionHeader(title = stringResource(R.string.stage_rail_title))
         Spacer(modifier = Modifier.height(8.dp))
         stages.forEach { stage ->
             Row(
@@ -484,7 +499,7 @@ private fun StageRailCard(stages: List<BakeStage>) {
                     )
                 }
                 Text(
-                    text = "${stage.durationMinutes}m",
+                    text = stringResource(R.string.duration_minutes_short, stage.durationMinutes),
                     style = MonoMetricStyle,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -504,10 +519,8 @@ private fun ReverseScheduleSection(state: CrumbRatioUiState, onAction: (CrumbAct
         if (!state.isPro) {
             item(key = "pro_gate") {
                 ProPreviewGateCard(
-                    featureTitle = "Reverse-Time Bake Planner & Fermentation Kinetics",
-                    featureSummary =
-                    "Pick when you want warm bread out of the oven (e.g. 8:00 AM) to auto-compute " +
-                        "starter feed, autolyse, folds, cold retard, and fermentation rate.",
+                    featureTitle = stringResource(R.string.reverse_pro_title),
+                    featureSummary = stringResource(R.string.reverse_pro_summary),
                     onUnlockProPreview = { onAction(CrumbAction.SetPreviewTier(AppTier.PRO)) },
                 )
             }
@@ -527,12 +540,12 @@ private fun ReverseInputsCard(state: CrumbRatioUiState, onAction: (CrumbAction) 
 
     HearthCard {
         EditorialSectionHeader(
-            title = "Reverse-Time Bake Planner",
-            subtitle = "Total lead: ${lead}h · Est. bulk: ${bulkH}h",
+            title = stringResource(R.string.reverse_planner_title),
+            subtitle = stringResource(R.string.reverse_planner_subtitle, lead.toString(), bulkH.toString()),
         )
         Spacer(modifier = Modifier.height(10.dp))
         MetricStepperRow(
-            label = "Target Oven-Out Hour",
+            label = stringResource(R.string.label_target_oven_out_hour),
             valueText = outLabel,
             onDecrement = {
                 onAction(CrumbAction.UpdateReverseSchedule { it.copy(ovenOutHour = (it.ovenOutHour + 23) % 24) })
@@ -545,7 +558,7 @@ private fun ReverseInputsCard(state: CrumbRatioUiState, onAction: (CrumbAction) 
         )
         Spacer(modifier = Modifier.height(6.dp))
         MetricStepperRow(
-            label = "Kitchen Ambient Temp",
+            label = stringResource(R.string.label_kitchen_ambient_temp),
             valueText = DdtCalculatorEngine.formatTemp(state.reverseInput.ambientTempC, state.preferences.useCelsius),
             onDecrement = {
                 onAction(
@@ -564,8 +577,8 @@ private fun ReverseInputsCard(state: CrumbRatioUiState, onAction: (CrumbAction) 
         )
         Spacer(modifier = Modifier.height(6.dp))
         MetricStepperRow(
-            label = "Cold Retard (Fridge)",
-            valueText = "${state.reverseInput.coldRetardHours}h",
+            label = stringResource(R.string.label_cold_retard_fridge),
+            valueText = stringResource(R.string.duration_hours_short, state.reverseInput.coldRetardHours),
             onDecrement = {
                 onAction(
                     CrumbAction.UpdateReverseSchedule {
@@ -583,7 +596,12 @@ private fun ReverseInputsCard(state: CrumbRatioUiState, onAction: (CrumbAction) 
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = "Rate: ${state.fermentationEstimate.rateMultiplier}x · ${state.fermentationEstimate.guidance}",
+            text =
+            stringResource(
+                R.string.reverse_rate_line,
+                state.fermentationEstimate.rateMultiplier.toString(),
+                state.fermentationEstimate.guidance,
+            ),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.tertiary,
         )
@@ -593,7 +611,7 @@ private fun ReverseInputsCard(state: CrumbRatioUiState, onAction: (CrumbAction) 
 @Composable
 private fun ReverseTimelineCard(state: CrumbRatioUiState) {
     HearthCard {
-        EditorialSectionHeader(title = "Computed Bake Timeline")
+        EditorialSectionHeader(title = stringResource(R.string.reverse_timeline_title))
         Spacer(modifier = Modifier.height(8.dp))
         state.reversePlan.steps.forEach { step ->
             Row(
@@ -634,11 +652,16 @@ private fun StarterTrackerCard(state: CrumbRatioUiState, onAction: (CrumbAction)
     val selectedFeedRatio = state.reverseInput.starterRatio
     val flourG = 25 * selectedFeedRatio.flourParts
     val waterG = 25 * selectedFeedRatio.waterParts
+    val peakNote =
+        stringResource(
+            R.string.starter_peak_note,
+            state.fermentationEstimate.estimatedStarterPeakHours.toString(),
+        )
 
     HearthCard {
         EditorialSectionHeader(
-            title = "Starter Feeding Ratio Tracker",
-            subtitle = "Log 1:1:1 to 1:5:5 refreshments & estimated peak time",
+            title = stringResource(R.string.starter_tracker_title),
+            subtitle = stringResource(R.string.starter_tracker_subtitle),
         )
         Spacer(modifier = Modifier.height(8.dp))
         FlowRow(
@@ -663,14 +686,14 @@ private fun StarterTrackerCard(state: CrumbRatioUiState, onAction: (CrumbAction)
                         ratio = selectedFeedRatio,
                         starterG = 25.0,
                         ambientTempC = state.reverseInput.ambientTempC,
-                        notes = "Peak est ~${state.fermentationEstimate.estimatedStarterPeakHours}h",
+                        notes = peakNote,
                     ),
                 )
             },
             modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp).testTag("log_starter_feed_btn"),
         ) {
             Text(
-                text = "Log ${selectedFeedRatio.label} Feed (25g : ${flourG}g : ${waterG}g)",
+                text = stringResource(R.string.action_log_starter_feed, selectedFeedRatio.label, flourG, waterG),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -679,7 +702,14 @@ private fun StarterTrackerCard(state: CrumbRatioUiState, onAction: (CrumbAction)
             Spacer(modifier = Modifier.height(8.dp))
             state.starterFeedLogs.take(4).forEach { log ->
                 Text(
-                    text = "${log.ratio.label} · ${log.starterG.toInt()}g / ${log.flourG.toInt()}g · ${log.notes}",
+                    text =
+                    stringResource(
+                        R.string.starter_log_row,
+                        log.ratio.label,
+                        log.starterG.toInt(),
+                        log.flourG.toInt(),
+                        log.notes,
+                    ),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,

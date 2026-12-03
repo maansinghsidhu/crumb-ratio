@@ -24,6 +24,7 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import io.appfactory.crumbratio.MainActivity
+import io.appfactory.crumbratio.R
 import io.appfactory.crumbratio.data.local.CrumbRatioDatabase
 import io.appfactory.crumbratio.data.local.toDomain
 import kotlinx.coroutines.Dispatchers
@@ -31,6 +32,7 @@ import kotlinx.coroutines.withContext
 import kotlin.math.max
 
 data class ActiveBakeWidgetSnapshot(
+    val headerTitle: String,
     val formulaName: String,
     val stageTitle: String,
     val remainingText: String,
@@ -40,7 +42,8 @@ data class ActiveBakeWidgetSnapshot(
 
 class ActiveBakeGlanceWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val snapshot = loadSnapshot(context)
+        val localizedContext = AppLocaleManager.wrapContext(context)
+        val snapshot = loadSnapshot(localizedContext)
         provideContent {
             GlanceTheme {
                 ActiveBakeWidgetContent(snapshot = snapshot)
@@ -58,12 +61,15 @@ class ActiveBakeGlanceWidget : GlanceAppWidget() {
                     ?.toDomain()
             }.getOrNull()
 
+        val headerTitle = context.getString(R.string.widget_title_active_bake)
+
         if (session == null) {
             return@withContext ActiveBakeWidgetSnapshot(
-                formulaName = "CrumbRatio",
-                stageTitle = "No active bake",
-                remainingText = "Tap to start a formula & fold timer",
-                progressLabel = "0 / 0 stages",
+                headerTitle = headerTitle,
+                formulaName = context.getString(R.string.app_name),
+                stageTitle = context.getString(R.string.widget_no_active_bake),
+                remainingText = context.getString(R.string.widget_tap_to_start),
+                progressLabel = context.getString(R.string.widget_zero_stages),
                 hasActiveBake = false,
             )
         }
@@ -77,15 +83,16 @@ class ActiveBakeGlanceWidget : GlanceAppWidget() {
             }
         val remainingText =
             when {
-                stage == null -> "All fermentation stages complete"
-                session.isPaused -> "Paused · ${remainingMin}m left"
-                remainingMin == 0 -> "Due now · Tap to mark fold done"
-                else -> "Next fold in ${remainingMin}m"
+                stage == null -> context.getString(R.string.widget_all_stages_complete)
+                session.isPaused -> context.getString(R.string.widget_paused_min_left, remainingMin)
+                remainingMin == 0 -> context.getString(R.string.widget_due_now)
+                else -> context.getString(R.string.widget_next_fold_min, remainingMin)
             }
 
         ActiveBakeWidgetSnapshot(
+            headerTitle = headerTitle,
             formulaName = session.formulaName,
-            stageTitle = stage?.title ?: "Bake Complete",
+            stageTitle = stage?.title ?: context.getString(R.string.widget_bake_complete),
             remainingText = remainingText,
             progressLabel = "${session.currentStageIndex.coerceAtMost(session.stages.size)}/${session.stages.size}",
             hasActiveBake = true,
@@ -105,7 +112,7 @@ private fun ActiveBakeWidgetContent(snapshot: ActiveBakeWidgetSnapshot) {
     ) {
         Row(modifier = GlanceModifier.fillMaxWidth()) {
             Text(
-                text = "CrumbRatio · Active Bake",
+                text = snapshot.headerTitle,
                 style =
                 TextStyle(
                     color = GlanceTheme.colors.primary,

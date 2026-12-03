@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CrumbRatio</string>
+
+    <!-- App Shortcuts & Widget -->
+    <string name="shortcut_quick_scale_short">Hızlı Ölçekle</string>
+    <string name="shortcut_quick_scale_long">Hamur Formülünü Hızlı Ölçekle</string>
+    <string name="shortcut_ddt_short">DDT Su Sıcaklığı</string>
+    <string name="shortcut_ddt_long">Hedef Hamur Sıcaklığı (DDT) Su Hesaplayıcı</string>
+    <string name="shortcut_start_bake_short">Pişirmeyi Başlat</string>
+    <string name="shortcut_start_bake_long">Katlama ve Fermantasyon Zamanlayıcısını Aç</string>
+    <string name="widget_active_bake_description">Aktif Pişirme Aşaması ve Sonraki Katlama</string>
+    <string name="widget_title_active_bake">CrumbRatio · Aktif Pişirme</string>
+    <string name="widget_no_active_bake">Aktif pişirme yok</string>
+    <string name="widget_tap_to_start">Formül ve zamanlayıcı başlatmak için dokunun</string>
+    <string name="widget_zero_stages">0 / 0 aşama</string>
+    <string name="widget_all_stages_complete">Tüm fermantasyon aşamaları tamamlandı</string>
+    <string name="widget_paused_min_left">Duraklatıldı · %1$ddk kaldı</string>
+    <string name="widget_due_now">Süre doldu · Katlamayı tamamlamak için dokunun</string>
+    <string name="widget_next_fold_min">Sonraki katlama %1$ddk içinde</string>
+    <string name="widget_bake_complete">Pişirme Tamamlandı</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">Fermantasyon ve Katlama Zamanlayıcı</string>
+    <string name="notif_channel_description">Katlama aralıkları ve ana fermantasyon aşamaları için çevrimdışı hatırlatıcılar.</string>
+    <string name="notif_bake_complete_title">Pişirme Tamamlandı</string>
+    <string name="notif_stage_body">%1$s · %2$s (%3$d dk)</string>
+    <string name="notif_done_body">%1$s — Tüm fermantasyon aşamaları tamamlandı!</string>
+    <string name="notif_action_mark_fold_done">Katlama Tamam</string>
+    <string name="notif_action_snooze_15_min">+15 dk</string>
+
+    <!-- Bottom Navigation & Sub-tabs -->
+    <string name="nav_scale">Ölçekle</string>
+    <string name="nav_formulas">Formüller</string>
+    <string name="nav_bake">Pişirme</string>
+    <string name="nav_journal">Günlük</string>
+    <string name="nav_settings">Ayarlar</string>
+    <string name="bake_subtab_ddt">DDT Sıcaklık</string>
+    <string name="bake_subtab_timer">Katlama</string>
+    <string name="bake_subtab_reverse">Ters Plan</string>
+    <string name="journal_subtab_log">Günlük</string>
+    <string name="journal_subtab_ai">AI İç Analiz</string>
+
+    <!-- Domain Enums -->
+    <string name="flour_type_bread">Ekmeklik Un</string>
+    <string name="flour_type_all_purpose">Çok Amaçlı Un</string>
+    <string name="flour_type_whole_wheat">Tam Buğday</string>
+    <string name="flour_type_rye">Koyu Çavdar</string>
+    <string name="flour_type_spelt_einkorn">Kavılca / Siyez</string>
+    <string name="flour_type_tipo_00">Tipo 00</string>
+    <string name="flour_type_semolina">İrmik Unu (Semolina)</string>
+
+    <string name="preferment_none_full">Doğrudan Hamur (Ön Mayasız)</string>
+    <string name="preferment_levain_full">Ekşi Maya (Levain)</string>
+    <string name="preferment_poolish_full">Poolish</string>
+    <string name="preferment_biga_full">Biga</string>
+    <string name="preferment_chip_none">Yok</string>
+    <string name="preferment_chip_levain">Levain</string>
+    <string name="preferment_chip_poolish">Poolish</string>
+    <string name="preferment_chip_biga">Biga</string>
+
+    <string name="category_sourdough">Ekşi Maya</string>
+    <string name="category_rustic">Rustik</string>
+    <string name="category_pizza">Pizza</string>
+    <string name="category_enriched">Zenginleştirilmiş</string>
+    <string name="category_flatbread">Yassı Ekmek</string>
+    <string name="category_rye_grain">Çavdar &amp; Tahıl</string>
+
+    <string name="scaling_mode_total_weight">Toplam Ağırlık</string>
+    <string name="scaling_mode_loaf_count">Somun Sayısı</string>
+    <string name="scaling_mode_pan_banneton">Kalıp / Sepet</string>
+
+    <string name="pan_banneton_9_round">9\" Yuvarlak Sepet</string>
+    <string name="pan_banneton_10_oval">10\" Oval Sepet</string>
+    <string name="pan_loaf_tin_9x5">9x5\" Tost Kalıbı</string>
+    <string name="pan_focaccia_13x9">13x9\" Focaccia Tepsisi</string>
+    <string name="pan_pizza_12_neapolitan">12\" Napoli Hamuru</string>
+    <string name="pan_pizza_detroit_10x14">10x14\" Detroit Tepsi</string>
+
+    <string name="mixer_hand_mix">Elle Yoğurma / Rubaud</string>
+    <string name="mixer_spiral">Spiral Mikser</string>
+    <string name="mixer_stand">Stand Mikser (Kanca)</string>
+    <string name="mixer_intensive">Yoğun Yüksek Hız</string>
+
+    <string name="water_status_ice">Buzlu Su Kullan</string>
+    <string name="water_status_chilled">Buzdolabı Soğuk Su</string>
+    <string name="water_status_cool">Serin Musluk Suyu</string>
+    <string name="water_status_room">Oda Sıcaklığında Su</string>
+    <string name="water_status_warm">Ilık Su</string>
+    <string name="water_status_hot">Çok Sıcak — DDT Düşürün</string>
+
+    <string name="water_advisory_ice" formatted="false">Hamurun fazla ısınmasını önlemek için suyun %20-35\'ini kırılmış buzla değiştirin.</string>
+    <string name="water_advisory_chilled">Ana fermantasyonu kontrol altında tutmak için soğutulmuş su kullanın.</string>
+    <string name="water_advisory_cool">Serin musluk suyu gluteni yormadan hedef DDT değerine ulaşır.</string>
+    <string name="water_advisory_room">Yabani mayanın dengeli çalışması için ideal oda sıcaklığı aralığı.</string>
+    <string name="water_advisory_warm">Ilık su soğuk unu dengeler; anlık okuyan termometreyle kontrol edin.</string>
+    <string name="water_advisory_hot">42°C üzerindeki su mayaya zarar verebilir; unu veya kaseyi ılıtın.</string>
+
+    <string name="symptom_gummy_crumb">Hamurumsu / Islak İç Doku</string>
+    <string name="symptom_dense_flat">Sıkı ve Yassı Somun</string>
+    <string name="symptom_fools_crumb">Sahte Gözenek (Büyük Tüneller + Sıkı Taban)</string>
+    <string name="symptom_overproofed_collapse">Aşırı Mayalanmış / Çökmüş</string>
+    <string name="symptom_no_oven_spring">Zayıf Fırın Kabarması / Kulaksız</string>
+    <string name="symptom_too_sour">Aşırı Ekşi / Asetik</string>
+    <string name="symptom_sticky_unmanageable">Şekil Vermek İçin Çok Yapışkan</string>
+
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">E-posta ve Şifre</string>
+    <string name="auth_provider_local_preview">Yerel Önizleme</string>
+    <string name="auth_provider_foss_local">Çevrimdışı Cihaz</string>
+
+    <string name="sync_status_idle">Hazır</string>
+    <string name="sync_status_syncing">Eşitleniyor...</string>
+    <string name="sync_status_synced">Eşitlendi</string>
+    <string name="sync_status_error">Eşitleme Duraklatıldı</string>
+
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
+
+    <!-- Common Actions & Components -->
+    <string name="action_cancel">İptal</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_continue">Devam Et</string>
+    <string name="action_import">İçe Aktar</string>
+    <string name="cd_decrease_metric">%1$s azalt</string>
+    <string name="cd_increase_metric">%1$s artır</string>
+    <string name="ledger_grams_format">%1$sg</string>
+    <string name="ledger_percent_format">%%%1$s</string>
+    <string name="badge_pro_preview">PRO ÖNİZLEME</string>
+    <string name="cta_try_pro_preview">Pro Özellikleri Dene (Önizleme)</string>
+
+    <!-- Hydration Wheel -->
+    <string name="cd_hydration_wheel">%2$d un arasında %%%1$s hidrasyon çarkı</string>
+    <string name="wheel_true_hydration">GERÇEK HİDRASYON</string>
+    <string name="wheel_grams_total">Toplam %1$s g</string>
+    <string name="unit_grams_value">%1$d g</string>
+    <string name="unit_grams_compact">%1$dg</string>
+
+    <!-- Scale Formula Screen -->
+    <string name="onboarding_title">Çevrimdışı Fırıncı Tezgahı</string>
+    <string name="onboarding_subtitle">Unları görmek için çarka dokunun, ağırlığa veya sepete göre ölçekleyin ve katlama zamanlayıcısını başlatın.</string>
+    <string name="cd_dismiss_welcome_tip">Karşılama ipucunu kapat</string>
+    <string name="cd_save_custom_formula">Özel formülü kaydet</string>
+    <string name="stat_total_flour">Toplam Un</string>
+    <string name="stat_total_water">Toplam Su</string>
+    <string name="stat_per_loaf">Somun Başına</string>
+    <string name="cta_start_bake_timer">Pişirme &amp; Katlama Zamanlayıcısını Başlat</string>
+    <string name="scale_section_title">Anında Hamur Ölçekleme</string>
+    <string name="scale_section_subtitle">Toplam ağırlık, somun sayısı veya kalıp/sepet boyutuna göre ölçekleyin</string>
+    <string name="label_target_total_dough">Hedef Toplam Hamur</string>
+    <string name="label_loaf_ball_count">Somun / Beze Sayısı</string>
+    <string name="label_weight_per_loaf">Somun Başına Ağırlık</string>
+    <string name="label_number_of_pans">Kalıp Sayısı</string>
+    <string name="pan_preset_chip_format">%1$s (%2$dg)</string>
+    <string name="hydration_section_title">Hidrasyon, Levain ve Un Karışımı</string>
+    <string name="hydration_section_subtitle">Gerçek toplam hidrasyon, ön mayadaki un ve suyu da hesaplar</string>
+    <string name="label_true_hydration">Gerçek Hidrasyon</string>
+    <string name="label_sea_salt">Deniz Tuzu</string>
+    <string name="label_preferment_type">Ön Maya Türü</string>
+    <string name="label_preferment_flour_share">Ön Maya Un Payı</string>
+    <string name="label_flour_blend_count">Un Karışımı (%1$d)</string>
+    <string name="action_add_flour">Un Ekle</string>
+    <string name="weights_ledger_title">Fırıncı Ağırlık Cetveli</string>
+    <string name="weights_ledger_subtitle">Toplam Fırıncı %%: %%%1$s · Tam Tahıl: %%%2$d</string>
+    <string name="ledger_water_direct">Su (Ana Hamur)</string>
+    <string name="ledger_preferment_hyd">%1$s (%%%2$s hid.)</string>
+    <string name="ledger_preferment_flour">  ↳ Ön Maya Unu</string>
+    <string name="ledger_preferment_water">  ↳ Ön Maya Suyu</string>
+    <string name="ledger_fine_sea_salt">İnce Deniz Tuzu</string>
+    <string name="ledger_instant_yeast">İnstant Maya</string>
+    <string name="ledger_olive_oil_butter">Zeytinyağı / Tereyağı</string>
+    <string name="ledger_honey_sugar">Bal / Şeker</string>
+    <string name="dialog_add_flour_title">Karışıma Un Ekle</string>
+    <string name="dialog_add_flour_label">İsteğe Bağlı Değirmen / Etiket</string>
+    <string name="dialog_add_flour_confirm" formatted="false">Ekle (%15)</string>
+    <string name="dialog_save_formula_title">Özel Formülü Kaydet</string>
+    <string name="dialog_save_formula_default_name">%1$s (Özel)</string>
+    <string name="dialog_save_formula_name_label">Formül Adı</string>
+    <string name="dialog_save_formula_notes_label">Tadım / Yöntem Notları</string>
+
+    <!-- Formulas Library Screen -->
+    <string name="formulas_header_title">Formül Defteri (%1$d)</string>
+    <string name="formulas_header_subtitle">26+ klasik artizan ekmek, pizza, ekşi maya ve çavdar tarifi çevrimdışı</string>
+    <string name="formulas_empty_title">\"%1$s\" ile eşleşen formül yok</string>
+    <string name="formulas_empty_subtitle">Aramayı temizlemeyi veya kategori filtresini değiştirmeyi deneyin.</string>
+    <string name="formulas_search_placeholder">Boule, Ciabatta, Pizza, Çavdar ara...</string>
+    <string name="filter_all">Tümü</string>
+    <string name="badge_hydration_pct">%%%1$d Hid</string>
+    <string name="badge_active">AKTİF</string>
+    <string name="cd_toggle_favorite">%1$s favori değiştir</string>
+    <string name="cd_delete_custom_formula">Özel formülü sil</string>
+
+    <!-- Bake Tools Screen -->
+    <string name="ddt_result_header">GEREKLİ KARIŞIM SUYU SICAKLIĞI (%1$d-FAKTÖR)</string>
+    <string name="ddt_inputs_title">Mutfak ve Malzeme Sıcaklıkları</string>
+    <string name="ddt_inputs_subtitle">Ortam, un, maya ve mikser sürtünme faktörünü ayarlayın</string>
+    <string name="label_desired_dough_temp">Hedef Hamur Sıcaklığı (DDT)</string>
+    <string name="label_ambient_room_temp">Mutfak Ortam Sıcaklığı</string>
+    <string name="label_flour_temperature">Un Sıcaklığı</string>
+    <string name="label_include_levain_starter">Levain / Ekşi Maya Dahil Et</string>
+    <string name="label_starter_levain_temp">Maya / Levain Sıcaklığı</string>
+    <string name="label_mixer_friction_factor">Mikser Sürtünme Faktörü (%1$s)</string>
+    <string name="fold_timer_empty_title">Ana Fermantasyon ve Katlama Zamanlayıcı</string>
+    <string name="fold_timer_empty_subtitle">Aktif pişirme yok. Mevcut formülle başlatın: %1$s.</string>
+    <string name="action_start_formula">%1$s Başlat</string>
+    <string name="fold_timer_bake_complete">Pişirme Tamamlandı!</string>
+    <string name="action_finish_clear_bake">Bitir ve Temizle</string>
+    <string name="action_mark_fold_done">Katlama Tamamlandı</string>
+    <string name="action_snooze_15m">+15dk</string>
+    <string name="action_resume">Sürdür</string>
+    <string name="action_pause">Duraklat</string>
+    <string name="action_end_bake">Bitir</string>
+    <string name="stage_rail_title">Fermantasyon Aşamaları</string>
+    <string name="duration_minutes_short">%1$ddk</string>
+    <string name="duration_hours_short">%1$dsa</string>
+    <string name="reverse_pro_title">Ters Zamanlı Pişirme Planlayıcı ve Kinetik</string>
+    <string name="reverse_pro_summary">Ekmeğin fırından çıkmasını istediğiniz saati seçin (örn. 08:00), maya besleme, otoliz, katlama ve soğuk mayalanma otomatik hesaplansın.</string>
+    <string name="reverse_planner_title">Ters Zamanlı Pişirme Planlayıcı</string>
+    <string name="reverse_planner_subtitle">Toplam hazırlık: %1$ssa · Tahmini bulk: %2$ssa</string>
+    <string name="label_target_oven_out_hour">Hedef Fırından Çıkış Saati</string>
+    <string name="label_kitchen_ambient_temp">Mutfak Ortam Sıcaklığı</string>
+    <string name="label_cold_retard_fridge">Soğuk Geciktirme (Buzdolabı)</string>
+    <string name="reverse_rate_line">Hız: %1$sx · %2$s</string>
+    <string name="reverse_timeline_title">Hesaplanan Pişirme Takvimi</string>
+    <string name="starter_tracker_title">Maya Besleme Oranı Takibi</string>
+    <string name="starter_tracker_subtitle">1:1:1 - 1:5:5 beslemeleri ve tahmini zirve süresini kaydedin</string>
+    <string name="starter_peak_note">Tahmini zirve ~%1$ssa</string>
+    <string name="action_log_starter_feed">%1$s Besleme Kaydet (25g : %2$dg : %3$dg)</string>
+    <string name="starter_log_row">%1$s · %2$dg / %3$dg · %4$s</string>
+
+    <!-- Journal & AI Crumb Lab Screen -->
+    <string name="journal_pro_title">İç Doku Günlüğü, Karşılaştırma ve AI Lab</string>
+    <string name="journal_pro_summary">İç doku puanı ve mutfak nemini kaydedin, formülleri yan yana kıyaslayın ve AI Sorun Giderici\'yi (%1$s) çalıştırın.</string>
+    <string name="journal_header_title">İç Doku ve Pişirme Günlüğü</string>
+    <string name="journal_header_subtitle">Her pişirmede gözenek yapısını, kabuğu, sıcaklık ve nemi izleyin</string>
+    <string name="action_log_bake_for">%1$s İçin Pişirme Kaydet</string>
+    <string name="journal_empty_title">Fırıncı günlüğünüz hazır</string>
+    <string name="journal_empty_subtitle">Hidrasyon ve ortam koşullarını takip etmek için yukarıdan ilk pişirmenizi kaydedin.</string>
+    <string name="journal_meta_format">%%%1$s hid · %2$dg · %3$s · %%%4$d Nem</string>
+    <string name="cd_delete_journal_entry">Günlük kaydını sil</string>
+    <string name="journal_crust_prefix">Kabuk: %1$s</string>
+    <string name="journal_crumb_prefix">İç Doku: %1$s</string>
+    <string name="journal_photo_ref_prefix">Foto Ref: %1$s</string>
+    <string name="compare_title">Yan Yana Formül Karşılaştırma</string>
+    <string name="compare_subtitle">İki formülün hidrasyon, fermantasyon ve pişirme sıcaklığını kıyaslayın</string>
+    <string name="compare_chip_a">A: %1$s</string>
+    <string name="compare_chip_b">B: %1$s</string>
+    <string name="compare_metric_hydration">Hidrasyon</string>
+    <string name="compare_metric_salt">Tuz</string>
+    <string name="compare_metric_bulk_time">Ana Mayalanma</string>
+    <string name="compare_metric_cold_retard">Soğuk Mayalanma</string>
+    <string name="compare_metric_bake_temp">Fırın Sıcaklığı</string>
+    <string name="ai_lab_title">AI Ekşi Maya ve İç Doku Sorun Giderici</string>
+    <string name="ai_lab_subtitle">Motor: %1$s</string>
+    <string name="ai_symptom_label">Gözlemlenen Sorun</string>
+    <string name="ai_actual_bulk_label">Gerçek Ana Fermantasyon</string>
+    <string name="ai_actual_bulk_value">%1$s sa</string>
+    <string name="ai_notes_label">İsteğe Bağlı Notlar (çizik, un markası, fırın)</string>
+    <string name="action_diagnose_formula">%1$s Teşhis Et</string>
+    <string name="ai_report_badge">%1$s · %2$s</string>
+    <string name="ai_immediate_fixes">Anlık Çözümler</string>
+    <string name="ai_next_bake_adjustments">Sonraki Pişirme Ayarları</string>
+    <string name="ai_bullet_item">• %1$s</string>
+    <string name="dialog_journal_title">İç Doku ve Pişirme Kaydı</string>
+    <string name="dialog_journal_rating">İç Doku Puanı</string>
+    <string name="dialog_journal_rating_value">%1$d / 5</string>
+    <string name="dialog_journal_humidity">Mutfak Nemi</string>
+    <string name="dialog_journal_humidity_value">%%%1$d</string>
+    <string name="dialog_journal_crust_label">Kabuk ve Kulak Notları</string>
+    <string name="dialog_journal_crumb_label">İç Doku ve Lezzet</string>
+    <string name="dialog_journal_photo_label">Fotoğraf Etiketi / Dosya Ref (İsteğe Bağlı)</string>
+    <string name="action_save_entry">Kaydı Kaydet</string>
+
+    <!-- Settings Screen & Dialogs -->
+    <string name="settings_foss_title" formatted="false">%100 Çevrimdışı Fırıncı Tezgahı</string>
+    <string name="settings_foss_subtitle">FOSS sürümü tüm formülleri ve günlükleri izleyici olmadan cihazınızda gizli tutar.</string>
+    <string name="action_export_backup">Yedek Dışa Aktar</string>
+    <string name="action_import_backup">Yedek İçe Aktar</string>
+    <string name="settings_account_title">Hesap ve Bulut Eşitleme</string>
+    <string name="settings_account_subtitle">Özel formüller, maya kayıtları ve günlük için isteğe bağlı yedekleme</string>
+    <string name="settings_account_offline_note">CrumbRatio hesap olmadan çevrimdışı çalışır. Tariflerinizi cihazlar arasında yedeklemek için dilediğiniz zaman oturum açın.</string>
+    <string name="action_sign_in_create">Oturum Aç / Hesap Oluştur</string>
+    <string name="settings_account_identity_sub">%1$s · %2$s</string>
+    <string name="settings_sync_synced_at">Eşitlendi: %1$s</string>
+    <string name="settings_sync_not_yet">Henüz eşitlenmedi</string>
+    <string name="settings_sync_banner">%1$s · %2$s</string>
+    <string name="action_sync_now">Şimdi Eşitle</string>
+    <string name="action_log_out">Çıkış Yap</string>
+    <string name="action_delete_account">Hesabı Sil</string>
+    <string name="settings_plan_pro_title">CrumbRatio Pro</string>
+    <string name="settings_plan_free_title">CrumbRatio Ücretsiz</string>
+    <string name="settings_plan_pro_subtitle">Ters zamanlı planlayıcı, günlük, yazdırılabilir kartlar ve AI laboratuvarı etkin.</string>
+    <string name="settings_plan_free_subtitle">Ters planlama, günlük ve yazdırılabilir kartlar için Ücretsiz ve Pro\'yu karşılaştırın.</string>
+    <string name="action_manage_plan_benefits">Planı ve Avantajları Yönet</string>
+    <string name="action_view_pro_benefits">Pro Planları ve Avantajları Gör</string>
+    <string name="settings_data_title">Veri, Dışa Aktarım ve Gizlilik</string>
+    <string name="settings_data_subtitle">Taşınabilir JSON paketleri, yazdırılabilir kartlar ve yasal bildirimler</string>
+    <string name="action_export_json">JSON Paketi Aktar</string>
+    <string name="action_import_json">JSON İçe Aktar</string>
+    <string name="action_export_pdf">PDF Kartı Aktar</string>
+    <string name="action_export_png">PNG Kartı Aktar</string>
+    <string name="action_pdf_png_pro">PDF / PNG Kartlar (Pro)</string>
+    <string name="action_clear_export_cache">Önbelleği Temizle</string>
+    <string name="action_privacy_policy">Gizlilik Politikası</string>
+    <string name="action_terms_of_service">Hizmet Şartları</string>
+    <string name="settings_prefs_title">Tezgah Tercihleri</string>
+    <string name="pref_use_celsius_title">Santigrat (°C) Kullan</string>
+    <string name="pref_use_celsius_subtitle">DDT ve fermantasyon araçlarında Fahrenhayt (°F) için kapatın</string>
+    <string name="pref_notifications_title">Yerel Katlama Bildirimleri</string>
+    <string name="pref_notifications_subtitle">Aktif pişirmede \'Katlama Tamam\' ve \'+15 dk\' işlemlerini göster</string>
+    <string name="pref_haptics_title">Dokunsal Geri Bildirim</string>
+    <string name="pref_haptics_subtitle">Hidrasyon düğmelerinde ve katlama tamamlandığında hafif titreşim</string>
+    <string name="pref_dynamic_color_title">Material You Dinamik Renk</string>
+    <string name="pref_dynamic_color_subtitle">Hearth Bakery un ve kabuk paletini korumak için varsayılan olarak kapalı</string>
+    <string name="pref_theme_mode_label">Tema Modu</string>
+    <string name="settings_language_title">Dil</string>
+    <string name="settings_language_change">Değiştir</string>
+    <string name="settings_language_dialog_title">Uygulama Dili</string>
+    <string name="language_system_default">Sistem Varsayılanı</string>
+    <string name="settings_about_title">CrumbRatio Hakkında</string>
+    <string name="settings_version_format">Sürüm %1$s (%2$d) · %3$s</string>
+    <string name="action_rate_app">Değerlendir</string>
+    <string name="action_share">Paylaş</string>
+    <string name="action_feedback">Geri Bildirim</string>
+    <string name="action_oss_licenses">Açık Kaynak Lisansları</string>
+    <string name="settings_dev_title">Geliştirici / Önizleme</string>
+    <string name="settings_dev_subtitle">Ücretsiz ve Pro özelliklerini yerel olarak önizleyin</string>
+    <string name="cd_collapse">Daralt</string>
+    <string name="cd_expand">Genişlet</string>
+    <string name="settings_tier_pro">Aktif Katman: PRO ÖNİZLEME</string>
+    <string name="settings_tier_free">Aktif Katman: ÜCRETSİZ</string>
+    <string name="settings_dev_channel_ai">Kanal: %1$s · AI: %2$s</string>
+    <string name="share_subject" formatted="false">CrumbRatio — Çevrimdışı Ekşi Maya ve Fırıncı % Hesaplayıcı</string>
+    <string name="share_body" formatted="false">CrumbRatio ile çevrimdışı tutarlı ekşi mayalı ekmek pişirin (fırıncı %, DDT su sıcaklığı ve katlama zamanlayıcı): https://github.com/maansinghsidhu/crumb-ratio</string>
+    <string name="share_chooser_title">CrumbRatio\'yu Paylaş</string>
+    <string name="feedback_subject">CrumbRatio v%1$s Geri Bildirim</string>
+    <string name="feedback_chooser_title">Geri Bildirim Gönder</string>
+    <string name="dialog_logout_title">Bulut Eşitlemeden Çıkılsın mı?</string>
+    <string name="dialog_logout_body">Formülleriniz, maya kayıtlarınız ve pişirme günlüğünüz cihazda güvenle kalır. Tekrar oturum açana kadar bulut yedeklemesi duraklatılır.</string>
+    <string name="dialog_delete_step1_title">Bulut Hesabı Silinsin mi?</string>
+    <string name="dialog_delete_step1_body">Bu işlem CrumbRatio bulut hesabınızı ve eşitlenen tüm bulut yedekleri ile tercihlerini kalıcı olarak siler.</string>
+    <string name="dialog_delete_step1_preserve">Bu cihazdaki yerel formüller ve günlük kayıtları korunur.</string>
+    <string name="action_keep_account">Hesabı Koru</string>
+    <string name="dialog_delete_step2_title">Son Onay</string>
+    <string name="dialog_delete_step2_body">Bulut kimlik bilgileri ve eşitlenen tüm formül, tercih ve günlük yedekleri kalıcı olarak silinecektir.</string>
+    <string name="dialog_delete_step2_ack">Bu bulut silme işleminin geri alınamayacağını anlıyorum.</string>
+    <string name="action_delete_permanently">Kalıcı Olarak Sil</string>
+    <string name="dialog_clear_cache_title">Dışa Aktarma Önbelleği Temizlensin mi?</string>
+    <string name="dialog_clear_cache_body">Uygulama önbelleğindeki geçici PDF, PNG ve JSON dosyalarını kaldırır. Kayıtlı formülleriniz ve günlüğünüz etkilenmez.</string>
+    <string name="action_clear_cache">Önbelleği Temizle</string>
+    <string name="dialog_import_json_title">Tarif Paketi JSON İçe Aktar</string>
+    <string name="dialog_import_json_label">CrumbRatio JSON paketini yapıştırın</string>
+
+    <!-- Legal Dialog -->
+    <string name="legal_privacy_title">Gizlilik Politikası</string>
+    <string name="legal_terms_title">Hizmet Şartları</string>
+    <string name="legal_licenses_title">Açık Kaynak Lisansları</string>
+    <string name="legal_privacy_p1">CrumbRatio önce çevrimdışı çalışacak şekilde tasarlanmıştır. Formülleriniz, DDT hesaplamalarınız, zamanlayıcılarınız ve günlüğünüz cihazınızdaki Android Room veritabanında yerel olarak saklanır.</string>
+    <string name="legal_privacy_foss">FOSS Sürüm Garantisi: Bu derleme sıfır analiz, sıfır reklam SDK\'sı, sıfır Google Play Hizmetleri içerir ve arka planda ağ bağlantısı kurmaz.</string>
+    <string name="legal_privacy_play_sync">İsteğe Bağlı Bulut Eşitleme (Google Play Sürümü): Oturum açma tamamen isteğe bağlıdır. Google veya e-posta ile oturum açarsanız yalnızca hesap kimliğiniz ve eşitlediğiniz veriler CrumbRatio\'nun yalıtılmış veritabanında saklanır.</string>
+    <string name="legal_privacy_play_delete">Hesap Silme: Bulut hesabınızı ve tüm bulut kayıtlarınızı dilediğiniz zaman Ayarlar → Hesap ve Bulut Eşitleme → Hesabı Sil üzerinden kalıcı olarak silebilirsiniz.</string>
+    <string name="legal_privacy_no_sell">Kişisel Veri Satışı Yoktur: CrumbRatio tariflerinizi veya kişisel bilgilerinizi asla veri aracılarına veya reklamverenlere satmaz, kiralamaz veya paylaşmaz.</string>
+    <string name="legal_terms_p1">1. Amaç: CrumbRatio bilgilendirme ve mutfak kullanımı amacıyla fırıncılık matematiği, hidrasyon hesaplamaları, fermantasyon planları ve isteğe bağlı AI teşhisi sunar.</string>
+    <string name="legal_terms_p2">2. Formülleriniz ve İçeriğiniz: Oluşturduğunuz veya dışa aktardığınız her özel ekmek formülü, tadım notu ve günlük kaydının tüm hakları size aittir.</string>
+    <string name="legal_terms_p3">3. Abonelikler ve Önizlemeler: Temel ölçekleme, DDT su sıcaklığı, 26+ hazır tarif ve katlama zamanlayıcısı sonsuza dek ücretsizdir. Pro yükseltmeleri gelişmiş planlama araçlarını açar.</string>
+    <string name="legal_terms_p4">4. Gıda Güvenliği: Pişirme sırasında ekmek iç sıcaklığını ve mutfak gıda güvenliği kurallarını her zaman bağımsız olarak doğrulayın.</string>
+    <string name="license_apache_2">Apache Lisansı 2.0</string>
+    <string name="license_sil_ofl">SIL Open Font Lisansı 1.1</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_optional_backup">İSTEĞE BAĞLI YEDEK</string>
+    <string name="cd_continue_offline">Çevrimdışı devam et</string>
+    <string name="auth_hero_create">Fırıncı Hesabınızı Oluşturun</string>
+    <string name="auth_hero_signin">Fırın Defterinizi Yedekleyin</string>
+    <string name="auth_hero_body" formatted="false">CrumbRatio her zaman %100 çevrimdışı çalışır. Özel formülleri, maya kayıtlarını ve günlükleri cihazlar arasında yedeklemek için isteğe bağlı oturum açabilirsiniz.</string>
+    <string name="auth_continue_google">Google ile Devam Et</string>
+    <string name="auth_or_with_email">VEYA E-POSTA İLE</string>
+    <string name="auth_forgot_password">Şifremi Unuttum?</string>
+    <string name="auth_action_create_account">Hesap Oluştur</string>
+    <string name="auth_action_sign_in_email">E-posta ile Giriş Yap</string>
+    <string name="auth_action_sign_in">Giriş Yap</string>
+    <string name="auth_label_kitchen_name">Fırıncı / Mutfak Adı</string>
+    <string name="auth_label_email">E-posta Adresi</string>
+    <string name="auth_label_password">Şifre (6+ karakter)</string>
+    <string name="cd_hide_password">Şifreyi gizle</string>
+    <string name="cd_show_password">Şifreyi göster</string>
+    <string name="auth_reset_sent_inline">Sıfırlama talimatları %1$s adresine gönderildi.</string>
+    <string name="auth_continue_without_account">Hesap Olmadan Devam Et (Çevrimdışı)</string>
+    <string name="dialog_reset_password_title">Şifreyi Sıfırla</string>
+    <string name="dialog_reset_password_body">Şifre sıfırlama bağlantısı almak için hesap e-postanızı girin.</string>
+    <string name="action_send_reset_link">Bağlantı Gönder</string>
+    <string name="reauth_title">Kimliğinizi Doğrulayın</string>
+    <string name="reauth_body">Bulut verilerinizi ve hesabınızı kalıcı olarak silmeden önce lütfen son oturumunuzu doğrulayın.</string>
+    <string name="reauth_google_delete">Google ile Doğrula ve Sil</string>
+    <string name="reauth_current_password">Mevcut Şifre</string>
+    <string name="reauth_verify_delete">Doğrula ve Sil</string>
+
+    <!-- Subscription Screen -->
+    <string name="cd_back_to_settings">Ayarlara Dön</string>
+    <string name="subscription_title">CrumbRatio Planları</string>
+    <string name="subscription_badge_pro">AKTİF PLAN: PRO</string>
+    <string name="subscription_badge_free">AKTİF PLAN: ÜCRETSİZ</string>
+    <string name="subscription_hero_pro">Artizan Pro Tezgahı Açıldı</string>
+    <string name="subscription_hero_free">CrumbRatio Pro\'ya Yükseltin</string>
+    <string name="subscription_hero_foss_body">FOSS sürümleri çevrimdışı tam yerel Pro önizleme testini içerir.</string>
+    <string name="subscription_hero_play_body">Ters zamanlı pişirme planlaması, günlük analitiği, yazdırılabilir kartlar ve AI iç doku teşhisini açın.</string>
+    <string name="subscription_comparison_title">Ücretsiz vs Pro Karşılaştırması</string>
+    <string name="subscription_comparison_subtitle">Cömert çevrimdışı temel araçlar ve gelişmiş artizan planlama</string>
+    <string name="subscription_col_feature">Özellik</string>
+    <string name="subscription_col_free">Ücretsiz</string>
+    <string name="subscription_col_pro">Pro</string>
+    <string name="subscription_status_included">Dahil</string>
+    <string name="subscription_feat_bakers_pct" formatted="false">Fırıncı % ve Çoklu Un Çarkı</string>
+    <string name="subscription_feat_scaling">Anında Somun ve Sepet Ölçekleme</string>
+    <string name="subscription_feat_ddt_catalog">DDT Su Sıcaklığı ve 26+ Formül</string>
+    <string name="subscription_feat_fold_widget">Katlama Zamanlayıcı ve Glance Widget</string>
+    <string name="subscription_feat_reverse">Ters Zamanlı Pişirme Planlayıcı</string>
+    <string name="subscription_feat_starter">Maya Besleme Oranı ve Kinetik</string>
+    <string name="subscription_feat_journal">İç Doku Günlüğü ve Karşılaştırma</string>
+    <string name="subscription_feat_cards">Yazdırılabilir PDF / PNG Kartlar</string>
+    <string name="subscription_feat_ai">AI İç Doku Sorun Giderici</string>
+    <string name="subscription_plan_options_title">Plan Seçenekleri (Önizleme)</string>
+    <string name="plan_monthly_title">Aylık</string>
+    <string name="plan_monthly_price">$2.99 / ay</string>
+    <string name="plan_yearly_title">Yıllık</string>
+    <string name="plan_yearly_price">$19.99 / yıl</string>
+    <string name="plan_yearly_badge" formatted="false">%44 TASARRUF</string>
+    <string name="plan_lifetime_title">Ömür Boyu</string>
+    <string name="plan_lifetime_price">$39.99 tek</string>
+    <string name="plan_lifetime_badge">TEK SEFERLİK</string>
+    <string name="subscription_cta_switch_free">Pro Etkin · Ücretsize Dön</string>
+    <string name="subscription_cta_preview_pro">%1$s Pro\'yu Ücretsiz Dene</string>
+    <string name="action_restore_purchases">Satın Alımları Geri Yükle</string>
+    <string name="action_manage_plan">Planı Yönet</string>
+
+    <!-- ViewModel & Account Status Messages -->
+    <string name="status_started_bake">%1$s için pişirme zamanlayıcısı başlatıldı.</string>
+    <string name="status_extended_fold">Aktif katlama zamanlayıcısı +15 dk uzatıldı.</string>
+    <string name="status_logged_starter">%1$s maya beslemesi kaydedildi.</string>
+    <string name="status_saved_formula">\'%1$s\' kitaplığa kaydedildi.</string>
+    <string name="status_imported_formulas">%1$d formül içe aktarıldı.</string>
+    <string name="status_import_failed">İçe aktarma başarısız: %1$s</string>
+    <string name="status_added_journal">Pişirme, İç Doku Günlüğü\'ne eklendi.</string>
+    <string name="status_pro_restored">CrumbRatio Pro planı geri yüklendi.</string>
+    <string name="status_no_prior_pro">Bu cihazda önceki bir Pro satın alımı bulunamadı.</string>
+    <string name="status_exported_pdf">Yazdırılabilir PDF kartı dışa aktarıldı.</string>
+    <string name="status_exported_png">Yazdırılabilir PNG tarif kartı dışa aktarıldı.</string>
+    <string name="status_exported_json">JSON tarif paketi dışa aktarıldı (%1$d formül).</string>
+    <string name="status_export_error">Dışa aktarma hatası: %1$s</string>
+    <string name="status_switched_tier">Plan %1$s olarak değiştirildi.</string>
+    <string name="status_signed_in_as">%1$s olarak oturum açıldı.</string>
+    <string name="status_welcome_back">Tekrar hoş geldiniz, %1$s.</string>
+    <string name="status_account_created">%1$s için hesap oluşturuldu.</string>
+    <string name="status_password_reset_sent">Şifre sıfırlama bağlantısı %1$s adresine gönderildi.</string>
+    <string name="status_cloud_synced">Bulut yedeği eşitlendi (%1$d özel, %2$d günlük).</string>
+    <string name="status_cloud_sync_paused">Bulut eşitleme duraklatıldı. Yerel veriler güvende.</string>
+    <string name="status_signed_out">Çıkış yapıldı. Yerel formülleriniz ve günlüğünüz bu cihazda güvende kalır.</string>
+    <string name="status_account_deleted">Bulut hesabı silindi. Çevrimdışı misafir moduna dönüldü.</string>
+    <string name="status_cache_cleared">Geçici dışa aktarma önbelleği temizlendi (%1$s boşaltıldı).</string>
+    <string name="status_generic_error">İstek tamamlanamadı. Lütfen tekrar deneyin.</string>
+</resources>

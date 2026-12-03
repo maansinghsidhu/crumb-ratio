@@ -1,5 +1,7 @@
 package io.appfactory.crumbratio.platform
 
+import androidx.annotation.StringRes
+import io.appfactory.crumbratio.R
 import kotlinx.coroutines.flow.StateFlow
 
 enum class CloudSyncStatus(val label: String) {
@@ -7,6 +9,17 @@ enum class CloudSyncStatus(val label: String) {
     SYNCING("Syncing..."),
     SYNCED("Synced"),
     ERROR("Sync Paused"),
+    ;
+
+    @get:StringRes
+    val labelRes: Int
+        get() =
+            when (this) {
+                IDLE -> R.string.sync_status_idle
+                SYNCING -> R.string.sync_status_syncing
+                SYNCED -> R.string.sync_status_synced
+                ERROR -> R.string.sync_status_error
+            }
 }
 
 data class CloudSyncState(

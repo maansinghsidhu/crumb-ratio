@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">CrumbRatio</string>
+
+    <!-- App Shortcuts & Widget -->
     <string name="shortcut_quick_scale_short">Quick Scale</string>
     <string name="shortcut_quick_scale_long">Quick Scale Dough Formula</string>
     <string name="shortcut_ddt_short">DDT Water Temp</string>
@@ -8,4 +10,454 @@
     <string name="shortcut_start_bake_short">Start Bake</string>
     <string name="shortcut_start_bake_long">Open Fold &amp; Bulk Fermentation Timer</string>
     <string name="widget_active_bake_description">Active Bake Stage &amp; Next Fold Timer</string>
+    <string name="widget_title_active_bake">CrumbRatio · Active Bake</string>
+    <string name="widget_no_active_bake">No active bake</string>
+    <string name="widget_tap_to_start">Tap to start a formula &amp; fold timer</string>
+    <string name="widget_zero_stages">0 / 0 stages</string>
+    <string name="widget_all_stages_complete">All fermentation stages complete</string>
+    <string name="widget_paused_min_left">Paused · %1$dm left</string>
+    <string name="widget_due_now">Due now · Tap to mark fold done</string>
+    <string name="widget_next_fold_min">Next fold in %1$dm</string>
+    <string name="widget_bake_complete">Bake Complete</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">Fermentation &amp; Fold Timer</string>
+    <string name="notif_channel_description">Offline reminders for stretch-and-fold intervals and bulk fermentation stages.</string>
+    <string name="notif_bake_complete_title">Bake Complete</string>
+    <string name="notif_stage_body">%1$s · %2$s (%3$d min)</string>
+    <string name="notif_done_body">%1$s — All fermentation stages finished!</string>
+    <string name="notif_action_mark_fold_done">Mark Fold Done</string>
+    <string name="notif_action_snooze_15_min">+15 min</string>
+
+    <!-- Bottom Navigation & Sub-tabs -->
+    <string name="nav_scale">Scale</string>
+    <string name="nav_formulas">Formulas</string>
+    <string name="nav_bake">Bake</string>
+    <string name="nav_journal">Journal</string>
+    <string name="nav_settings">Settings</string>
+    <string name="bake_subtab_ddt">DDT Temp</string>
+    <string name="bake_subtab_timer">Fold Timer</string>
+    <string name="bake_subtab_reverse">Reverse Plan</string>
+    <string name="journal_subtab_log">Bake Journal</string>
+    <string name="journal_subtab_ai">AI Crumb Lab</string>
+
+    <!-- Domain Enums -->
+    <string name="flour_type_bread">Bread Flour</string>
+    <string name="flour_type_all_purpose">All-Purpose</string>
+    <string name="flour_type_whole_wheat">Whole Wheat</string>
+    <string name="flour_type_rye">Dark Rye</string>
+    <string name="flour_type_spelt_einkorn">Spelt / Einkorn</string>
+    <string name="flour_type_tipo_00">Tipo 00</string>
+    <string name="flour_type_semolina">Semolina</string>
+
+    <string name="preferment_none_full">Direct Dough (No Preferment)</string>
+    <string name="preferment_levain_full">Sourdough Levain</string>
+    <string name="preferment_poolish_full">Poolish</string>
+    <string name="preferment_biga_full">Biga</string>
+    <string name="preferment_chip_none">None</string>
+    <string name="preferment_chip_levain">Levain</string>
+    <string name="preferment_chip_poolish">Poolish</string>
+    <string name="preferment_chip_biga">Biga</string>
+
+    <string name="category_sourdough">Sourdough</string>
+    <string name="category_rustic">Rustic</string>
+    <string name="category_pizza">Pizza</string>
+    <string name="category_enriched">Enriched</string>
+    <string name="category_flatbread">Flatbread</string>
+    <string name="category_rye_grain">Rye &amp; Grain</string>
+
+    <string name="scaling_mode_total_weight">Total Weight</string>
+    <string name="scaling_mode_loaf_count">Loaf Count</string>
+    <string name="scaling_mode_pan_banneton">Pan / Banneton</string>
+
+    <string name="pan_banneton_9_round">9\" Round Banneton</string>
+    <string name="pan_banneton_10_oval">10\" Oval Batard</string>
+    <string name="pan_loaf_tin_9x5">9x5\" Loaf Tin</string>
+    <string name="pan_focaccia_13x9">13x9\" Focaccia Pan</string>
+    <string name="pan_pizza_12_neapolitan">12\" Neapolitan Ball</string>
+    <string name="pan_pizza_detroit_10x14">10x14\" Detroit Pan</string>
+
+    <string name="mixer_hand_mix">Hand Mix / Rubaud</string>
+    <string name="mixer_spiral">Spiral Mixer</string>
+    <string name="mixer_stand">Stand Mixer (Hook)</string>
+    <string name="mixer_intensive">Intensive High-Speed</string>
+
+    <string name="water_status_ice">Use Ice Water</string>
+    <string name="water_status_chilled">Chilled Water</string>
+    <string name="water_status_cool">Cool Tap Water</string>
+    <string name="water_status_room">Room Temp Water</string>
+    <string name="water_status_warm">Warm Water</string>
+    <string name="water_status_hot">Too Hot — Lower DDT</string>
+
+    <string name="water_advisory_ice" formatted="false">Replace 20-35% of water weight with crushed ice to avoid overheating dough.</string>
+    <string name="water_advisory_chilled">Use refrigerator-chilled water to keep bulk fermentation controlled.</string>
+    <string name="water_advisory_cool">Cool tap water hits target DDT cleanly without stressing gluten.</string>
+    <string name="water_advisory_room">Ideal room-temperature water band for steady wild yeast activity.</string>
+    <string name="water_advisory_warm">Warm water gently lifts cold flour; verify with an instant-read thermometer.</string>
+    <string name="water_advisory_hot">Water above 42°C risks scalding wild yeast; warm flour or bowl instead.</string>
+
+    <string name="symptom_gummy_crumb">Gummy / Wet Crumb</string>
+    <string name="symptom_dense_flat">Dense &amp; Flat Loaf</string>
+    <string name="symptom_fools_crumb">Fool\'s Crumb (Big Tunnels + Dense Base)</string>
+    <string name="symptom_overproofed_collapse">Overproofed / Pancaked</string>
+    <string name="symptom_no_oven_spring">Weak Oven Spring / No Ear</string>
+    <string name="symptom_too_sour">Overly Sour / Acetic</string>
+    <string name="symptom_sticky_unmanageable">Too Sticky to Shape</string>
+
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">Email &amp; Password</string>
+    <string name="auth_provider_local_preview">Local Preview</string>
+    <string name="auth_provider_foss_local">Offline Device</string>
+
+    <string name="sync_status_idle">Ready</string>
+    <string name="sync_status_syncing">Syncing...</string>
+    <string name="sync_status_synced">Synced</string>
+    <string name="sync_status_error">Sync Paused</string>
+
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+
+    <!-- Common Actions & Components -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_close">Close</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_import">Import</string>
+    <string name="cd_decrease_metric">Decrease %1$s</string>
+    <string name="cd_increase_metric">Increase %1$s</string>
+    <string name="ledger_grams_format">%1$sg</string>
+    <string name="ledger_percent_format">%1$s%%</string>
+    <string name="badge_pro_preview">PRO PREVIEW</string>
+    <string name="cta_try_pro_preview">Try Pro Features (Preview)</string>
+
+    <!-- Hydration Wheel -->
+    <string name="cd_hydration_wheel">Hydration wheel %1$s%% across %2$d flours</string>
+    <string name="wheel_true_hydration">TRUE HYDRATION</string>
+    <string name="wheel_grams_total">%1$s g total</string>
+    <string name="unit_grams_value">%1$d g</string>
+    <string name="unit_grams_compact">%1$dg</string>
+
+    <!-- Scale Formula Screen -->
+    <string name="onboarding_title">Offline Hearth Baker\'s Bench</string>
+    <string name="onboarding_subtitle">Tap the wheel to inspect flours, scale by weight or banneton, then launch your fold timer.</string>
+    <string name="cd_dismiss_welcome_tip">Dismiss welcome tip</string>
+    <string name="cd_save_custom_formula">Save custom formula</string>
+    <string name="stat_total_flour">Total Flour</string>
+    <string name="stat_total_water">Total Water</string>
+    <string name="stat_per_loaf">Per Loaf</string>
+    <string name="cta_start_bake_timer">Start Bake &amp; Fold Timer</string>
+    <string name="scale_section_title">Instant Dough Scaling</string>
+    <string name="scale_section_subtitle">Scale by total dough weight, loaf count, or banneton/pan size</string>
+    <string name="label_target_total_dough">Target Total Dough</string>
+    <string name="label_loaf_ball_count">Loaf / Ball Count</string>
+    <string name="label_weight_per_loaf">Weight per Loaf</string>
+    <string name="label_number_of_pans">Number of Pans</string>
+    <string name="pan_preset_chip_format">%1$s (%2$dg)</string>
+    <string name="hydration_section_title">Hydration, Levain &amp; Flour Blend</string>
+    <string name="hydration_section_subtitle">True total hydration accounts for preferment flour &amp; water</string>
+    <string name="label_true_hydration">True Hydration</string>
+    <string name="label_sea_salt">Sea Salt</string>
+    <string name="label_preferment_type">Preferment Type</string>
+    <string name="label_preferment_flour_share">Preferment Flour Share</string>
+    <string name="label_flour_blend_count">Flour Blend (%1$d)</string>
+    <string name="action_add_flour">Add Flour</string>
+    <string name="weights_ledger_title">Baker\'s Weight Ledger</string>
+    <string name="weights_ledger_subtitle">Total Baker\'s %%: %1$s%% · Whole Grain: %2$d%%</string>
+    <string name="ledger_water_direct">Water (Direct Mix)</string>
+    <string name="ledger_preferment_hyd">%1$s (%2$s%% hyd)</string>
+    <string name="ledger_preferment_flour">  ↳ Preferment Flour</string>
+    <string name="ledger_preferment_water">  ↳ Preferment Water</string>
+    <string name="ledger_fine_sea_salt">Fine Sea Salt</string>
+    <string name="ledger_instant_yeast">Instant Yeast</string>
+    <string name="ledger_olive_oil_butter">Olive Oil / Butter</string>
+    <string name="ledger_honey_sugar">Honey / Sugar</string>
+    <string name="dialog_add_flour_title">Add Flour to Blend</string>
+    <string name="dialog_add_flour_label">Optional Mill / Label</string>
+    <string name="dialog_add_flour_confirm" formatted="false">Add (15%)</string>
+    <string name="dialog_save_formula_title">Save Custom Formula</string>
+    <string name="dialog_save_formula_default_name">%1$s (Custom)</string>
+    <string name="dialog_save_formula_name_label">Formula Name</string>
+    <string name="dialog_save_formula_notes_label">Tasting / Method Notes</string>
+
+    <!-- Formulas Library Screen -->
+    <string name="formulas_header_title">Formula Ledger (%1$d)</string>
+    <string name="formulas_header_subtitle">26+ offline classic artisan breads, pizzas, sourdoughs &amp; rye loaves</string>
+    <string name="formulas_empty_title">No formulas match \"%1$s\"</string>
+    <string name="formulas_empty_subtitle">Try clearing your search or switching category filters.</string>
+    <string name="formulas_search_placeholder">Search Boule, Ciabatta, Pizza, Rye...</string>
+    <string name="filter_all">All</string>
+    <string name="badge_hydration_pct">%1$d%% Hyd</string>
+    <string name="badge_active">ACTIVE</string>
+    <string name="cd_toggle_favorite">Toggle favorite %1$s</string>
+    <string name="cd_delete_custom_formula">Delete custom formula</string>
+
+    <!-- Bake Tools Screen -->
+    <string name="ddt_result_header">REQUIRED MIX WATER TEMPERATURE (%1$d-FACTOR)</string>
+    <string name="ddt_inputs_title">Kitchen &amp; Ingredient Temperatures</string>
+    <string name="ddt_inputs_subtitle">Dial in room, flour, starter, and mixer friction factor</string>
+    <string name="label_desired_dough_temp">Desired Dough Temp (DDT)</string>
+    <string name="label_ambient_room_temp">Ambient Room Temp</string>
+    <string name="label_flour_temperature">Flour Temperature</string>
+    <string name="label_include_levain_starter">Include Levain / Starter</string>
+    <string name="label_starter_levain_temp">Starter / Levain Temp</string>
+    <string name="label_mixer_friction_factor">Mixer Friction Factor (%1$s)</string>
+    <string name="fold_timer_empty_title">Bulk Fermentation &amp; Fold Timer</string>
+    <string name="fold_timer_empty_subtitle">No active bake running. Launch from your current formula: %1$s.</string>
+    <string name="action_start_formula">Start %1$s</string>
+    <string name="fold_timer_bake_complete">Bake Complete!</string>
+    <string name="action_finish_clear_bake">Finish &amp; Clear Active Bake</string>
+    <string name="action_mark_fold_done">Mark Fold Done</string>
+    <string name="action_snooze_15m">+15m</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_end_bake">End Bake</string>
+    <string name="stage_rail_title">Fermentation Stage Rail</string>
+    <string name="duration_minutes_short">%1$dm</string>
+    <string name="duration_hours_short">%1$dh</string>
+    <string name="reverse_pro_title">Reverse-Time Bake Planner &amp; Fermentation Kinetics</string>
+    <string name="reverse_pro_summary">Pick when you want warm bread out of the oven (e.g. 8:00 AM) to auto-compute starter feed, autolyse, folds, cold retard, and fermentation rate.</string>
+    <string name="reverse_planner_title">Reverse-Time Bake Planner</string>
+    <string name="reverse_planner_subtitle">Total lead: %1$sh · Est. bulk: %2$sh</string>
+    <string name="label_target_oven_out_hour">Target Oven-Out Hour</string>
+    <string name="label_kitchen_ambient_temp">Kitchen Ambient Temp</string>
+    <string name="label_cold_retard_fridge">Cold Retard (Fridge)</string>
+    <string name="reverse_rate_line">Rate: %1$sx · %2$s</string>
+    <string name="reverse_timeline_title">Computed Bake Timeline</string>
+    <string name="starter_tracker_title">Starter Feeding Ratio Tracker</string>
+    <string name="starter_tracker_subtitle">Log 1:1:1 to 1:5:5 refreshments &amp; estimated peak time</string>
+    <string name="starter_peak_note">Peak est ~%1$sh</string>
+    <string name="action_log_starter_feed">Log %1$s Feed (25g : %2$dg : %3$dg)</string>
+    <string name="starter_log_row">%1$s · %2$dg / %3$dg · %4$s</string>
+
+    <!-- Journal & AI Crumb Lab Screen -->
+    <string name="journal_pro_title">Crumb Journal, Comparison &amp; AI Crumb Lab</string>
+    <string name="journal_pro_summary">Log crumb ratings, kitchen temp/humidity, compare formulas side-by-side, and run the AI Sourdough &amp; Crumb Troubleshooter (%1$s).</string>
+    <string name="journal_header_title">Crumb &amp; Bake Journal</string>
+    <string name="journal_header_subtitle">Track crumb openness, crust blister, kitchen temp &amp; humidity per bake</string>
+    <string name="action_log_bake_for">Log Bake for %1$s</string>
+    <string name="journal_empty_title">Your baking journal is ready</string>
+    <string name="journal_empty_subtitle">Record your first bake above to build a searchable timeline of hydration, crumb &amp; ambient conditions.</string>
+    <string name="journal_meta_format">%1$s%% hyd · %2$dg · %3$s · %4$d%% RH</string>
+    <string name="cd_delete_journal_entry">Delete journal entry</string>
+    <string name="journal_crust_prefix">Crust: %1$s</string>
+    <string name="journal_crumb_prefix">Crumb: %1$s</string>
+    <string name="journal_photo_ref_prefix">Photo Ref: %1$s</string>
+    <string name="compare_title">Side-by-Side Formula Comparison</string>
+    <string name="compare_subtitle">Compare hydration, fermentation &amp; bake temp across two formulas</string>
+    <string name="compare_chip_a">A: %1$s</string>
+    <string name="compare_chip_b">B: %1$s</string>
+    <string name="compare_metric_hydration">Hydration</string>
+    <string name="compare_metric_salt">Salt</string>
+    <string name="compare_metric_bulk_time">Bulk Time</string>
+    <string name="compare_metric_cold_retard">Cold Retard</string>
+    <string name="compare_metric_bake_temp">Bake Temp</string>
+    <string name="ai_lab_title">AI Sourdough &amp; Crumb Troubleshooter</string>
+    <string name="ai_lab_subtitle">Engine: %1$s</string>
+    <string name="ai_symptom_label">Observed Bake Symptom</string>
+    <string name="ai_actual_bulk_label">Actual Bulk Fermentation</string>
+    <string name="ai_actual_bulk_value">%1$s h</string>
+    <string name="ai_notes_label">Optional Bake Notes (scoring, flour brand, oven)</string>
+    <string name="action_diagnose_formula">Diagnose %1$s</string>
+    <string name="ai_report_badge">%1$s · %2$s</string>
+    <string name="ai_immediate_fixes">Immediate Fixes</string>
+    <string name="ai_next_bake_adjustments">Next Bake Adjustments</string>
+    <string name="ai_bullet_item">• %1$s</string>
+    <string name="dialog_journal_title">Log Crumb &amp; Bake Entry</string>
+    <string name="dialog_journal_rating">Crumb Rating</string>
+    <string name="dialog_journal_rating_value">%1$d / 5</string>
+    <string name="dialog_journal_humidity">Kitchen Humidity</string>
+    <string name="dialog_journal_humidity_value">%1$d%%</string>
+    <string name="dialog_journal_crust_label">Crust &amp; Ear Notes</string>
+    <string name="dialog_journal_crumb_label">Crumb Structure &amp; Flavor</string>
+    <string name="dialog_journal_photo_label">Photo Tag / File Ref (Optional)</string>
+    <string name="action_save_entry">Save Entry</string>
+
+    <!-- Settings Screen & Dialogs -->
+    <string name="settings_foss_title" formatted="false">100% Offline Baker Bench</string>
+    <string name="settings_foss_subtitle">FOSS edition stores all formulas and logs privately on your device with zero trackers.</string>
+    <string name="action_export_backup">Export Backup</string>
+    <string name="action_import_backup">Import Backup</string>
+    <string name="settings_account_title">Account &amp; Cloud Sync</string>
+    <string name="settings_account_subtitle">Optional backup for custom formulas, starter logs &amp; bake journal</string>
+    <string name="settings_account_offline_note">CrumbRatio works offline without an account. Sign in anytime to back up your custom recipes across devices.</string>
+    <string name="action_sign_in_create">Sign In / Create Account</string>
+    <string name="settings_account_identity_sub">%1$s · %2$s</string>
+    <string name="settings_sync_synced_at">Synced %1$s</string>
+    <string name="settings_sync_not_yet">Not synced yet</string>
+    <string name="settings_sync_banner">%1$s · %2$s</string>
+    <string name="action_sync_now">Sync Now</string>
+    <string name="action_log_out">Log Out</string>
+    <string name="action_delete_account">Delete Account</string>
+    <string name="settings_plan_pro_title">CrumbRatio Pro</string>
+    <string name="settings_plan_free_title">CrumbRatio Free</string>
+    <string name="settings_plan_pro_subtitle">Reverse bake planner, crumb journal, printable cards &amp; AI crumb lab active.</string>
+    <string name="settings_plan_free_subtitle">Compare Free vs Pro for reverse scheduling, crumb journal &amp; printable bench cards.</string>
+    <string name="action_manage_plan_benefits">Manage Plan &amp; Benefits</string>
+    <string name="action_view_pro_benefits">View Pro Plans &amp; Benefits</string>
+    <string name="settings_data_title">Data, Exports &amp; Privacy</string>
+    <string name="settings_data_subtitle">Portable JSON formula packs, printable bench cards &amp; legal notices</string>
+    <string name="action_export_json">Export JSON Pack</string>
+    <string name="action_import_json">Import JSON</string>
+    <string name="action_export_pdf">Export PDF Card</string>
+    <string name="action_export_png">Export PNG Card</string>
+    <string name="action_pdf_png_pro">PDF / PNG Cards (Pro)</string>
+    <string name="action_clear_export_cache">Clear Export Cache</string>
+    <string name="action_privacy_policy">Privacy Policy</string>
+    <string name="action_terms_of_service">Terms of Service</string>
+    <string name="settings_prefs_title">Bench Preferences</string>
+    <string name="pref_use_celsius_title">Use Celsius (°C)</string>
+    <string name="pref_use_celsius_subtitle">Switch off for Fahrenheit (°F) in DDT &amp; fermentation tools</string>
+    <string name="pref_notifications_title">Local Fold Notifications</string>
+    <string name="pref_notifications_subtitle">Show \'Mark Fold Done\' &amp; \'+15 min\' actions during active bakes</string>
+    <string name="pref_haptics_title">Tactile Haptics</string>
+    <string name="pref_haptics_subtitle">Subtle detents on hydration steppers &amp; fold completion</string>
+    <string name="pref_dynamic_color_title">Material You Dynamic Color</string>
+    <string name="pref_dynamic_color_subtitle">Off by default to preserve Hearth Bakery flour &amp; crust palette</string>
+    <string name="pref_theme_mode_label">Theme Mode</string>
+    <string name="settings_language_title">Language</string>
+    <string name="settings_language_change">Change</string>
+    <string name="settings_language_dialog_title">App Language</string>
+    <string name="language_system_default">System Default</string>
+    <string name="settings_about_title">About CrumbRatio</string>
+    <string name="settings_version_format">Version %1$s (%2$d) · %3$s</string>
+    <string name="action_rate_app">Rate App</string>
+    <string name="action_share">Share</string>
+    <string name="action_feedback">Feedback</string>
+    <string name="action_oss_licenses">Open-Source Licenses</string>
+    <string name="settings_dev_title">Developer / Preview</string>
+    <string name="settings_dev_subtitle">Preview Free &amp; Pro features locally</string>
+    <string name="cd_collapse">Collapse</string>
+    <string name="cd_expand">Expand</string>
+    <string name="settings_tier_pro">Active Tier: PRO PREVIEW</string>
+    <string name="settings_tier_free">Active Tier: FREE</string>
+    <string name="settings_dev_channel_ai">Channel: %1$s · AI: %2$s</string>
+    <string name="share_subject" formatted="false">CrumbRatio — Offline Sourdough &amp; Baker\'s % Calculator</string>
+    <string name="share_body" formatted="false">Bake consistent sourdough offline with CrumbRatio (baker\'s %, DDT water temp, &amp; fold timer): https://github.com/maansinghsidhu/crumb-ratio</string>
+    <string name="share_chooser_title">Share CrumbRatio</string>
+    <string name="feedback_subject">CrumbRatio v%1$s Feedback</string>
+    <string name="feedback_chooser_title">Send Feedback</string>
+    <string name="dialog_logout_title">Log Out of Cloud Sync?</string>
+    <string name="dialog_logout_body">Your formulas, starter feed logs, and bake journal entries stay safely saved on this device. Cloud backup will pause until you sign back in.</string>
+    <string name="dialog_delete_step1_title">Delete Cloud Account?</string>
+    <string name="dialog_delete_step1_body">This permanently deletes your CrumbRatio cloud account and removes all synced cloud backups and preferences.</string>
+    <string name="dialog_delete_step1_preserve">Local formulas and journal entries on this device are preserved.</string>
+    <string name="action_keep_account">Keep Account</string>
+    <string name="dialog_delete_step2_title">Final Confirmation</string>
+    <string name="dialog_delete_step2_body">Cloud credentials and all synced formulas, preferences, and journal backups will be permanently erased.</string>
+    <string name="dialog_delete_step2_ack">I understand this cloud deletion cannot be undone.</string>
+    <string name="action_delete_permanently">Delete Permanently</string>
+    <string name="dialog_clear_cache_title">Clear Export Cache?</string>
+    <string name="dialog_clear_cache_body">Removes temporary PDF, PNG, and JSON export files from app cache. Your saved formulas and journal entries are not affected.</string>
+    <string name="action_clear_cache">Clear Cache</string>
+    <string name="dialog_import_json_title">Import Recipe Pack JSON</string>
+    <string name="dialog_import_json_label">Paste CrumbRatio JSON pack</string>
+
+    <!-- Legal Dialog -->
+    <string name="legal_privacy_title">Privacy Policy</string>
+    <string name="legal_terms_title">Terms of Service</string>
+    <string name="legal_licenses_title">Open-Source Licenses</string>
+    <string name="legal_privacy_p1">CrumbRatio is designed offline-first. Your baker\'s formulas, DDT math, fermentation timers, and crumb journal entries are stored locally on your device in an encrypted-at-rest Android Room database.</string>
+    <string name="legal_privacy_foss">FOSS Edition Guarantee: This build contains zero analytics, zero advertising SDKs, zero Google Play Services, and makes zero background network connections.</string>
+    <string name="legal_privacy_play_sync">Optional Cloud Sync (Google Play Edition): Account sign-in is strictly optional. If you choose to sign in with Google or Email/Password, only your account identifier and the formulas, journal entries, and bench preferences you sync are stored in CrumbRatio\'s isolated cloud database.</string>
+    <string name="legal_privacy_play_delete">Account Deletion: You can permanently delete your cloud account and all synced cloud records at any time from Settings → Account &amp; Cloud Sync → Delete Account.</string>
+    <string name="legal_privacy_no_sell">No Personal Data Sold: CrumbRatio never sells, rents, or shares your recipes or personal information with third-party data brokers or advertisers.</string>
+    <string name="legal_terms_p1">1. Purpose: CrumbRatio provides baking math, hydration calculations, fermentation timelines, and optional AI crumb diagnostics for informational and culinary use.</string>
+    <string name="legal_terms_p2">2. Your Formulas &amp; Content: You retain full ownership of every custom bread formula, tasting note, and bake journal entry you create or export.</string>
+    <string name="legal_terms_p3">3. Subscriptions &amp; Previews: Core scaling, DDT water temperature, 26+ bundled recipes, and the fold timer are free forever. Optional Pro upgrades unlock advanced planning and export tools.</string>
+    <string name="legal_terms_p4">4. Food Safety: Always verify internal bread temperatures and kitchen food-safety practices independently when baking.</string>
+    <string name="license_apache_2">Apache License 2.0</string>
+    <string name="license_sil_ofl">SIL Open Font License 1.1</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_optional_backup">OPTIONAL BACKUP</string>
+    <string name="cd_continue_offline">Continue offline</string>
+    <string name="auth_hero_create">Create Your Baker\'s Account</string>
+    <string name="auth_hero_signin">Back Up Your Hearth Ledger</string>
+    <string name="auth_hero_body" formatted="false">CrumbRatio always works 100% offline. Sign in optionally to keep custom formulas, starter logs, and bake journals backed up across devices.</string>
+    <string name="auth_continue_google">Continue with Google</string>
+    <string name="auth_or_with_email">OR WITH EMAIL</string>
+    <string name="auth_forgot_password">Forgot Password?</string>
+    <string name="auth_action_create_account">Create Account</string>
+    <string name="auth_action_sign_in_email">Sign In with Email</string>
+    <string name="auth_action_sign_in">Sign In</string>
+    <string name="auth_label_kitchen_name">Baker / Kitchen Name</string>
+    <string name="auth_label_email">Email Address</string>
+    <string name="auth_label_password">Password (6+ characters)</string>
+    <string name="cd_hide_password">Hide password</string>
+    <string name="cd_show_password">Show password</string>
+    <string name="auth_reset_sent_inline">Reset instructions sent to %1$s.</string>
+    <string name="auth_continue_without_account">Continue Without Account (Offline Mode)</string>
+    <string name="dialog_reset_password_title">Reset Password</string>
+    <string name="dialog_reset_password_body">Enter your account email to receive a password reset link.</string>
+    <string name="action_send_reset_link">Send Reset Link</string>
+    <string name="reauth_title">Verify Your Identity</string>
+    <string name="reauth_body">Before permanently deleting your cloud data and account, please verify your recent sign-in.</string>
+    <string name="reauth_google_delete">Verify with Google &amp; Delete</string>
+    <string name="reauth_current_password">Current Password</string>
+    <string name="reauth_verify_delete">Verify &amp; Delete</string>
+
+    <!-- Subscription Screen -->
+    <string name="cd_back_to_settings">Back to Settings</string>
+    <string name="subscription_title">CrumbRatio Plans</string>
+    <string name="subscription_badge_pro">ACTIVE PLAN: PRO</string>
+    <string name="subscription_badge_free">ACTIVE PLAN: FREE</string>
+    <string name="subscription_hero_pro">Artisan Pro Bench Unlocked</string>
+    <string name="subscription_hero_free">Upgrade to CrumbRatio Pro</string>
+    <string name="subscription_hero_foss_body">FOSS builds include full local Pro preview testing offline.</string>
+    <string name="subscription_hero_play_body">Unlock reverse-time bake planning, crumb journal analytics, printable cards, and AI crumb diagnostics.</string>
+    <string name="subscription_comparison_title">Free vs Pro Comparison</string>
+    <string name="subscription_comparison_subtitle">Generous offline core tools, plus advanced artisan planning</string>
+    <string name="subscription_col_feature">Feature</string>
+    <string name="subscription_col_free">Free</string>
+    <string name="subscription_col_pro">Pro</string>
+    <string name="subscription_status_included">Included</string>
+    <string name="subscription_feat_bakers_pct" formatted="false">Baker\'s % &amp; Multi-Flour Wheel</string>
+    <string name="subscription_feat_scaling">Instant Loaf &amp; Banneton Scaling</string>
+    <string name="subscription_feat_ddt_catalog">DDT Water Temp &amp; 26+ Formulas</string>
+    <string name="subscription_feat_fold_widget">Fold Timer &amp; Glance Widget</string>
+    <string name="subscription_feat_reverse">Reverse-Time Bake Planner</string>
+    <string name="subscription_feat_starter">Starter Feeding Ratio &amp; Kinetics</string>
+    <string name="subscription_feat_journal">Crumb Journal &amp; Formula Compare</string>
+    <string name="subscription_feat_cards">Printable PDF / PNG Kitchen Cards</string>
+    <string name="subscription_feat_ai">AI Crumb Troubleshooter</string>
+    <string name="subscription_plan_options_title">Plan Options (Preview)</string>
+    <string name="plan_monthly_title">Monthly</string>
+    <string name="plan_monthly_price">$2.99 / mo</string>
+    <string name="plan_yearly_title">Yearly</string>
+    <string name="plan_yearly_price">$19.99 / yr</string>
+    <string name="plan_yearly_badge" formatted="false">SAVE 44%</string>
+    <string name="plan_lifetime_title">Lifetime</string>
+    <string name="plan_lifetime_price">$39.99 once</string>
+    <string name="plan_lifetime_badge">ONE-TIME</string>
+    <string name="subscription_cta_switch_free">Pro Active · Switch Back to Free</string>
+    <string name="subscription_cta_preview_pro">Preview %1$s Pro Free</string>
+    <string name="action_restore_purchases">Restore Purchases</string>
+    <string name="action_manage_plan">Manage Plan</string>
+
+    <!-- ViewModel & Account Status Messages -->
+    <string name="status_started_bake">Started bake timer for %1$s.</string>
+    <string name="status_extended_fold">Extended active fold timer by +15 min.</string>
+    <string name="status_logged_starter">Logged %1$s starter feeding.</string>
+    <string name="status_saved_formula">Saved \'%1$s\' to library.</string>
+    <string name="status_imported_formulas">Imported %1$d formula(s).</string>
+    <string name="status_import_failed">Import failed: %1$s</string>
+    <string name="status_added_journal">Added bake to Crumb Journal.</string>
+    <string name="status_pro_restored">CrumbRatio Pro plan restored.</string>
+    <string name="status_no_prior_pro">No prior Pro purchase found on this device.</string>
+    <string name="status_exported_pdf">Exported printable PDF card.</string>
+    <string name="status_exported_png">Exported printable PNG recipe card.</string>
+    <string name="status_exported_json">Exported JSON recipe pack (%1$d formulas).</string>
+    <string name="status_export_error">Export error: %1$s</string>
+    <string name="status_switched_tier">Switched plan to %1$s.</string>
+    <string name="status_signed_in_as">Signed in as %1$s.</string>
+    <string name="status_welcome_back">Welcome back, %1$s.</string>
+    <string name="status_account_created">Account created for %1$s.</string>
+    <string name="status_password_reset_sent">Password reset link sent to %1$s.</string>
+    <string name="status_cloud_synced">Cloud backup synced (%1$d custom, %2$d journal).</string>
+    <string name="status_cloud_sync_paused">Cloud sync paused. Local data is safe.</string>
+    <string name="status_signed_out">Signed out. Your local formulas and bake journal remain safe on this device.</string>
+    <string name="status_account_deleted">Cloud account deleted. Returned to offline guest mode.</string>
+    <string name="status_cache_cleared">Cleared temporary export cache (%1$s freed).</string>
+    <string name="status_generic_error">Unable to complete request. Please try again.</string>
 </resources>

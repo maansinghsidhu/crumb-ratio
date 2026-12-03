@@ -38,8 +38,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.crumbratio.R
 import io.appfactory.crumbratio.domain.model.FlourType
 import io.appfactory.crumbratio.domain.model.FormulaCategory
 import io.appfactory.crumbratio.domain.model.PanPreset
@@ -107,7 +109,7 @@ fun ScaleFormulaScreen(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit
 
     if (showSaveDialog) {
         SaveFormulaDialog(
-            defaultName = "${state.activeFormula.name} (Custom)",
+            defaultName = stringResource(R.string.dialog_save_formula_default_name, state.activeFormula.name),
             defaultCategory = state.activeFormula.category,
             onDismiss = { showSaveDialog = false },
             onConfirm = { name, category, desc ->
@@ -132,14 +134,14 @@ private fun QuickStartBanner(onDismiss: () -> Unit) {
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Offline Hearth Baker's Bench",
+                    text = stringResource(R.string.onboarding_title),
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = "Tap the wheel to inspect flours, scale by weight or banneton, then launch your fold timer.",
+                    text = stringResource(R.string.onboarding_subtitle),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
@@ -150,7 +152,7 @@ private fun QuickStartBanner(onDismiss: () -> Unit) {
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Close,
-                    contentDescription = "Dismiss welcome tip",
+                    contentDescription = stringResource(R.string.cd_dismiss_welcome_tip),
                     tint = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
             }
@@ -169,7 +171,7 @@ private fun HeroFormulaWheelCard(state: CrumbRatioUiState, onAction: (CrumbActio
             Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
                 Text(
                     text =
-                    state.activeFormula.category.label
+                    stringResource(state.activeFormula.category.labelRes)
                         .uppercase(),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.secondary,
@@ -190,7 +192,7 @@ private fun HeroFormulaWheelCard(state: CrumbRatioUiState, onAction: (CrumbActio
             ) {
                 Icon(
                     imageVector = Icons.Rounded.BookmarkAdd,
-                    contentDescription = "Save custom formula",
+                    contentDescription = stringResource(R.string.cd_save_custom_formula),
                     tint = MaterialTheme.colorScheme.primary,
                 )
             }
@@ -203,18 +205,18 @@ private fun HeroFormulaWheelCard(state: CrumbRatioUiState, onAction: (CrumbActio
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             SummaryStatPill(
-                label = "Total Flour",
-                value = "${state.breakdown.totalFlourG.toInt()} g",
+                label = stringResource(R.string.stat_total_flour),
+                value = stringResource(R.string.unit_grams_value, state.breakdown.totalFlourG.toInt()),
                 modifier = Modifier.weight(1f),
             )
             SummaryStatPill(
-                label = "Total Water",
-                value = "${state.breakdown.totalWaterG.toInt()} g",
+                label = stringResource(R.string.stat_total_water),
+                value = stringResource(R.string.unit_grams_value, state.breakdown.totalWaterG.toInt()),
                 modifier = Modifier.weight(1f),
             )
             SummaryStatPill(
-                label = "Per Loaf",
-                value = "${state.breakdown.weightPerLoafG.toInt()} g",
+                label = stringResource(R.string.stat_per_loaf),
+                value = stringResource(R.string.unit_grams_value, state.breakdown.weightPerLoafG.toInt()),
                 modifier = Modifier.weight(1f),
             )
         }
@@ -225,7 +227,7 @@ private fun HeroFormulaWheelCard(state: CrumbRatioUiState, onAction: (CrumbActio
         ) {
             Icon(Icons.Rounded.PlayArrow, contentDescription = null)
             Text(
-                text = " Start Bake & Fold Timer",
+                text = " " + stringResource(R.string.cta_start_bake_timer),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -268,8 +270,8 @@ private fun SummaryStatPill(label: String, value: String, modifier: Modifier = M
 private fun ScalingControlsCard(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit) {
     HearthCard {
         EditorialSectionHeader(
-            title = "Instant Dough Scaling",
-            subtitle = "Scale by total dough weight, loaf count, or banneton/pan size",
+            title = stringResource(R.string.scale_section_title),
+            subtitle = stringResource(R.string.scale_section_subtitle),
         )
         Spacer(modifier = Modifier.height(10.dp))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -283,7 +285,9 @@ private fun ScalingControlsCard(state: CrumbRatioUiState, onAction: (CrumbAction
                 FilterChip(
                     selected = state.scalingMode == mode,
                     onClick = { onAction(CrumbAction.SetScalingMode(mode)) },
-                    label = { Text(mode.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    label = {
+                        Text(stringResource(mode.labelRes), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    },
                     modifier = Modifier.testTag(tag),
                 )
             }
@@ -299,8 +303,8 @@ private fun ScalingModeBody(state: CrumbRatioUiState, onAction: (CrumbAction) ->
     when (state.scalingMode) {
         ScalingMode.TOTAL_WEIGHT -> {
             MetricStepperRow(
-                label = "Target Total Dough",
-                valueText = "${state.breakdown.totalDoughWeightG.toInt()} g",
+                label = stringResource(R.string.label_target_total_dough),
+                valueText = stringResource(R.string.unit_grams_value, state.breakdown.totalDoughWeightG.toInt()),
                 onDecrement = { onAction(CrumbAction.AdjustTotalWeight(-50.0)) },
                 onIncrement = { onAction(CrumbAction.AdjustTotalWeight(50.0)) },
                 decrementTag = "weight_decrement_btn",
@@ -310,7 +314,7 @@ private fun ScalingModeBody(state: CrumbRatioUiState, onAction: (CrumbAction) ->
         }
         ScalingMode.LOAF_COUNT -> {
             MetricStepperRow(
-                label = "Loaf / Ball Count",
+                label = stringResource(R.string.label_loaf_ball_count),
                 valueText = "${state.loafCount}",
                 onDecrement = { onAction(CrumbAction.AdjustLoafCount(-1)) },
                 onIncrement = { onAction(CrumbAction.AdjustLoafCount(1)) },
@@ -320,15 +324,15 @@ private fun ScalingModeBody(state: CrumbRatioUiState, onAction: (CrumbAction) ->
             )
             Spacer(modifier = Modifier.height(6.dp))
             MetricStepperRow(
-                label = "Weight per Loaf",
-                valueText = "${state.weightPerLoafG.toInt()} g",
+                label = stringResource(R.string.label_weight_per_loaf),
+                valueText = stringResource(R.string.unit_grams_value, state.weightPerLoafG.toInt()),
                 onDecrement = { onAction(CrumbAction.AdjustWeightPerLoaf(-50.0)) },
                 onIncrement = { onAction(CrumbAction.AdjustWeightPerLoaf(50.0)) },
             )
         }
         ScalingMode.PAN_BANNETON -> {
             MetricStepperRow(
-                label = "Number of Pans",
+                label = stringResource(R.string.label_number_of_pans),
                 valueText = "${state.loafCount}",
                 onDecrement = { onAction(CrumbAction.AdjustLoafCount(-1)) },
                 onIncrement = { onAction(CrumbAction.AdjustLoafCount(1)) },
@@ -344,7 +348,11 @@ private fun ScalingModeBody(state: CrumbRatioUiState, onAction: (CrumbAction) ->
                         onClick = { onAction(CrumbAction.SelectPanPreset(preset)) },
                         label = {
                             Text(
-                                "${preset.label} (${preset.targetDoughG.toInt()}g)",
+                                stringResource(
+                                    R.string.pan_preset_chip_format,
+                                    stringResource(preset.labelRes),
+                                    preset.targetDoughG.toInt(),
+                                ),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
@@ -365,12 +373,12 @@ private fun HydrationAndFlourCard(
 ) {
     HearthCard {
         EditorialSectionHeader(
-            title = "Hydration, Levain & Flour Blend",
-            subtitle = "True total hydration accounts for preferment flour & water",
+            title = stringResource(R.string.hydration_section_title),
+            subtitle = stringResource(R.string.hydration_section_subtitle),
         )
         Spacer(modifier = Modifier.height(10.dp))
         MetricStepperRow(
-            label = "True Hydration",
+            label = stringResource(R.string.label_true_hydration),
             valueText = "${state.activeFormula.waterPercent.toInt()}%",
             onDecrement = { onAction(CrumbAction.AdjustHydration(-1.0)) },
             onIncrement = { onAction(CrumbAction.AdjustHydration(1.0)) },
@@ -380,14 +388,14 @@ private fun HydrationAndFlourCard(
         )
         Spacer(modifier = Modifier.height(6.dp))
         MetricStepperRow(
-            label = "Sea Salt",
+            label = stringResource(R.string.label_sea_salt),
             valueText = "${state.activeFormula.saltPercent}%",
             onDecrement = { onAction(CrumbAction.AdjustSalt(-0.1)) },
             onIncrement = { onAction(CrumbAction.AdjustSalt(0.1)) },
         )
         Spacer(modifier = Modifier.height(10.dp))
         Text(
-            text = "Preferment Type",
+            text = stringResource(R.string.label_preferment_type),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -397,14 +405,14 @@ private fun HydrationAndFlourCard(
                 FilterChip(
                     selected = state.activeFormula.preferment.type == type,
                     onClick = { onAction(CrumbAction.SetPrefermentType(type)) },
-                    label = { Text(type.name.lowercase().replaceFirstChar { it.uppercase() }, maxLines = 1) },
+                    label = { Text(stringResource(type.chipLabelRes), maxLines = 1) },
                 )
             }
         }
         if (state.activeFormula.preferment.type != PrefermentType.NONE) {
             Spacer(modifier = Modifier.height(6.dp))
             MetricStepperRow(
-                label = "Preferment Flour Share",
+                label = stringResource(R.string.label_preferment_flour_share),
                 valueText = "${state.activeFormula.preferment.flourPercentOfTotal.toInt()}%",
                 onDecrement = { onAction(CrumbAction.AdjustPrefermentPercent(-2.0)) },
                 onIncrement = { onAction(CrumbAction.AdjustPrefermentPercent(2.0)) },
@@ -427,7 +435,7 @@ private fun FlourBlendEditorSection(
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(
-            text = "Flour Blend (${state.activeFormula.flours.size})",
+            text = stringResource(R.string.label_flour_blend_count, state.activeFormula.flours.size),
             style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
@@ -439,7 +447,7 @@ private fun FlourBlendEditorSection(
             modifier = Modifier.sizeIn(minHeight = 48.dp),
         ) {
             Icon(Icons.Rounded.Add, contentDescription = null)
-            Text(" Add Flour", maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(" " + stringResource(R.string.action_add_flour), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
     Spacer(modifier = Modifier.height(6.dp))
@@ -463,20 +471,35 @@ private fun FlourBlendEditorSection(
 private fun WeightsLedgerCard(state: CrumbRatioUiState) {
     HearthCard(modifier = Modifier.testTag("weights_ledger_card")) {
         EditorialSectionHeader(
-            title = "Baker's Weight Ledger",
+            title = stringResource(R.string.weights_ledger_title),
             subtitle =
-            "Total Baker's %: ${state.breakdown.totalBakerPercent}% · " +
-                "Whole Grain: ${state.breakdown.wholeGrainPercent.toInt()}%",
+            stringResource(
+                R.string.weights_ledger_subtitle,
+                state.breakdown.totalBakerPercent.toString(),
+                state.breakdown.wholeGrainPercent.toInt(),
+            ),
         )
         Spacer(modifier = Modifier.height(8.dp))
         state.breakdown.rows.forEach { row ->
             LedgerIngredientRow(
-                name = row.label,
+                name = localizedLedgerRowLabel(row.label),
                 grams = row.grams,
                 percent = row.bakerPercent,
             )
         }
     }
+}
+
+@Composable
+private fun localizedLedgerRowLabel(rawLabel: String): String = when (rawLabel) {
+    "Water (Direct Mix)" -> stringResource(R.string.ledger_water_direct)
+    "  ↳ Preferment Flour" -> stringResource(R.string.ledger_preferment_flour)
+    "  ↳ Preferment Water" -> stringResource(R.string.ledger_preferment_water)
+    "Fine Sea Salt" -> stringResource(R.string.ledger_fine_sea_salt)
+    "Instant Yeast" -> stringResource(R.string.ledger_instant_yeast)
+    "Olive Oil / Butter" -> stringResource(R.string.ledger_olive_oil_butter)
+    "Honey / Sugar" -> stringResource(R.string.ledger_honey_sugar)
+    else -> rawLabel
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -487,7 +510,7 @@ private fun AddFlourDialog(onDismiss: () -> Unit, onConfirm: (String, FlourType,
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Add Flour to Blend") },
+        title = { Text(stringResource(R.string.dialog_add_flour_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 FlowRow(
@@ -498,14 +521,14 @@ private fun AddFlourDialog(onDismiss: () -> Unit, onConfirm: (String, FlourType,
                         FilterChip(
                             selected = selectedType == type,
                             onClick = { selectedType = type },
-                            label = { Text(type.displayName, maxLines = 1) },
+                            label = { Text(stringResource(type.displayNameRes), maxLines = 1) },
                         )
                     }
                 }
                 OutlinedTextField(
                     value = customName,
                     onValueChange = { customName = it },
-                    label = { Text("Optional Mill / Label") },
+                    label = { Text(stringResource(R.string.dialog_add_flour_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -513,11 +536,11 @@ private fun AddFlourDialog(onDismiss: () -> Unit, onConfirm: (String, FlourType,
         },
         confirmButton = {
             TextButton(onClick = { onConfirm(customName, selectedType, 15.0) }) {
-                Text("Add (15%)")
+                Text(stringResource(R.string.dialog_add_flour_confirm))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
@@ -536,20 +559,20 @@ private fun SaveFormulaDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Save Custom Formula") },
+        title = { Text(stringResource(R.string.dialog_save_formula_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Formula Name") },
+                    label = { Text(stringResource(R.string.dialog_save_formula_name_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 OutlinedTextField(
                     value = description,
                     onValueChange = { description = it },
-                    label = { Text("Tasting / Method Notes") },
+                    label = { Text(stringResource(R.string.dialog_save_formula_notes_label)) },
                     maxLines = 2,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -561,17 +584,19 @@ private fun SaveFormulaDialog(
                         FilterChip(
                             selected = category == cat,
                             onClick = { category = cat },
-                            label = { Text(cat.label, maxLines = 1) },
+                            label = { Text(stringResource(cat.labelRes), maxLines = 1) },
                         )
                     }
                 }
             }
         },
         confirmButton = {
-            TextButton(onClick = { onConfirm(name, category, description) }) { Text("Save") }
+            TextButton(onClick = { onConfirm(name, category, description) }) {
+                Text(stringResource(R.string.action_save))
+            }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }

@@ -1,0 +1,1 @@
+Lançamento v1.0.0 do CrumbRatio! Motor de % de padeiro multifarinha, cálculo de água DDT, timer de dobras e diário offline.

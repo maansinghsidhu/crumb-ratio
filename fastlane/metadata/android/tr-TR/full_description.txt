@@ -1,0 +1,16 @@
+CrumbRatio; artizan fırıncılar ve ekşi maya tutkunları için geliştirilmiş çevrimdışı fırıncı yüzdesi, gerçek hidrasyon hesaplayıcı, fermantasyon katlama zamanlayıcı ve DDT su sıcaklığı planlayıcısıdır.
+
+İster köy ekmeği, ciabatta, Napoli pizzası, focaccia ister tam çavdar ekmeği pişirin; CrumbRatio reklam veya zorunlu üyelik olmadan hassas fırıncılık matematiği sunar.
+
+TEMEL ÖZELLİKLER:
+- Fırıncı Yüzdesi Motoru: Çoklu un karışımlarını (ekmeklik, tam buğday, çavdar, kavılca), ekşi maya/levain hidrasyonunu, tuz, su ve katkıları hesaplayın.
+- Etkileşimli Un Karışımı Çarkı: Tahıl profilleri arasında görsel dağılım ve anlık oran ayarı.
+- Hedef Hamur Sıcaklığı (DDT) Hesaplayıcı: Ortam, un, maya sıcaklığı ve yoğurma sürtünmesine göre kesin su sıcaklığı.
+- 26+ Hazır Tarif: Çevrimdışı anında kullanıma hazır test edilmiş artizan reçeteler.
+- Katlama Zamanlayıcı ve Glance Widget: Yerel bildirimler ve ana ekran widget'ı ile fermantasyon takibi.
+- İsteğe Bağlı Pro Araçlar: Ters zamanlı pişirme planlayıcı ("Saat 08:00'de fırından çıksın"), maya besleme takibi, iç doku günlüğü ve yazdırılabilir PDF/PNG kartlar.
+- AI İç Doku Teşhisi: Fermantasyon ve hidrasyon analizi (Play sürümünde Gemini, FOSS sürümünde çevrimdışı kural motoru).
+- İsteğe Bağlı Bulut Yedekleme: Play sürümünde Google/E-posta ile güvenli yedekleme.
+
+GİZLİLİK VE AÇIK KAYNAK GARANTİSİ:
+CrumbRatio %100 açık kaynaklıdır. FOSS sürümü sıfır izleyici ve sıfır analiz içerir; hesap veya internet gerektirmez.

@@ -2,6 +2,7 @@ package io.appfactory.crumbratio.ui.screens.subscription
 
 import android.content.Intent
 import android.net.Uri
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -47,8 +48,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.crumbratio.R
 import io.appfactory.crumbratio.platform.AppTier
 import io.appfactory.crumbratio.platform.DistributionInfo
 import io.appfactory.crumbratio.ui.CrumbAction
@@ -59,10 +62,37 @@ import io.appfactory.crumbratio.ui.components.HearthWheatEmblem
 import io.appfactory.crumbratio.ui.components.LegalDocumentDialog
 import io.appfactory.crumbratio.ui.components.LegalDocumentType
 
-private enum class BillingPlanOption(val id: String, val title: String, val price: String, val badge: String?) {
-    MONTHLY("monthly", "Monthly", "$2.99 / mo", null),
-    YEARLY("yearly", "Yearly", "$19.99 / yr", "SAVE 44%"),
-    LIFETIME("lifetime", "Lifetime", "$39.99 once", "ONE-TIME"),
+private enum class BillingPlanOption(val id: String) {
+    MONTHLY("monthly"),
+    YEARLY("yearly"),
+    LIFETIME("lifetime"),
+    ;
+
+    @get:StringRes
+    val titleRes: Int
+        get() =
+            when (this) {
+                MONTHLY -> R.string.plan_monthly_title
+                YEARLY -> R.string.plan_yearly_title
+                LIFETIME -> R.string.plan_lifetime_title
+            }
+
+    @get:StringRes
+    val priceRes: Int
+        get() =
+            when (this) {
+                MONTHLY -> R.string.plan_monthly_price
+                YEARLY -> R.string.plan_yearly_price
+                LIFETIME -> R.string.plan_lifetime_price
+            }
+
+    val badgeRes: Int?
+        get() =
+            when (this) {
+                MONTHLY -> null
+                YEARLY -> R.string.plan_yearly_badge
+                LIFETIME -> R.string.plan_lifetime_badge
+            }
 }
 
 @Composable
@@ -128,10 +158,13 @@ private fun SubscriptionTopBar(onBack: () -> Unit) {
             onClick = onBack,
             modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).testTag("subscription_back_btn"),
         ) {
-            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back to Settings")
+            Icon(
+                Icons.AutoMirrored.Rounded.ArrowBack,
+                contentDescription = stringResource(R.string.cd_back_to_settings),
+            )
         }
         Text(
-            text = "CrumbRatio Plans",
+            text = stringResource(R.string.subscription_title),
             style = MaterialTheme.typography.headlineSmall,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -159,7 +192,10 @@ private fun PlanStatusHeroCard(state: CrumbRatioUiState) {
                     shape = RoundedCornerShape(8.dp),
                 ) {
                     Text(
-                        text = if (state.isPro) "ACTIVE PLAN: PRO" else "ACTIVE PLAN: FREE",
+                        text =
+                        stringResource(
+                            if (state.isPro) R.string.subscription_badge_pro else R.string.subscription_badge_free,
+                        ),
                         style = MaterialTheme.typography.labelSmall,
                         color =
                         if (state.isPro) {
@@ -172,19 +208,23 @@ private fun PlanStatusHeroCard(state: CrumbRatioUiState) {
                     )
                 }
                 Text(
-                    text = if (state.isPro) "Artisan Pro Bench Unlocked" else "Upgrade to CrumbRatio Pro",
+                    text =
+                    stringResource(
+                        if (state.isPro) R.string.subscription_hero_pro else R.string.subscription_hero_free,
+                    ),
                     style = MaterialTheme.typography.titleLarge,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     text =
-                    if (DistributionInfo.IS_FOSS) {
-                        "FOSS builds include full local Pro preview testing offline."
-                    } else {
-                        "Unlock reverse-time bake planning, crumb journal analytics, printable cards, " +
-                            "and AI crumb diagnostics."
-                    },
+                    stringResource(
+                        if (DistributionInfo.IS_FOSS) {
+                            R.string.subscription_hero_foss_body
+                        } else {
+                            R.string.subscription_hero_play_body
+                        },
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -195,42 +235,48 @@ private fun PlanStatusHeroCard(state: CrumbRatioUiState) {
 
 @Composable
 private fun FeatureComparisonCard() {
+    val included = stringResource(R.string.subscription_status_included)
+    val proCol = stringResource(R.string.subscription_col_pro)
     val rows =
         listOf(
-            Triple("Baker's % & Multi-Flour Wheel", "Included", "Included"),
-            Triple("Instant Loaf & Banneton Scaling", "Included", "Included"),
-            Triple("DDT Water Temp & 26+ Formulas", "Included", "Included"),
-            Triple("Fold Timer & Glance Widget", "Included", "Included"),
-            Triple("Reverse-Time Bake Planner", "—", "Pro"),
-            Triple("Starter Feeding Ratio & Kinetics", "—", "Pro"),
-            Triple("Crumb Journal & Formula Compare", "—", "Pro"),
-            Triple("Printable PDF / PNG Kitchen Cards", "—", "Pro"),
-            Triple("AI Crumb Troubleshooter", "—", "Pro"),
+            Triple(stringResource(R.string.subscription_feat_bakers_pct), included, included),
+            Triple(stringResource(R.string.subscription_feat_scaling), included, included),
+            Triple(stringResource(R.string.subscription_feat_ddt_catalog), included, included),
+            Triple(stringResource(R.string.subscription_feat_fold_widget), included, included),
+            Triple(stringResource(R.string.subscription_feat_reverse), "—", proCol),
+            Triple(stringResource(R.string.subscription_feat_starter), "—", proCol),
+            Triple(stringResource(R.string.subscription_feat_journal), "—", proCol),
+            Triple(stringResource(R.string.subscription_feat_cards), "—", proCol),
+            Triple(stringResource(R.string.subscription_feat_ai), "—", proCol),
         )
 
     HearthCard {
         EditorialSectionHeader(
-            title = "Free vs Pro Comparison",
-            subtitle = "Generous offline core tools, plus advanced artisan planning",
+            title = stringResource(R.string.subscription_comparison_title),
+            subtitle = stringResource(R.string.subscription_comparison_subtitle),
         )
         Spacer(modifier = Modifier.height(10.dp))
         Row(modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp)) {
-            Text("Feature", style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
             Text(
-                text = "Free",
+                stringResource(R.string.subscription_col_feature),
+                style = MaterialTheme.typography.labelLarge,
+                modifier = Modifier.weight(1f),
+            )
+            Text(
+                text = stringResource(R.string.subscription_col_free),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.width(64.dp),
             )
             Text(
-                text = "Pro",
+                text = proCol,
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.secondary,
                 modifier = Modifier.width(44.dp),
             )
         }
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        rows.forEach { (feature, freeCol, proCol) ->
+        rows.forEach { (feature, freeCol, proText) ->
             Row(
                 modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -248,7 +294,7 @@ private fun FeatureComparisonCard() {
                     modifier = Modifier.width(64.dp),
                 )
                 Text(
-                    text = proCol,
+                    text = proText,
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.secondary,
                     maxLines = 1,
@@ -264,7 +310,7 @@ private fun FeatureComparisonCard() {
 private fun PricingPreviewSection(selectedPlan: BillingPlanOption, onSelectPlan: (BillingPlanOption) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
-            text = "Plan Options (Preview)",
+            text = stringResource(R.string.subscription_plan_options_title),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onBackground,
         )
@@ -319,10 +365,10 @@ private fun PricingPreviewSection(selectedPlan: BillingPlanOption, onSelectPlan:
                             },
                         )
                         Column {
-                            Text(option.title, style = MaterialTheme.typography.titleSmall)
-                            option.badge?.let { badge ->
+                            Text(stringResource(option.titleRes), style = MaterialTheme.typography.titleSmall)
+                            option.badgeRes?.let { badgeRes ->
                                 Text(
-                                    text = badge,
+                                    text = stringResource(badgeRes),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.secondary,
                                 )
@@ -330,7 +376,7 @@ private fun PricingPreviewSection(selectedPlan: BillingPlanOption, onSelectPlan:
                         }
                     }
                     Text(
-                        text = option.price,
+                        text = stringResource(option.priceRes),
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
@@ -372,9 +418,9 @@ private fun SubscriptionActionsSection(
             Text(
                 text =
                 if (state.isPro) {
-                    "Pro Active · Switch Back to Free"
+                    stringResource(R.string.subscription_cta_switch_free)
                 } else {
-                    "Preview ${selectedPlan.title} Pro Free"
+                    stringResource(R.string.subscription_cta_preview_pro, stringResource(selectedPlan.titleRes))
                 },
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -390,14 +436,14 @@ private fun SubscriptionActionsSection(
                 onClick = { onAction(CrumbAction.RestorePurchases) },
                 modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("restore_purchases_btn"),
             ) {
-                Text("Restore Purchases", maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.action_restore_purchases), maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             if (!DistributionInfo.IS_FOSS) {
                 OutlinedButton(
                     onClick = onManagePlaySubscription,
                     modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("manage_subscription_btn"),
                 ) {
-                    Text("Manage Plan", maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.action_manage_plan), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -407,10 +453,10 @@ private fun SubscriptionActionsSection(
             horizontalArrangement = Arrangement.Center,
         ) {
             TextButton(onClick = { onOpenLegal(LegalDocumentType.TERMS) }) {
-                Text("Terms of Service")
+                Text(stringResource(R.string.action_terms_of_service))
             }
             TextButton(onClick = { onOpenLegal(LegalDocumentType.PRIVACY) }) {
-                Text("Privacy Policy")
+                Text(stringResource(R.string.action_privacy_policy))
             }
         }
     }

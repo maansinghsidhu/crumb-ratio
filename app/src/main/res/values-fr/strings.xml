@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CrumbRatio</string>
+
+    <!-- App Shortcuts & Widget -->
+    <string name="shortcut_quick_scale_short">Calcul rapide</string>
+    <string name="shortcut_quick_scale_long">Adapter rapidement la formule</string>
+    <string name="shortcut_ddt_short">Temp. eau DDT</string>
+    <string name="shortcut_ddt_long">Calculateur de température de base (DDT)</string>
+    <string name="shortcut_start_bake_short">Démarrer fournée</string>
+    <string name="shortcut_start_bake_long">Ouvrir le minuteur de rabats et pointage</string>
+    <string name="widget_active_bake_description">Étape active et prochain rabat</string>
+    <string name="widget_title_active_bake">CrumbRatio · Fournée active</string>
+    <string name="widget_no_active_bake">Aucune fournée active</string>
+    <string name="widget_tap_to_start">Toucher pour démarrer une formule</string>
+    <string name="widget_zero_stages">0 / 0 étapes</string>
+    <string name="widget_all_stages_complete">Toutes les étapes de fermentation terminées</string>
+    <string name="widget_paused_min_left">En pause · %1$dm restantes</string>
+    <string name="widget_due_now">Maintenant · Toucher pour valider</string>
+    <string name="widget_next_fold_min">Prochain rabat dans %1$dm</string>
+    <string name="widget_bake_complete">Cuisson terminée</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">Minuteur de fermentation et rabats</string>
+    <string name="notif_channel_description">Rappels hors ligne pour les rabats et les étapes de pointage.</string>
+    <string name="notif_bake_complete_title">Cuisson terminée</string>
+    <string name="notif_stage_body">%1$s · %2$s (%3$d min)</string>
+    <string name="notif_done_body">%1$s — Toutes les étapes de fermentation sont terminées !</string>
+    <string name="notif_action_mark_fold_done">Rabat effectué</string>
+    <string name="notif_action_snooze_15_min">+15 min</string>
+
+    <!-- Bottom Navigation & Sub-tabs -->
+    <string name="nav_scale">Pétrin</string>
+    <string name="nav_formulas">Recettes</string>
+    <string name="nav_bake">Cuisson</string>
+    <string name="nav_journal">Journal</string>
+    <string name="nav_settings">Réglages</string>
+    <string name="bake_subtab_ddt">Temp. DDT</string>
+    <string name="bake_subtab_timer">Minuteur</string>
+    <string name="bake_subtab_reverse">Plan inversé</string>
+    <string name="journal_subtab_log">Journal</string>
+    <string name="journal_subtab_ai">Labo IA</string>
+
+    <!-- Domain Enums -->
+    <string name="flour_type_bread">Farine de force</string>
+    <string name="flour_type_all_purpose">Farine T55/T65</string>
+    <string name="flour_type_whole_wheat">Blé complet</string>
+    <string name="flour_type_rye">Seigle noir</string>
+    <string name="flour_type_spelt_einkorn">Épeautre / Petit épeautre</string>
+    <string name="flour_type_tipo_00">Tipo 00</string>
+    <string name="flour_type_semolina">Semoule</string>
+
+    <string name="preferment_none_full">Pâte directe (sans pré-ferment)</string>
+    <string name="preferment_levain_full">Levain naturel</string>
+    <string name="preferment_poolish_full">Poolish</string>
+    <string name="preferment_biga_full">Biga</string>
+    <string name="preferment_chip_none">Aucun</string>
+    <string name="preferment_chip_levain">Levain</string>
+    <string name="preferment_chip_poolish">Poolish</string>
+    <string name="preferment_chip_biga">Biga</string>
+
+    <string name="category_sourdough">Levain</string>
+    <string name="category_rustic">Rustique</string>
+    <string name="category_pizza">Pizza</string>
+    <string name="category_enriched">Enrichie</string>
+    <string name="category_flatbread">Pain plat</string>
+    <string name="category_rye_grain">Seigle &amp; graines</string>
+
+    <string name="scaling_mode_total_weight">Poids total</string>
+    <string name="scaling_mode_loaf_count">Par pâtons</string>
+    <string name="scaling_mode_pan_banneton">Moule / Banneton</string>
+
+    <string name="pan_banneton_9_round">Banneton rond 9\"</string>
+    <string name="pan_banneton_10_oval">Banneton ovale 10\"</string>
+    <string name="pan_loaf_tin_9x5">Moule à cake 9x5\"</string>
+    <string name="pan_focaccia_13x9">Plaque Focaccia 13x9\"</string>
+    <string name="pan_pizza_12_neapolitan">Pâton napolitain 12\"</string>
+    <string name="pan_pizza_detroit_10x14">Moule Detroit 10x14\"</string>
+
+    <string name="mixer_hand_mix">Pétrissage main / Rubaud</string>
+    <string name="mixer_spiral">Pétrin spirale</string>
+    <string name="mixer_stand">Robot pâtissier (crochet)</string>
+    <string name="mixer_intensive">Pétrissage intensif</string>
+
+    <string name="water_status_ice">Eau glacée requise</string>
+    <string name="water_status_chilled">Eau très fraîche</string>
+    <string name="water_status_cool">Eau fraîche du robinet</string>
+    <string name="water_status_room">Eau tempérée</string>
+    <string name="water_status_warm">Eau tiède</string>
+    <string name="water_status_hot">Trop chaud — baissez la DDT</string>
+
+    <string name="water_advisory_ice" formatted="false">Remplacez 20-35% de l\'eau par de la glace pilée pour éviter d\'échauffer la pâte.</string>
+    <string name="water_advisory_chilled">Utilisez de l\'eau réfrigérée pour garder le pointage maîtrisé.</string>
+    <string name="water_advisory_cool">L\'eau fraîche atteint la DDT cible en douceur sans stresser le gluten.</string>
+    <string name="water_advisory_room">Plage idéale à température ambiante pour une fermentation régulière.</string>
+    <string name="water_advisory_warm">L\'eau tiède réchauffe une farine froide ; vérifiez au thermomètre.</string>
+    <string name="water_advisory_hot">Au-dessus de 42 °C, la levure risque de souffrir ; tiédissez plutôt le bol.</string>
+
+    <string name="symptom_gummy_crumb">Mie gommeuse / humide</string>
+    <string name="symptom_dense_flat">Pain dense et plat</string>
+    <string name="symptom_fools_crumb">Fausse mie (trous + base dense)</string>
+    <string name="symptom_overproofed_collapse">Sur-fermenté / affaissé</string>
+    <string name="symptom_no_oven_spring">Faible pousse / sans grigne</string>
+    <string name="symptom_too_sour">Trop acide / acétique</string>
+    <string name="symptom_sticky_unmanageable">Trop collante au façonnage</string>
+
+    <string name="auth_provider_google">Google</string>
+    <string name="auth_provider_email">E-mail et mot de passe</string>
+    <string name="auth_provider_local_preview">Aperçu local</string>
+    <string name="auth_provider_foss_local">Appareil hors ligne</string>
+
+    <string name="sync_status_idle">Prêt</string>
+    <string name="sync_status_syncing">Synchronisation...</string>
+    <string name="sync_status_synced">Synchronisé</string>
+    <string name="sync_status_error">Synchro en pause</string>
+
+    <string name="theme_system">Système</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+
+    <!-- Common Actions & Components -->
+    <string name="action_cancel">Annuler</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_close">Fermer</string>
+    <string name="action_continue">Continuer</string>
+    <string name="action_import">Importer</string>
+    <string name="cd_decrease_metric">Diminuer %1$s</string>
+    <string name="cd_increase_metric">Augmenter %1$s</string>
+    <string name="ledger_grams_format">%1$sg</string>
+    <string name="ledger_percent_format">%1$s%%</string>
+    <string name="badge_pro_preview">APERÇU PRO</string>
+    <string name="cta_try_pro_preview">Essayer les fonctions Pro (Aperçu)</string>
+
+    <!-- Hydration Wheel -->
+    <string name="cd_hydration_wheel">Roue d\'hydratation %1$s%% sur %2$d farines</string>
+    <string name="wheel_true_hydration">HYDRATATION RÉELLE</string>
+    <string name="wheel_grams_total">%1$s g au total</string>
+    <string name="unit_grams_value">%1$d g</string>
+    <string name="unit_grams_compact">%1$dg</string>
+
+    <!-- Scale Formula Screen -->
+    <string name="onboarding_title">Établi du boulanger hors ligne</string>
+    <string name="onboarding_subtitle">Touchez la roue pour inspecter les farines, adaptez le poids ou le banneton, puis lancez le minuteur.</string>
+    <string name="cd_dismiss_welcome_tip">Masquer l\'astuce</string>
+    <string name="cd_save_custom_formula">Enregistrer la recette personnalisée</string>
+    <string name="stat_total_flour">Farine totale</string>
+    <string name="stat_total_water">Eau totale</string>
+    <string name="stat_per_loaf">Par pain</string>
+    <string name="cta_start_bake_timer">Lancer fournée et rabats</string>
+    <string name="scale_section_title">Mise à l\'échelle instantanée</string>
+    <string name="scale_section_subtitle">Adaptez par poids total, nombre de pâtons ou banneton/moule</string>
+    <string name="label_target_total_dough">Poids total visé</string>
+    <string name="label_loaf_ball_count">Nombre de pains / pâtons</string>
+    <string name="label_weight_per_loaf">Poids par pain</string>
+    <string name="label_number_of_pans">Nombre de moules</string>
+    <string name="pan_preset_chip_format">%1$s (%2$dg)</string>
+    <string name="hydration_section_title">Hydratation, levain et farines</string>
+    <string name="hydration_section_subtitle">L\'hydratation réelle inclut la farine et l\'eau du pré-ferment</string>
+    <string name="label_true_hydration">Hydratation réelle</string>
+    <string name="label_sea_salt">Sel marin</string>
+    <string name="label_preferment_type">Type de pré-ferment</string>
+    <string name="label_preferment_flour_share">Part de farine pré-fermentée</string>
+    <string name="label_flour_blend_count">Mélange de farines (%1$d)</string>
+    <string name="action_add_flour">Ajouter farine</string>
+    <string name="weights_ledger_title">Pesée du boulanger</string>
+    <string name="weights_ledger_subtitle">%% Boulanger total : %1$s%% · Complète : %2$d%%</string>
+    <string name="ledger_water_direct">Eau (pétrissage direct)</string>
+    <string name="ledger_preferment_hyd">%1$s (%2$s%% hyd.)</string>
+    <string name="ledger_preferment_flour">  ↳ Farine du pré-ferment</string>
+    <string name="ledger_preferment_water">  ↳ Eau du pré-ferment</string>
+    <string name="ledger_fine_sea_salt">Sel marin fin</string>
+    <string name="ledger_instant_yeast">Levure sèche instantanée</string>
+    <string name="ledger_olive_oil_butter">Huile d\'olive / Beurre</string>
+    <string name="ledger_honey_sugar">Miel / Sucre</string>
+    <string name="dialog_add_flour_title">Ajouter une farine au mélange</string>
+    <string name="dialog_add_flour_label">Moulin / nom (optionnel)</string>
+    <string name="dialog_add_flour_confirm" formatted="false">Ajouter (15%)</string>
+    <string name="dialog_save_formula_title">Enregistrer la recette</string>
+    <string name="dialog_save_formula_default_name">%1$s (Perso)</string>
+    <string name="dialog_save_formula_name_label">Nom de la recette</string>
+    <string name="dialog_save_formula_notes_label">Notes de méthode / dégustation</string>
+
+    <!-- Formulas Library Screen -->
+    <string name="formulas_header_title">Carnet de recettes (%1$d)</string>
+    <string name="formulas_header_subtitle">Plus de 26 pains artisanaux, pizzas, levains et seigles hors ligne</string>
+    <string name="formulas_empty_title">Aucune recette pour \"%1$s\"</string>
+    <string name="formulas_empty_subtitle">Effacez la recherche ou changez de catégorie.</string>
+    <string name="formulas_search_placeholder">Chercher Boule, Ciabatta, Pizza, Seigle...</string>
+    <string name="filter_all">Toutes</string>
+    <string name="badge_hydration_pct">%1$d%% Hyd</string>
+    <string name="badge_active">ACTIVE</string>
+    <string name="cd_toggle_favorite">Basculer favori %1$s</string>
+    <string name="cd_delete_custom_formula">Supprimer recette perso</string>
+
+    <!-- Bake Tools Screen -->
+    <string name="ddt_result_header">TEMP. D\'EAU REQUISE (FACTEUR %1$d)</string>
+    <string name="ddt_inputs_title">Températures du fournil et des ingrédients</string>
+    <string name="ddt_inputs_subtitle">Réglez pièce, farine, levain et échauffement de pétrissage</string>
+    <string name="label_desired_dough_temp">Temp. de pâte souhaitée (DDT)</string>
+    <string name="label_ambient_room_temp">Temp. ambiante du fournil</string>
+    <string name="label_flour_temperature">Température de la farine</string>
+    <string name="label_include_levain_starter">Inclure levain / chef</string>
+    <string name="label_starter_levain_temp">Temp. du levain</string>
+    <string name="label_mixer_friction_factor">Échauffement pétrin (%1$s)</string>
+    <string name="fold_timer_empty_title">Minuteur de pointage et rabats</string>
+    <string name="fold_timer_empty_subtitle">Aucune fournée active. Démarrez avec : %1$s.</string>
+    <string name="action_start_formula">Lancer %1$s</string>
+    <string name="fold_timer_bake_complete">Cuisson terminée !</string>
+    <string name="action_finish_clear_bake">Terminer et réinitialiser</string>
+    <string name="action_mark_fold_done">Rabat effectué</string>
+    <string name="action_snooze_15m">+15m</string>
+    <string name="action_resume">Reprendre</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_end_bake">Arrêter</string>
+    <string name="stage_rail_title">Étapes de fermentation</string>
+    <string name="duration_minutes_short">%1$dm</string>
+    <string name="duration_hours_short">%1$dh</string>
+    <string name="reverse_pro_title">Planificateur inversé et cinétique</string>
+    <string name="reverse_pro_summary">Choisissez l\'heure de sortie du four (ex. 8h00) pour calculer rafraîchi, autolyse, rabats, froid et vitesse.</string>
+    <string name="reverse_planner_title">Planificateur inversé</string>
+    <string name="reverse_planner_subtitle">Durée totale : %1$sh · Pointage est. : %2$sh</string>
+    <string name="label_target_oven_out_hour">Heure de défournement visée</string>
+    <string name="label_kitchen_ambient_temp">Temp. ambiante de cuisine</string>
+    <string name="label_cold_retard_fridge">Pointage retardé (frigo)</string>
+    <string name="reverse_rate_line">Vitesse : %1$sx · %2$s</string>
+    <string name="reverse_timeline_title">Calendrier calculé</string>
+    <string name="starter_tracker_title">Suivi des rafraîchis de levain</string>
+    <string name="starter_tracker_subtitle">Enregistrez les ratios 1:1:1 à 1:5:5 et l\'heure du pic</string>
+    <string name="starter_peak_note">Pic est. ~%1$sh</string>
+    <string name="action_log_starter_feed">Noter rafraîchi %1$s (25g : %2$dg : %3$dg)</string>
+    <string name="starter_log_row">%1$s · %2$dg / %3$dg · %4$s</string>
+
+    <!-- Journal & AI Crumb Lab Screen -->
+    <string name="journal_pro_title">Journal de mie, comparateur et Labo IA</string>
+    <string name="journal_pro_summary">Notez vos pains, temp./humidité, comparez deux recettes et consultez le Diagnostic IA de mie (%1$s).</string>
+    <string name="journal_header_title">Journal de mie et fournées</string>
+    <string name="journal_header_subtitle">Suivez alvéolage, croûte, température et humidité à chaque fournée</string>
+    <string name="action_log_bake_for">Noter une fournée de %1$s</string>
+    <string name="journal_empty_title">Votre journal de boulangerie est prêt</string>
+    <string name="journal_empty_subtitle">Ajoutez votre première fournée ci-dessus pour suivre l\'hydratation, la mie et l\'ambiance.</string>
+    <string name="journal_meta_format">%1$s%% hyd. · %2$dg · %3$s · %4$d%% HR</string>
+    <string name="cd_delete_journal_entry">Supprimer l\'entrée du journal</string>
+    <string name="journal_crust_prefix">Croûte : %1$s</string>
+    <string name="journal_crumb_prefix">Mie : %1$s</string>
+    <string name="journal_photo_ref_prefix">Réf. photo : %1$s</string>
+    <string name="compare_title">Comparaison côte à côte</string>
+    <string name="compare_subtitle">Comparez hydratation, fermentation et temp. de cuisson</string>
+    <string name="compare_chip_a">A : %1$s</string>
+    <string name="compare_chip_b">B : %1$s</string>
+    <string name="compare_metric_hydration">Hydratation</string>
+    <string name="compare_metric_salt">Sel</string>
+    <string name="compare_metric_bulk_time">Pointage</string>
+    <string name="compare_metric_cold_retard">Froid (frigo)</string>
+    <string name="compare_metric_bake_temp">Temp. four</string>
+    <string name="ai_lab_title">Diagnostic IA levain et mie</string>
+    <string name="ai_lab_subtitle">Moteur : %1$s</string>
+    <string name="ai_symptom_label">Symptôme observé</string>
+    <string name="ai_actual_bulk_label">Durée réelle du pointage</string>
+    <string name="ai_actual_bulk_value">%1$s h</string>
+    <string name="ai_notes_label">Notes optionnelles (grigne, farine, four)</string>
+    <string name="action_diagnose_formula">Diagnostiquer %1$s</string>
+    <string name="ai_report_badge">%1$s · %2$s</string>
+    <string name="ai_immediate_fixes">Actions immédiates</string>
+    <string name="ai_next_bake_adjustments">Réglages pour la prochaine fournée</string>
+    <string name="ai_bullet_item">• %1$s</string>
+    <string name="dialog_journal_title">Ajouter une entrée au journal</string>
+    <string name="dialog_journal_rating">Note de la mie</string>
+    <string name="dialog_journal_rating_value">%1$d / 5</string>
+    <string name="dialog_journal_humidity">Humidité de la pièce</string>
+    <string name="dialog_journal_humidity_value">%1$d%%</string>
+    <string name="dialog_journal_crust_label">Notes croûte et grigne</string>
+    <string name="dialog_journal_crumb_label">Structure de mie et arômes</string>
+    <string name="dialog_journal_photo_label">Tag / réf. photo (optionnel)</string>
+    <string name="action_save_entry">Enregistrer</string>
+
+    <!-- Settings Screen & Dialogs -->
+    <string name="settings_foss_title" formatted="false">Établi 100% hors ligne</string>
+    <string name="settings_foss_subtitle">L\'édition FOSS stocke recettes et journaux localement sans aucun traceur.</string>
+    <string name="action_export_backup">Exporter sauvegarde</string>
+    <string name="action_import_backup">Importer sauvegarde</string>
+    <string name="settings_account_title">Compte et synchro cloud</string>
+    <string name="settings_account_subtitle">Sauvegarde optionnelle pour recettes perso, levain et journal</string>
+    <string name="settings_account_offline_note">CrumbRatio fonctionne hors ligne sans compte. Connectez-vous pour synchroniser vos recettes entre appareils.</string>
+    <string name="action_sign_in_create">Se connecter / Créer un compte</string>
+    <string name="settings_account_identity_sub">%1$s · %2$s</string>
+    <string name="settings_sync_synced_at">Synchronisé %1$s</string>
+    <string name="settings_sync_not_yet">Pas encore synchronisé</string>
+    <string name="settings_sync_banner">%1$s · %2$s</string>
+    <string name="action_sync_now">Synchroniser</string>
+    <string name="action_log_out">Se déconnecter</string>
+    <string name="action_delete_account">Supprimer le compte</string>
+    <string name="settings_plan_pro_title">CrumbRatio Pro</string>
+    <string name="settings_plan_free_title">CrumbRatio Gratuit</string>
+    <string name="settings_plan_pro_subtitle">Planificateur inversé, journal, fiches imprimables et Labo IA actifs.</string>
+    <string name="settings_plan_free_subtitle">Comparez Gratuit vs Pro pour le plan inversé, le journal et les fiches cuisine.</string>
+    <string name="action_manage_plan_benefits">Gérer l\'offre et les avantages</string>
+    <string name="action_view_pro_benefits">Voir les offres Pro</string>
+    <string name="settings_data_title">Données, exports et confidentialité</string>
+    <string name="settings_data_subtitle">Packs JSON portables, fiches imprimables et mentions légales</string>
+    <string name="action_export_json">Exporter pack JSON</string>
+    <string name="action_import_json">Importer JSON</string>
+    <string name="action_export_pdf">Exporter fiche PDF</string>
+    <string name="action_export_png">Exporter fiche PNG</string>
+    <string name="action_pdf_png_pro">Fiches PDF / PNG (Pro)</string>
+    <string name="action_clear_export_cache">Vider le cache</string>
+    <string name="action_privacy_policy">Confidentialité</string>
+    <string name="action_terms_of_service">Conditions d\'utilisation</string>
+    <string name="settings_prefs_title">Préférences du fournil</string>
+    <string name="pref_use_celsius_title">Utiliser Celsius (°C)</string>
+    <string name="pref_use_celsius_subtitle">Désactiver pour Fahrenheit (°F) dans DDT et fermentation</string>
+    <string name="pref_notifications_title">Notifications locales de rabats</string>
+    <string name="pref_notifications_subtitle">Afficher \'Rabat effectué\' et \'+15 min\' pendant la fournée</string>
+    <string name="pref_haptics_title">Retours haptiques</string>
+    <string name="pref_haptics_subtitle">Légères vibrations sur les boutons d\'hydratation et rabats</string>
+    <string name="pref_dynamic_color_title">Couleurs dynamiques Material You</string>
+    <string name="pref_dynamic_color_subtitle">Désactivé par défaut pour préserver la palette Hearth Bakery</string>
+    <string name="pref_theme_mode_label">Thème</string>
+    <string name="settings_language_title">Langue</string>
+    <string name="settings_language_change">Modifier</string>
+    <string name="settings_language_dialog_title">Langue de l\'application</string>
+    <string name="language_system_default">Par défaut du système</string>
+    <string name="settings_about_title">À propos de CrumbRatio</string>
+    <string name="settings_version_format">Version %1$s (%2$d) · %3$s</string>
+    <string name="action_rate_app">Noter l\'app</string>
+    <string name="action_share">Partager</string>
+    <string name="action_feedback">Avis</string>
+    <string name="action_oss_licenses">Licences open source</string>
+    <string name="settings_dev_title">Développeur / Aperçu</string>
+    <string name="settings_dev_subtitle">Tester Gratuit et Pro localement</string>
+    <string name="cd_collapse">Réduire</string>
+    <string name="cd_expand">Développer</string>
+    <string name="settings_tier_pro">Niveau actif : APERÇU PRO</string>
+    <string name="settings_tier_free">Niveau actif : GRATUIT</string>
+    <string name="settings_dev_channel_ai">Canal : %1$s · IA : %2$s</string>
+    <string name="share_subject" formatted="false">CrumbRatio — Calculateur hors ligne de levain et % boulanger</string>
+    <string name="share_body" formatted="false">Réussissez vos pains au levain hors ligne avec CrumbRatio (% boulanger, temp. DDT et minuteur de rabats) : https://github.com/maansinghsidhu/crumb-ratio</string>
+    <string name="share_chooser_title">Partager CrumbRatio</string>
+    <string name="feedback_subject">Retour CrumbRatio v%1$s</string>
+    <string name="feedback_chooser_title">Envoyer un avis</string>
+    <string name="dialog_logout_title">Se déconnecter du cloud ?</string>
+    <string name="dialog_logout_body">Vos recettes, rafraîchis et entrées du journal restent enregistrés sur cet appareil. La sauvegarde cloud sera mise en pause.</string>
+    <string name="dialog_delete_step1_title">Supprimer le compte cloud ?</string>
+    <string name="dialog_delete_step1_body">Supprime définitivement votre compte cloud CrumbRatio et toutes les sauvegardes et préférences synchronisées.</string>
+    <string name="dialog_delete_step1_preserve">Les recettes locales et le journal sur cet appareil sont conservés.</string>
+    <string name="action_keep_account">Garder le compte</string>
+    <string name="dialog_delete_step2_title">Confirmation finale</string>
+    <string name="dialog_delete_step2_body">Les identifiants cloud et toutes les données synchronisées seront définitivement effacés.</string>
+    <string name="dialog_delete_step2_ack">Je comprends que cette suppression dans le cloud est irréversible.</string>
+    <string name="action_delete_permanently">Supprimer définitivement</string>
+    <string name="dialog_clear_cache_title">Vider le cache d\'export ?</string>
+    <string name="dialog_clear_cache_body">Supprime les fichiers PDF, PNG et JSON temporaires du cache. Vos recettes et votre journal ne sont pas touchés.</string>
+    <string name="action_clear_cache">Vider le cache</string>
+    <string name="dialog_import_json_title">Importer un pack JSON</string>
+    <string name="dialog_import_json_label">Coller le pack JSON CrumbRatio</string>
+
+    <!-- Legal Dialog -->
+    <string name="legal_privacy_title">Politique de confidentialité</string>
+    <string name="legal_terms_title">Conditions d\'utilisation</string>
+    <string name="legal_licenses_title">Licences open source</string>
+    <string name="legal_privacy_p1">CrumbRatio est conçu hors ligne d\'abord. Vos formules, calculs DDT, minuteurs et journal de mie sont stockés localement dans une base Android Room.</string>
+    <string name="legal_privacy_foss">Garantie FOSS : Cette version ne contient aucune analyse, aucun SDK publicitaire ni Google Play Services, et n\'effectue aucune connexion en arrière-plan.</string>
+    <string name="legal_privacy_play_sync">Synchro cloud optionnelle (Google Play) : La connexion est facultative. Si vous vous connectez avec Google ou par e-mail, seuls votre identifiant et vos données synchronisées sont stockés dans la base isolée de CrumbRatio.</string>
+    <string name="legal_privacy_play_delete">Suppression de compte : Vous pouvez supprimer votre compte et vos données cloud à tout moment dans Réglages → Compte et synchro cloud → Supprimer le compte.</string>
+    <string name="legal_privacy_no_sell">Aucune vente de données : CrumbRatio ne vend, ne loue et ne partage jamais vos recettes ou informations avec des tiers ou annonceurs.</string>
+    <string name="legal_terms_p1">1. Objet : CrumbRatio fournit des calculs boulangers, d\'hydratation, de fermentation et un diagnostic IA optionnel à titre informatif et culinaire.</string>
+    <string name="legal_terms_p2">2. Vos formules : Vous conservez l\'entière propriété de toutes vos recettes, notes et entrées de journal créées ou exportées.</string>
+    <string name="legal_terms_p3">3. Abonnements et aperçus : Les calculs, la température DDT, +26 recettes et le minuteur sont gratuits à vie. L\'option Pro débloque la planification avancée.</string>
+    <string name="legal_terms_p4">4. Sécurité alimentaire : Vérifiez toujours la température à cœur du pain et les règles d\'hygiène en cuisine.</string>
+    <string name="license_apache_2">Licence Apache 2.0</string>
+    <string name="license_sil_ofl">Licence SIL Open Font 1.1</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_optional_backup">SAUVEGARDE OPTIONNELLE</string>
+    <string name="cd_continue_offline">Continuer hors ligne</string>
+    <string name="auth_hero_create">Créez votre compte boulanger</string>
+    <string name="auth_hero_signin">Sauvegardez votre carnet</string>
+    <string name="auth_hero_body" formatted="false">CrumbRatio fonctionne toujours 100% hors ligne. Connectez-vous pour sauvegarder vos recettes, suivis de levain et journaux entre appareils.</string>
+    <string name="auth_continue_google">Continuer avec Google</string>
+    <string name="auth_or_with_email">OU PAR E-MAIL</string>
+    <string name="auth_forgot_password">Mot de passe oublié ?</string>
+    <string name="auth_action_create_account">Créer un compte</string>
+    <string name="auth_action_sign_in_email">Connexion par e-mail</string>
+    <string name="auth_action_sign_in">Se connecter</string>
+    <string name="auth_label_kitchen_name">Nom du boulanger / fournil</string>
+    <string name="auth_label_email">Adresse e-mail</string>
+    <string name="auth_label_password">Mot de passe (6+ caractères)</string>
+    <string name="cd_hide_password">Masquer le mot de passe</string>
+    <string name="cd_show_password">Afficher le mot de passe</string>
+    <string name="auth_reset_sent_inline">Instructions envoyées à %1$s.</string>
+    <string name="auth_continue_without_account">Continuer sans compte (Mode hors ligne)</string>
+    <string name="dialog_reset_password_title">Réinitialiser le mot de passe</string>
+    <string name="dialog_reset_password_body">Saisissez votre adresse e-mail pour recevoir un lien de réinitialisation.</string>
+    <string name="action_send_reset_link">Envoyer le lien</string>
+    <string name="reauth_title">Vérifiez votre identité</string>
+    <string name="reauth_body">Avant de supprimer définitivement vos données et votre compte cloud, veuillez confirmer votre connexion récente.</string>
+    <string name="reauth_google_delete">Vérifier avec Google et supprimer</string>
+    <string name="reauth_current_password">Mot de passe actuel</string>
+    <string name="reauth_verify_delete">Vérifier et supprimer</string>
+
+    <!-- Subscription Screen -->
+    <string name="cd_back_to_settings">Retour aux réglages</string>
+    <string name="subscription_title">Offres CrumbRatio</string>
+    <string name="subscription_badge_pro">OFFRE ACTIVE : PRO</string>
+    <string name="subscription_badge_free">OFFRE ACTIVE : GRATUIT</string>
+    <string name="subscription_hero_pro">Établi Pro artisanal débloqué</string>
+    <string name="subscription_hero_free">Passer à CrumbRatio Pro</string>
+    <string name="subscription_hero_foss_body">Les versions FOSS incluent l\'aperçu local complet de Pro hors ligne.</string>
+    <string name="subscription_hero_play_body">Débloquez le planificateur inversé, le journal analytique, les fiches imprimables et le diagnostic IA.</string>
+    <string name="subscription_comparison_title">Comparatif Gratuit vs Pro</string>
+    <string name="subscription_comparison_subtitle">Des outils hors ligne complets et une planification avancée</string>
+    <string name="subscription_col_feature">Fonctionnalité</string>
+    <string name="subscription_col_free">Gratuit</string>
+    <string name="subscription_col_pro">Pro</string>
+    <string name="subscription_status_included">Inclus</string>
+    <string name="subscription_feat_bakers_pct" formatted="false">% boulanger et roue multifarine</string>
+    <string name="subscription_feat_scaling">Mise à l\'échelle par pain et banneton</string>
+    <string name="subscription_feat_ddt_catalog">Temp. eau DDT et +26 recettes</string>
+    <string name="subscription_feat_fold_widget">Minuteur de rabats et widget Glance</string>
+    <string name="subscription_feat_reverse">Planificateur inversé de fournée</string>
+    <string name="subscription_feat_starter">Ratio de levain et cinétique</string>
+    <string name="subscription_feat_journal">Journal de mie et comparaison</string>
+    <string name="subscription_feat_cards">Fiches cuisine PDF / PNG</string>
+    <string name="subscription_feat_ai">Diagnostic IA de la mie</string>
+    <string name="subscription_plan_options_title">Options (Aperçu)</string>
+    <string name="plan_monthly_title">Mensuel</string>
+    <string name="plan_monthly_price">$2.99 / mois</string>
+    <string name="plan_yearly_title">Annuel</string>
+    <string name="plan_yearly_price">$19.99 / an</string>
+    <string name="plan_yearly_badge" formatted="false">ÉCONOMISEZ 44%</string>
+    <string name="plan_lifetime_title">À vie</string>
+    <string name="plan_lifetime_price">$39.99 une fois</string>
+    <string name="plan_lifetime_badge">PAIEMENT UNIQUE</string>
+    <string name="subscription_cta_switch_free">Pro actif · Revenir au Gratuit</string>
+    <string name="subscription_cta_preview_pro">Tester Pro %1$s gratuitement</string>
+    <string name="action_restore_purchases">Restaurer les achats</string>
+    <string name="action_manage_plan">Gérer l\'offre</string>
+
+    <!-- ViewModel & Account Status Messages -->
+    <string name="status_started_bake">Minuteur démarré pour %1$s.</string>
+    <string name="status_extended_fold">Minuteur de rabat prolongé de +15 min.</string>
+    <string name="status_logged_starter">Rafraîchi %1$s enregistré.</string>
+    <string name="status_saved_formula">\'%1$s\' enregistrée dans la bibliothèque.</string>
+    <string name="status_imported_formulas">%1$d recette(s) importée(s).</string>
+    <string name="status_import_failed">Échec de l\'import : %1$s</string>
+    <string name="status_added_journal">Fournée ajoutée au journal de mie.</string>
+    <string name="status_pro_restored">Offre CrumbRatio Pro restaurée.</string>
+    <string name="status_no_prior_pro">Aucun achat Pro précédent trouvé sur cet appareil.</string>
+    <string name="status_exported_pdf">Fiche PDF imprimable exportée.</string>
+    <string name="status_exported_png">Fiche recette PNG exportée.</string>
+    <string name="status_exported_json">Pack JSON exporté (%1$d recettes).</string>
+    <string name="status_export_error">Erreur d\'export : %1$s</string>
+    <string name="status_switched_tier">Offre basculée sur %1$s.</string>
+    <string name="status_signed_in_as">Connecté en tant que %1$s.</string>
+    <string name="status_welcome_back">Bon retour, %1$s.</string>
+    <string name="status_account_created">Compte créé pour %1$s.</string>
+    <string name="status_password_reset_sent">Lien de réinitialisation envoyé à %1$s.</string>
+    <string name="status_cloud_synced">Sauvegarde cloud effectuée (%1$d perso, %2$d journal).</string>
+    <string name="status_cloud_sync_paused">Synchro en pause. Données locales en sécurité.</string>
+    <string name="status_signed_out">Déconnecté. Vos recettes locales et votre journal restent sur cet appareil.</string>
+    <string name="status_account_deleted">Compte cloud supprimé. Mode invité hors ligne activé.</string>
+    <string name="status_cache_cleared">Cache temporaire vidé (%1$s libérés).</string>
+    <string name="status_generic_error">Impossible de traiter la demande. Veuillez réessayer.</string>
+</resources>

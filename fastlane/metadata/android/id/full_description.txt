@@ -1,0 +1,16 @@
+CrumbRatio adalah mesin persen baker & hidrasi asli offline, penjadwal lipatan fermentasi, dan perencana suhu air DDT yang dirancang untuk pembuat roti artisan.
+
+Baik Anda memanggang country boule, ciabatta, pizza Neapolitan, focaccia, maupun roti gandum hitam, CrumbRatio memberi perhitungan presisi tanpa iklan atau wajib daftar akun.
+
+FITUR UTAMA:
+- Mesin Persentase Baker: Hitung campuran multi-tepung (protein tinggi, gandum utuh, rye, spelt), hidrasi starter/levain, garam, air, dan isian.
+- Roda Tepung Interaktif: Visualisasi komposisi dan penyesuaian rasio tepung secara instan.
+- Kalkulator Desired Dough Temperature (DDT): Rumus suhu air akurat berdasarkan suhu ruang, tepung, starter, dan gesekan mixer.
+- 26+ Resep Bawaan: Formula artisan teruji siap dipakai langsung secara offline.
+- Timer Lipatan & Widget Glance: Hitung mundur fermentasi dan stretch-and-fold dengan notifikasi lokal serta widget layar utama.
+- Alat Pro Opsional: Perencana panggang mundur ("Roti matang jam 08:00"), pelacak pemberian makan starter, jurnal remah, dan kartu resep PDF/PNG siap cetak.
+- Pemecah Masalah Remah AI: Diagnosa durasi fermentasi dan hidrasi (Gemini via Firebase AI Logic di edisi Play, mesin aturan offline di FOSS).
+- Cadangan Cloud Opsional: Cadangan aman Google/Email opsional di edisi Play.
+
+JAMINAN PRIVASI & OPEN SOURCE:
+CrumbRatio 100% open source. Varian FOSS bebas pelacak, bebas analitik, dan tidak memerlukan akun maupun internet.

@@ -35,11 +35,13 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.appfactory.crumbratio.R
 import io.appfactory.crumbratio.data.preferences.ThemeMode
 import io.appfactory.crumbratio.platform.AccountState
 import io.appfactory.crumbratio.ui.components.LocalHapticsEnabled
@@ -137,7 +139,7 @@ fun AppRoot(
                 CenterAlignedTopAppBar(
                     title = {
                         Text(
-                            text = "CrumbRatio",
+                            text = stringResource(R.string.app_name),
                             style = MaterialTheme.typography.headlineSmall,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -242,11 +244,12 @@ private fun AppModalOverlays(
 private fun CrumbBottomBar(activeTab: CrumbTab, onSelectTab: (CrumbTab) -> Unit) {
     NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
         CrumbTab.entries.forEach { tab ->
+            val label = stringResource(tab.labelRes)
             NavigationBarItem(
                 selected = activeTab == tab,
                 onClick = { onSelectTab(tab) },
-                icon = { Icon(imageVector = iconForTab(tab), contentDescription = tab.label) },
-                label = { Text(text = tab.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                icon = { Icon(imageVector = iconForTab(tab), contentDescription = label) },
+                label = { Text(text = label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 modifier = Modifier.testTag("nav_${tab.route}"),
             )
         }

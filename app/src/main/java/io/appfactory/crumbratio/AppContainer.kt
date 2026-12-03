@@ -9,10 +9,12 @@ import io.appfactory.crumbratio.platform.AccountAuthRepository
 import io.appfactory.crumbratio.platform.AiAdvisorRepository
 import io.appfactory.crumbratio.platform.CloudSyncRepository
 import io.appfactory.crumbratio.platform.EntitlementRepository
+import io.appfactory.crumbratio.platform.InAppReviewHelper
 import io.appfactory.crumbratio.platform.LocalPreviewEntitlementRepository
 import io.appfactory.crumbratio.platform.PlatformAccountAuthRepository
 import io.appfactory.crumbratio.platform.PlatformAiAdvisorRepository
 import io.appfactory.crumbratio.platform.PlatformCloudSyncRepository
+import io.appfactory.crumbratio.platform.PlatformInAppReviewHelper
 
 class AppContainer(val appContext: Context) {
     val database: CrumbRatioDatabase by lazy { CrumbRatioDatabase.getInstance(appContext) }
@@ -30,4 +32,5 @@ class AppContainer(val appContext: Context) {
         )
     }
     val aiAdvisorRepository: AiAdvisorRepository by lazy { PlatformAiAdvisorRepository(appContext) }
+    val inAppReviewHelper: InAppReviewHelper by lazy { PlatformInAppReviewHelper() }
 }

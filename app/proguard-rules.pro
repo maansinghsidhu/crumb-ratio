@@ -46,3 +46,4 @@
 -dontwarn com.google.android.gms.**
 -dontwarn androidx.credentials.**
 -dontwarn com.google.android.libraries.identity.googleid.**
+-dontwarn com.google.android.play.**

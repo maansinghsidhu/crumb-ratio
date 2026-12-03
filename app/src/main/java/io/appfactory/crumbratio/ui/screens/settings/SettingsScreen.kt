@@ -134,7 +134,11 @@ fun SettingsScreen(
             )
         }
         item(key = "about_growth_card") { AboutAndGrowthCard(onOpenLegal = { activeLegalDoc = it }) }
-        item(key = "developer_preview_card") { CollapsibleDeveloperPreviewCard(state = state, onAction = onAction) }
+        if (BuildConfig.DEBUG || BuildConfig.FLAVOR == "foss") {
+            item(key = "developer_preview_card") {
+                CollapsibleDeveloperPreviewCard(state = state, onAction = onAction)
+            }
+        }
     }
 
     SettingsDialogsHost(

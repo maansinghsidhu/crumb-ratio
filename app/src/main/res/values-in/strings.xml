@@ -466,4 +466,6 @@
     <string name="subscription_cta_subscribe_pro">Berlangganan · %1$s</string>
     <string name="subscription_cta_manage_active_pro">Pro Aktif · Kelola di Google Play</string>
     <string name="subscription_renewal_disclosure">Diperpanjang otomatis sesuai harga paket terpilih kecuali dibatalkan minimal 24 jam sebelum akhir periode berjalan. Kelola atau batalkan kapan saja di Langganan Google Play.</string>
+    <string name="action_pick_crumb_photo">Pilih Foto Remah</string>
+    <string name="subscription_cta_start_trial">Mulai Uji Coba Gratis 7 Hari · %1$s</string>
 </resources>

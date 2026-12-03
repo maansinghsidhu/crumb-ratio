@@ -38,6 +38,28 @@ jobs:
           ./gradlew spotlessCheck detekt lintFossDebug
           testFossDebugUnitTest testPlayDebugUnitTest --no-daemon
 
+      - name: Google Play Policy & 13-Locale i18n Compliance Gate
+        run: |
+          python3 - <<'PY'
+          import pathlib, xml.etree.ElementTree as ET, sys
+          manifest = pathlib.Path("app/src/main/AndroidManifest.xml").read_text(encoding="utf-8")
+          forbidden = ["READ_EXTERNAL_STORAGE", "WRITE_EXTERNAL_STORAGE", "READ_MEDIA_IMAGES", "ACCESS_FINE_LOCATION", "QUERY_ALL_PACKAGES", "REQUEST_INSTALL_PACKAGES"]
+          for perm in forbidden:
+              assert perm not in manifest, f"Forbidden permission in AndroidManifest: {perm}"
+          assert "data_extraction_rules" in manifest, "Missing dataExtractionRules in AndroidManifest"
+          play_shortcuts = pathlib.Path("app/src/play/res/xml/shortcuts.xml").read_text(encoding="utf-8")
+          assert 'android:targetPackage="com.crumbratio"' in play_shortcuts, "Play shortcuts must target com.crumbratio"
+          res = pathlib.Path("app/src/main/res")
+          base_keys = {el.attrib["name"] for el in ET.parse(res / "values/strings.xml").getroot().findall("string")}
+          for locale_dir in sorted(res.glob("values-*")):
+              sf = locale_dir / "strings.xml"
+              if sf.exists():
+                  loc_keys = {el.attrib["name"] for el in ET.parse(sf).getroot().findall("string")}
+                  missing = sorted(base_keys - loc_keys)
+                  assert not missing, f"{locale_dir.name} missing keys: {missing[:5]}"
+          print(f"Play Policy & i18n gate passed ({len(base_keys)} keys across all locales).")
+          PY
+
       - name: Upload Lint Report on failure
         if: failure()
         uses: actions/upload-artifact@v4

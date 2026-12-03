@@ -466,4 +466,6 @@
     <string name="subscription_cta_subscribe_pro">구독하기 · %1$s</string>
     <string name="subscription_cta_manage_active_pro">Pro 활성 · Google Play에서 관리</string>
     <string name="subscription_renewal_disclosure">현재 기간 종료 최소 24시간 전에 취소하지 않으면 선택한 요금제 가격으로 자동 갱신됩니다. Google Play 정기 결제에서 언제든지 관리하거나 취소할 수 있습니다.</string>
+    <string name="action_pick_crumb_photo">크럼 사진 선택</string>
+    <string name="subscription_cta_start_trial">7일 무료 체험 시작 · %1$s</string>
 </resources>

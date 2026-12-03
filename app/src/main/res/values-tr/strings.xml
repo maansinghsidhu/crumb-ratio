@@ -466,4 +466,6 @@
     <string name="subscription_cta_subscribe_pro">Abone Ol · %1$s</string>
     <string name="subscription_cta_manage_active_pro">Pro Aktif · Google Play\'de Yönet</string>
     <string name="subscription_renewal_disclosure">Mevcut dönemin bitiminden en az 24 saat önce iptal edilmediği sürece seçilen plan fiyatından otomatik olarak yenilenir. Google Play Abonelikler üzerinden istediğiniz zaman yönetin veya iptal edin.</string>
+    <string name="action_pick_crumb_photo">Ekmek İçi Fotoğrafı Seç</string>
+    <string name="subscription_cta_start_trial">7 Günlük Ücretsiz Denemeyi Başlat · %1$s</string>
 </resources>

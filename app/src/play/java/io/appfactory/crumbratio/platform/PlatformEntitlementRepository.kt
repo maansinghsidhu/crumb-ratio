@@ -148,8 +148,9 @@ class PlatformEntitlementRepository(
                 ?: return Result.failure(
                     IllegalStateException("Subscription plan is not yet active on Google Play."),
                 )
+        val selectedOffer = selectPreferredOffer(details)
         val offerToken =
-            details.subscriptionOfferDetails?.firstOrNull()?.offerToken
+            selectedOffer?.offerToken
                 ?: return Result.failure(IllegalStateException("No eligible subscription offer found."))
         val productParams =
             BillingFlowParams.ProductDetailsParams
@@ -234,17 +235,19 @@ class PlatformEntitlementRepository(
         result.productDetailsList.orEmpty().forEach { details ->
             val plan = BillingPlan.fromProductId(details.productId) ?: return@forEach
             productDetailsByPlan[plan] = details
-            val price =
-                details.subscriptionOfferDetails
-                    ?.firstOrNull()
-                    ?.pricingPhases
-                    ?.pricingPhaseList
-                    ?.lastOrNull()
-                    ?.formattedPrice
+            val selectedOffer = selectPreferredOffer(details)
+            val phases = selectedOffer?.pricingPhases?.pricingPhaseList.orEmpty()
+            val price = phases.lastOrNull()?.formattedPrice
+            val hasFreeTrial = phases.any { it.priceAmountMicros == 0L }
             if (!price.isNullOrBlank()) {
                 val periodSuffix = if (plan == BillingPlan.MONTHLY) " / mo" else " / yr"
                 val displayPrice = if (price.contains("/")) price else "$price$periodSuffix"
-                offers[plan] = BillingProductOffer(plan = plan, formattedPrice = displayPrice)
+                offers[plan] =
+                    BillingProductOffer(
+                        plan = plan,
+                        formattedPrice = displayPrice,
+                        hasFreeTrial = hasFreeTrial,
+                    )
             }
         }
         _billingCatalog.value = BillingCatalogState(isConnected = true, offers = offers)
@@ -282,5 +285,12 @@ class PlatformEntitlementRepository(
         persistCachedEntitlement(hasAcknowledgedPro)
         _tier.value = if (hasAcknowledgedPro) AppTier.PRO else AppTier.FREE
         _source.value = if (hasAcknowledgedPro) EntitlementSource.PLAY_BILLING else EntitlementSource.DEFAULT_FREE
+    }
+
+    private fun selectPreferredOffer(details: ProductDetails): ProductDetails.SubscriptionOfferDetails? {
+        val offers = details.subscriptionOfferDetails.orEmpty()
+        return offers.firstOrNull { offer ->
+            offer.pricingPhases.pricingPhaseList.any { it.priceAmountMicros == 0L }
+        } ?: offers.firstOrNull()
     }
 }

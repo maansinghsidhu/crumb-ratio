@@ -466,4 +466,6 @@
     <string name="subscription_cta_subscribe_pro">Assinar · %1$s</string>
     <string name="subscription_cta_manage_active_pro">Pro ativo · Gerenciar no Google Play</string>
     <string name="subscription_renewal_disclosure">Renovação automática pelo preço do plano selecionado, salvo cancelamento com pelo menos 24 horas de antecedência. Gerencie ou cancele a qualquer momento em Assinaturas do Google Play.</string>
+    <string name="action_pick_crumb_photo">Escolher foto do miolo</string>
+    <string name="subscription_cta_start_trial">Iniciar teste grátis de 7 dias · %1$s</string>
 </resources>

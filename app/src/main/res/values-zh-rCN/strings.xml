@@ -466,4 +466,6 @@
     <string name="subscription_cta_subscribe_pro">订阅 · %1$s</string>
     <string name="subscription_cta_manage_active_pro">Pro 已启用 · 在 Google Play 管理</string>
     <string name="subscription_renewal_disclosure">除非在当前周期结束前至少 24 小时取消，否则将按所选方案价格自动续订。您可以随时在 Google Play 订阅中管理或取消。</string>
+    <string name="action_pick_crumb_photo">选择气孔照片</string>
+    <string name="subscription_cta_start_trial">开始 7 天免费试用 · %1$s</string>
 </resources>

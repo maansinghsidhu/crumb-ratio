@@ -466,4 +466,6 @@
     <string name="subscription_cta_subscribe_pro">Abbonati · %1$s</string>
     <string name="subscription_cta_manage_active_pro">Pro attivo · Gestisci su Google Play</string>
     <string name="subscription_renewal_disclosure">Si rinnova automaticamente al prezzo del piano scelto salvo annullamento almeno 24 ore prima della fine del periodo corrente. Gestisci o annulla in qualsiasi momento su Google Play.</string>
+    <string name="action_pick_crumb_photo">Scegli foto della mollica</string>
+    <string name="subscription_cta_start_trial">Inizia prova gratuita di 7 giorni · %1$s</string>
 </resources>

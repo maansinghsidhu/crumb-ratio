@@ -466,4 +466,6 @@
     <string name="subscription_cta_subscribe_pro">S\'abonner · %1$s</string>
     <string name="subscription_cta_manage_active_pro">Pro actif · Gérer sur Google Play</string>
     <string name="subscription_renewal_disclosure">Renouvellement automatique au tarif choisi sauf annulation au moins 24 heures avant la fin de la période en cours. Gérez ou annulez à tout moment dans Abonnements Google Play.</string>
+    <string name="action_pick_crumb_photo">Choisir une photo de mie</string>
+    <string name="subscription_cta_start_trial">Essai gratuit de 7 jours · %1$s</string>
 </resources>

@@ -491,18 +491,7 @@ private fun SubscriptionPrimaryButton(
     onSubscribe: () -> Unit,
     onManagePlaySubscription: () -> Unit,
 ) {
-    val selectedTitle = stringResource(selectedPlan.titleRes)
-    val selectedPrice =
-        state.billingCatalog.offers[selectedPlan.billingPlan]?.formattedPrice
-            ?: stringResource(selectedPlan.priceRes)
-    val buttonText =
-        when {
-            state.isBillingLive && state.isPro -> stringResource(R.string.subscription_cta_manage_active_pro)
-            state.isBillingLive ->
-                stringResource(R.string.subscription_cta_subscribe_pro, "$selectedTitle ($selectedPrice)")
-            state.isPro -> stringResource(R.string.subscription_cta_switch_free)
-            else -> stringResource(R.string.subscription_cta_preview_pro, selectedTitle)
-        }
+    val buttonText = resolvePrimaryButtonText(state = state, selectedPlan = selectedPlan)
     Button(
         onClick = {
             when {
@@ -521,5 +510,21 @@ private fun SubscriptionPrimaryButton(
         Icon(Icons.Rounded.AutoAwesome, contentDescription = null)
         Spacer(modifier = Modifier.sizeIn(minWidth = 8.dp))
         Text(text = buttonText, maxLines = 2, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+@Composable
+private fun resolvePrimaryButtonText(state: CrumbRatioUiState, selectedPlan: BillingPlanOption): String {
+    val selectedTitle = stringResource(selectedPlan.titleRes)
+    val selectedOffer = state.billingCatalog.offers[selectedPlan.billingPlan]
+    val selectedPrice = selectedOffer?.formattedPrice ?: stringResource(selectedPlan.priceRes)
+    return when {
+        state.isBillingLive && state.isPro -> stringResource(R.string.subscription_cta_manage_active_pro)
+        state.isBillingLive && selectedOffer?.hasFreeTrial == true ->
+            stringResource(R.string.subscription_cta_start_trial, selectedPrice)
+        state.isBillingLive ->
+            stringResource(R.string.subscription_cta_subscribe_pro, "$selectedTitle ($selectedPrice)")
+        state.isPro -> stringResource(R.string.subscription_cta_switch_free)
+        else -> stringResource(R.string.subscription_cta_preview_pro, selectedTitle)
     }
 }

@@ -1,5 +1,9 @@
 package io.appfactory.crumbratio.ui.screens.journal
 
+import android.content.Intent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -18,6 +22,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.AddPhotoAlternate
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Star
@@ -29,6 +34,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -44,6 +50,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -523,12 +530,9 @@ private fun AddJournalEntryDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                OutlinedTextField(
-                    value = photoLabel,
-                    onValueChange = { photoLabel = it },
-                    label = { Text(stringResource(R.string.dialog_journal_photo_label)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
+                CrumbPhotoPickerSection(
+                    photoLabel = photoLabel,
+                    onPhotoLabelChange = { photoLabel = it },
                 )
             }
         },
@@ -540,5 +544,41 @@ private fun AddJournalEntryDialog(
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
+    )
+}
+
+@Composable
+private fun CrumbPhotoPickerSection(photoLabel: String, onPhotoLabelChange: (String) -> Unit) {
+    val context = LocalContext.current
+    val photoPickerLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+            if (uri != null) {
+                runCatching {
+                    context.contentResolver.takePersistableUriPermission(
+                        uri,
+                        Intent.FLAG_GRANT_READ_URI_PERMISSION,
+                    )
+                }
+                onPhotoLabelChange(uri.toString())
+            }
+        }
+    OutlinedButton(
+        onClick = {
+            photoPickerLauncher.launch(
+                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
+            )
+        },
+        modifier = Modifier.fillMaxWidth().testTag("pick_crumb_photo_button"),
+    ) {
+        Icon(Icons.Rounded.AddPhotoAlternate, contentDescription = null)
+        Spacer(modifier = Modifier.sizeIn(minWidth = 8.dp))
+        Text(stringResource(R.string.action_pick_crumb_photo))
+    }
+    OutlinedTextField(
+        value = photoLabel,
+        onValueChange = onPhotoLabelChange,
+        label = { Text(stringResource(R.string.dialog_journal_photo_label)) },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
     )
 }

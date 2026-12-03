@@ -466,4 +466,6 @@
     <string name="subscription_cta_subscribe_pro">Suscribirse · %1$s</string>
     <string name="subscription_cta_manage_active_pro">Pro activo · Gestionar en Google Play</string>
     <string name="subscription_renewal_disclosure">Se renueva automáticamente al precio del plan seleccionado a menos que se cancele al menos 24 horas antes del final del período actual. Gestiona o cancela en cualquier momento en Suscripciones de Google Play.</string>
+    <string name="action_pick_crumb_photo">Elegir foto de miga</string>
+    <string name="subscription_cta_start_trial">Iniciar prueba gratis de 7 días · %1$s</string>
 </resources>

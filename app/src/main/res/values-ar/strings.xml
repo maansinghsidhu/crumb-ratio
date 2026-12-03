@@ -466,4 +466,6 @@
     <string name="subscription_cta_subscribe_pro">اشترك · %1$s</string>
     <string name="subscription_cta_manage_active_pro">Pro نشط · الإدارة عبر Google Play</string>
     <string name="subscription_renewal_disclosure">يتجدد تلقائياً بسعر الخطة المختارة ما لم يتم الإلغاء قبل 24 ساعة على الأقل من نهاية الفترة الحالية. يمكنك الإدارة أو الإلغاء في أي وقت عبر اشتراكات Google Play.</string>
+    <string name="action_pick_crumb_photo">اختر صورة للخبز</string>
+    <string name="subscription_cta_start_trial">ابدأ تجربة مجانية 7 أيام · %1$s</string>
 </resources>

@@ -466,4 +466,6 @@
     <string name="subscription_cta_subscribe_pro">Abonnieren · %1$s</string>
     <string name="subscription_cta_manage_active_pro">Pro aktiv · Bei Google Play verwalten</string>
     <string name="subscription_renewal_disclosure">Verlängert sich automatisch zum gewählten Preis, sofern nicht mindestens 24 Stunden vor Ablauf gekündigt wird. Jederzeit in Google Play-Abos verwaltbar oder kündbar.</string>
+    <string name="action_pick_crumb_photo">Krumenfoto auswählen</string>
+    <string name="subscription_cta_start_trial">7 Tage kostenlos testen · %1$s</string>
 </resources>

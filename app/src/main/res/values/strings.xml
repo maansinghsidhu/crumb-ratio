@@ -273,6 +273,7 @@
     <string name="dialog_journal_crust_label">Crust &amp; Ear Notes</string>
     <string name="dialog_journal_crumb_label">Crumb Structure &amp; Flavor</string>
     <string name="dialog_journal_photo_label">Photo Tag / File Ref (Optional)</string>
+    <string name="action_pick_crumb_photo">Pick Crumb Photo</string>
     <string name="action_save_entry">Save Entry</string>
 
     <!-- Settings Screen & Dialogs -->
@@ -436,6 +437,7 @@
     <string name="subscription_cta_switch_free">Pro Active · Switch Back to Free</string>
     <string name="subscription_cta_preview_pro">Preview %1$s Pro Free</string>
     <string name="subscription_cta_subscribe_pro">Subscribe · %1$s</string>
+    <string name="subscription_cta_start_trial">Start 7-Day Free Trial · %1$s</string>
     <string name="subscription_cta_manage_active_pro">Pro Active · Manage on Google Play</string>
     <string name="subscription_renewal_disclosure">Auto-renews at the selected plan price unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in Google Play Subscriptions.</string>
     <string name="action_restore_purchases">Restore Purchases</string>

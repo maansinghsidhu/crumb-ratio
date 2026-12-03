@@ -123,11 +123,11 @@ jobs:
 
           EXTRA_ARGS=""
           if [ "${{ inputs.skip_upload_aab }}" = "true" ]; then
-            EXTRA_ARGS="--skip_upload_aab true"
+            EXTRA_ARGS="--skip_upload_aab true --skip_upload_changelogs true --changes_not_sent_for_review true"
           else
             AAB=$(find app/build/outputs/bundle/playRelease -name "*.aab" | head -n 1)
             MAPPING="app/build/outputs/mapping/playRelease/mapping.txt"
-            EXTRA_ARGS="--aab $AAB --mapping $MAPPING"
+            EXTRA_ARGS="--aab $AAB --mapping $MAPPING --changes_not_sent_for_review true"
           fi
 
           fastlane supply \

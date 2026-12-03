@@ -460,4 +460,10 @@
     <string name="status_account_deleted">Compte cloud supprimé. Mode invité hors ligne activé.</string>
     <string name="status_cache_cleared">Cache temporaire vidé (%1$s libérés).</string>
     <string name="status_generic_error">Impossible de traiter la demande. Veuillez réessayer.</string>
+    <string name="badge_pro_live">CRUMBRATIO PRO</string>
+    <string name="cta_upgrade_pro">Passer à Pro</string>
+    <string name="subscription_plan_options_live_title">Choisissez votre forfait</string>
+    <string name="subscription_cta_subscribe_pro">S\'abonner · %1$s</string>
+    <string name="subscription_cta_manage_active_pro">Pro actif · Gérer sur Google Play</string>
+    <string name="subscription_renewal_disclosure">Renouvellement automatique au tarif choisi sauf annulation au moins 24 heures avant la fin de la période en cours. Gérez ou annulez à tout moment dans Abonnements Google Play.</string>
 </resources>

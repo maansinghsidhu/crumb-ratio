@@ -239,10 +239,12 @@ class PlatformEntitlementRepository(
                     ?.firstOrNull()
                     ?.pricingPhases
                     ?.pricingPhaseList
-                    ?.firstOrNull()
+                    ?.lastOrNull()
                     ?.formattedPrice
             if (!price.isNullOrBlank()) {
-                offers[plan] = BillingProductOffer(plan = plan, formattedPrice = price)
+                val periodSuffix = if (plan == BillingPlan.MONTHLY) " / mo" else " / yr"
+                val displayPrice = if (price.contains("/")) price else "$price$periodSuffix"
+                offers[plan] = BillingProductOffer(plan = plan, formattedPrice = displayPrice)
             }
         }
         _billingCatalog.value = BillingCatalogState(isConnected = true, offers = offers)
@@ -258,20 +260,27 @@ class PlatformEntitlementRepository(
 
     private suspend fun processPurchases(purchases: List<Purchase>) {
         val client = billingClient ?: return
-        val activeProPurchases =
-            purchases.filter { purchase ->
-                purchase.purchaseState == Purchase.PurchaseState.PURCHASED &&
-                    purchase.products.any { it in BillingPlan.allProductIds }
-            }
+        val relevant = purchases.filter { p -> p.products.any { it in BillingPlan.allProductIds } }
+        val activeProPurchases = relevant.filter { it.purchaseState == Purchase.PurchaseState.PURCHASED }
+        var hasAcknowledgedPro = false
         activeProPurchases.forEach { purchase ->
-            if (!purchase.isAcknowledged) {
+            if (purchase.isAcknowledged) {
+                hasAcknowledgedPro = true
+            } else {
                 val ackParams = AcknowledgePurchaseParams.newBuilder().setPurchaseToken(purchase.purchaseToken).build()
-                client.acknowledgePurchase(ackParams)
+                val ackResult = client.acknowledgePurchase(ackParams)
+                if (ackResult.responseCode == BillingClient.BillingResponseCode.OK) {
+                    hasAcknowledgedPro = true
+                }
             }
         }
-        val hasPro = activeProPurchases.isNotEmpty()
-        persistCachedEntitlement(hasPro)
-        _tier.value = if (hasPro) AppTier.PRO else AppTier.FREE
-        _source.value = if (hasPro) EntitlementSource.PLAY_BILLING else EntitlementSource.DEFAULT_FREE
+        val hasPendingOnly =
+            !hasAcknowledgedPro && relevant.any { it.purchaseState == Purchase.PurchaseState.PENDING }
+        if (hasPendingOnly) {
+            return
+        }
+        persistCachedEntitlement(hasAcknowledgedPro)
+        _tier.value = if (hasAcknowledgedPro) AppTier.PRO else AppTier.FREE
+        _source.value = if (hasAcknowledgedPro) EntitlementSource.PLAY_BILLING else EntitlementSource.DEFAULT_FREE
     }
 }

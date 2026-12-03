@@ -259,6 +259,8 @@ sealed interface CrumbAction {
 
     data object RestorePurchases : CrumbAction
 
+    data object RefreshEntitlements : CrumbAction
+
     data class PurchaseSubscription(val activity: Activity?, val plan: BillingPlan) : CrumbAction
 
     data class ImportRecipePackJson(val rawJson: String) : CrumbAction

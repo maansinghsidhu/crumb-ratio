@@ -317,28 +317,6 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
                 }
                 is CrumbAction.DeleteJournalEntry -> container.journalRepository.deleteJournalEntry(action.id)
                 is CrumbAction.RunCrumbDiagnosis -> runDiagnosis()
-                is CrumbAction.PurchaseSubscription -> {
-                    container.entitlementRepository
-                        .launchSubscriptionPurchase(action.activity, action.plan)
-                        .onSuccess { msg -> _uiState.update { it.copy(statusMessage = msg) } }
-                        .onFailure { err ->
-                            _uiState.update { it.copy(statusMessage = err.message ?: "Unable to complete purchase.") }
-                        }
-                }
-                is CrumbAction.RestorePurchases -> {
-                    container.entitlementRepository.refreshEntitlements()
-                    val activeTier = container.entitlementRepository.tier.value
-                    _uiState.update {
-                        it.copy(
-                            statusMessage =
-                            if (activeTier == io.appfactory.crumbratio.platform.AppTier.PRO) {
-                                container.appContext.localizedString(R.string.status_pro_restored)
-                            } else {
-                                container.appContext.localizedString(R.string.status_no_prior_pro)
-                            },
-                        )
-                    }
-                }
                 else ->
                     applySettingsAction(container, action) { msg ->
                         _uiState.update { it.copy(statusMessage = msg) }
@@ -349,6 +327,10 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
 
     private suspend fun runDiagnosis() {
         val state = _uiState.value
+        if (!state.isPro) {
+            _uiState.update { it.copy(showSubscriptionScreen = true) }
+            return
+        }
         _uiState.update { it.copy(isDiagnosing = true) }
         val request =
             CrumbDiagnosticRequest(
@@ -427,11 +409,8 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
 }
 
 private suspend fun applySettingsAction(container: AppContainer, action: CrumbAction, onStatus: (String) -> Unit) {
+    if (applyBillingAction(container, action, onStatus)) return
     when (action) {
-        is CrumbAction.SetPreviewTier -> {
-            container.entitlementRepository.setPreviewTier(action.tier)
-            onStatus(container.appContext.localizedString(R.string.status_switched_tier, action.tier.name))
-        }
         is CrumbAction.SetUseCelsius -> container.preferencesRepository.setUseCelsius(action.useCelsius)
         is CrumbAction.SetDynamicColor -> container.preferencesRepository.setDynamicColor(action.enabled)
         is CrumbAction.SetThemeMode -> container.preferencesRepository.setThemeMode(action.mode)
@@ -441,4 +420,44 @@ private suspend fun applySettingsAction(container: AppContainer, action: CrumbAc
         is CrumbAction.DismissOnboarding -> container.preferencesRepository.setOnboardingDismissed(true)
         else -> Unit
     }
+}
+
+private suspend fun applyBillingAction(
+    container: AppContainer,
+    action: CrumbAction,
+    onStatus: (String) -> Unit,
+): Boolean = when (action) {
+    is CrumbAction.RefreshEntitlements -> {
+        if (container.entitlementRepository.isBillingLive) {
+            container.entitlementRepository.refreshEntitlements()
+        }
+        true
+    }
+    is CrumbAction.PurchaseSubscription -> {
+        container.entitlementRepository
+            .launchSubscriptionPurchase(action.activity, action.plan)
+            .onSuccess(onStatus)
+            .onFailure { err -> onStatus(err.message ?: "Unable to complete purchase.") }
+        true
+    }
+    is CrumbAction.RestorePurchases -> {
+        container.entitlementRepository.refreshEntitlements()
+        val activeTier = container.entitlementRepository.tier.value
+        onStatus(
+            if (activeTier == io.appfactory.crumbratio.platform.AppTier.PRO) {
+                container.appContext.localizedString(R.string.status_pro_restored)
+            } else {
+                container.appContext.localizedString(R.string.status_no_prior_pro)
+            },
+        )
+        true
+    }
+    is CrumbAction.SetPreviewTier -> {
+        if (!container.entitlementRepository.isBillingLive || io.appfactory.crumbratio.BuildConfig.DEBUG) {
+            container.entitlementRepository.setPreviewTier(action.tier)
+            onStatus(container.appContext.localizedString(R.string.status_switched_tier, action.tier.name))
+        }
+        true
+    }
+    else -> false
 }

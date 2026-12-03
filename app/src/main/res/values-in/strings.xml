@@ -460,4 +460,10 @@
     <string name="status_account_deleted">Akun cloud dihapus. Kembali ke mode tamu offline.</string>
     <string name="status_cache_cleared">Cache ekspor sementara dibersihkan (%1$s dibebaskan).</string>
     <string name="status_generic_error">Tidak dapat menyelesaikan permintaan. Silakan coba lagi.</string>
+    <string name="badge_pro_live">CRUMBRATIO PRO</string>
+    <string name="cta_upgrade_pro">Upgrade ke Pro</string>
+    <string name="subscription_plan_options_live_title">Pilih Paket Anda</string>
+    <string name="subscription_cta_subscribe_pro">Berlangganan · %1$s</string>
+    <string name="subscription_cta_manage_active_pro">Pro Aktif · Kelola di Google Play</string>
+    <string name="subscription_renewal_disclosure">Diperpanjang otomatis sesuai harga paket terpilih kecuali dibatalkan minimal 24 jam sebelum akhir periode berjalan. Kelola atau batalkan kapan saja di Langganan Google Play.</string>
 </resources>

@@ -460,4 +460,10 @@
     <string name="status_account_deleted">클라우드 계정이 삭제되었습니다. 오프라인 게스트 모드로 전환되었습니다.</string>
     <string name="status_cache_cleared">임시 내보내기 캐시를 비웠습니다 (%1$s 확보).</string>
     <string name="status_generic_error">요청을 완료할 수 없습니다. 다시 시도해 주세요.</string>
+    <string name="badge_pro_live">CRUMBRATIO PRO</string>
+    <string name="cta_upgrade_pro">Pro로 업그레이드</string>
+    <string name="subscription_plan_options_live_title">요금제 선택</string>
+    <string name="subscription_cta_subscribe_pro">구독하기 · %1$s</string>
+    <string name="subscription_cta_manage_active_pro">Pro 활성 · Google Play에서 관리</string>
+    <string name="subscription_renewal_disclosure">현재 기간 종료 최소 24시간 전에 취소하지 않으면 선택한 요금제 가격으로 자동 갱신됩니다. Google Play 정기 결제에서 언제든지 관리하거나 취소할 수 있습니다.</string>
 </resources>

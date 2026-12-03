@@ -460,4 +460,10 @@
     <string name="status_account_deleted">Bulut hesabı silindi. Çevrimdışı misafir moduna dönüldü.</string>
     <string name="status_cache_cleared">Geçici dışa aktarma önbelleği temizlendi (%1$s boşaltıldı).</string>
     <string name="status_generic_error">İstek tamamlanamadı. Lütfen tekrar deneyin.</string>
+    <string name="badge_pro_live">CRUMBRATIO PRO</string>
+    <string name="cta_upgrade_pro">Pro\'ya Yükselt</string>
+    <string name="subscription_plan_options_live_title">Planınızı Seçin</string>
+    <string name="subscription_cta_subscribe_pro">Abone Ol · %1$s</string>
+    <string name="subscription_cta_manage_active_pro">Pro Aktif · Google Play\'de Yönet</string>
+    <string name="subscription_renewal_disclosure">Mevcut dönemin bitiminden en az 24 saat önce iptal edilmediği sürece seçilen plan fiyatından otomatik olarak yenilenir. Google Play Abonelikler üzerinden istediğiniz zaman yönetin veya iptal edin.</string>
 </resources>

@@ -424,46 +424,21 @@ private fun SubscriptionActionsSection(
     onManagePlaySubscription: () -> Unit,
     onOpenLegal: (LegalDocumentType) -> Unit,
 ) {
-    val selectedTitle = stringResource(selectedPlan.titleRes)
-    val selectedPrice =
-        state.billingCatalog.offers[selectedPlan.billingPlan]?.formattedPrice
-            ?: stringResource(selectedPlan.priceRes)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Button(
-            onClick = {
-                when {
-                    state.isBillingLive && state.isPro -> onManagePlaySubscription()
-                    state.isBillingLive -> onSubscribe()
-                    else -> {
-                        val targetTier = if (state.isPro) AppTier.FREE else AppTier.PRO
-                        onAction(CrumbAction.SetPreviewTier(targetTier))
-                    }
-                }
-            },
-            colors =
-            ButtonDefaults.buttonColors(
-                containerColor =
-                if (state.isPro) {
-                    MaterialTheme.colorScheme.primary
-                } else {
-                    MaterialTheme.colorScheme.secondary
-                },
-            ),
-            modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 52.dp).testTag("subscription_primary_cta"),
-        ) {
-            Icon(Icons.Rounded.AutoAwesome, contentDescription = null)
-            Spacer(modifier = Modifier.sizeIn(minWidth = 8.dp))
+        SubscriptionPrimaryButton(
+            state = state,
+            selectedPlan = selectedPlan,
+            onAction = onAction,
+            onSubscribe = onSubscribe,
+            onManagePlaySubscription = onManagePlaySubscription,
+        )
+
+        if (state.isBillingLive) {
             Text(
-                text =
-                when {
-                    state.isBillingLive && state.isPro -> stringResource(R.string.subscription_cta_manage_active_pro)
-                    state.isBillingLive ->
-                        stringResource(R.string.subscription_cta_subscribe_pro, "$selectedTitle ($selectedPrice)")
-                    state.isPro -> stringResource(R.string.subscription_cta_switch_free)
-                    else -> stringResource(R.string.subscription_cta_preview_pro, selectedTitle)
-                },
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
+                text = stringResource(R.string.subscription_renewal_disclosure),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
             )
         }
 
@@ -506,4 +481,45 @@ private tailrec fun Context.findActivity(): Activity? = when (this) {
     is Activity -> this
     is ContextWrapper -> baseContext.findActivity()
     else -> null
+}
+
+@Composable
+private fun SubscriptionPrimaryButton(
+    state: CrumbRatioUiState,
+    selectedPlan: BillingPlanOption,
+    onAction: (CrumbAction) -> Unit,
+    onSubscribe: () -> Unit,
+    onManagePlaySubscription: () -> Unit,
+) {
+    val selectedTitle = stringResource(selectedPlan.titleRes)
+    val selectedPrice =
+        state.billingCatalog.offers[selectedPlan.billingPlan]?.formattedPrice
+            ?: stringResource(selectedPlan.priceRes)
+    val buttonText =
+        when {
+            state.isBillingLive && state.isPro -> stringResource(R.string.subscription_cta_manage_active_pro)
+            state.isBillingLive ->
+                stringResource(R.string.subscription_cta_subscribe_pro, "$selectedTitle ($selectedPrice)")
+            state.isPro -> stringResource(R.string.subscription_cta_switch_free)
+            else -> stringResource(R.string.subscription_cta_preview_pro, selectedTitle)
+        }
+    Button(
+        onClick = {
+            when {
+                state.isBillingLive && state.isPro -> onManagePlaySubscription()
+                state.isBillingLive -> onSubscribe()
+                else -> onAction(CrumbAction.SetPreviewTier(if (state.isPro) AppTier.FREE else AppTier.PRO))
+            }
+        },
+        colors =
+        ButtonDefaults.buttonColors(
+            containerColor =
+            if (state.isPro) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary,
+        ),
+        modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 52.dp).testTag("subscription_primary_cta"),
+    ) {
+        Icon(Icons.Rounded.AutoAwesome, contentDescription = null)
+        Spacer(modifier = Modifier.sizeIn(minWidth = 8.dp))
+        Text(text = buttonText, maxLines = 2, overflow = TextOverflow.Ellipsis)
+    }
 }

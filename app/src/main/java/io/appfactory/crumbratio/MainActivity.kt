@@ -32,6 +32,11 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        viewModel.dispatch(io.appfactory.crumbratio.ui.CrumbAction.RefreshEntitlements)
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         viewModel.handleDeepLinkTab(intent.getStringExtra(EXTRA_START_TAB))

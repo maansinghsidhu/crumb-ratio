@@ -460,4 +460,10 @@
     <string name="status_account_deleted">Account cloud eliminato. Modalità ospite offline attiva.</string>
     <string name="status_cache_cleared">Cache temporanea svuotata (%1$s liberati).</string>
     <string name="status_generic_error">Impossibile completare la richiesta. Riprova.</string>
+    <string name="badge_pro_live">CRUMBRATIO PRO</string>
+    <string name="cta_upgrade_pro">Passa a Pro</string>
+    <string name="subscription_plan_options_live_title">Scegli il tuo piano</string>
+    <string name="subscription_cta_subscribe_pro">Abbonati · %1$s</string>
+    <string name="subscription_cta_manage_active_pro">Pro attivo · Gestisci su Google Play</string>
+    <string name="subscription_renewal_disclosure">Si rinnova automaticamente al prezzo del piano scelto salvo annullamento almeno 24 ore prima della fine del periodo corrente. Gestisci o annulla in qualsiasi momento su Google Play.</string>
 </resources>

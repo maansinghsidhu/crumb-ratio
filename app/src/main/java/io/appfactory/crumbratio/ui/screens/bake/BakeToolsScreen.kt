@@ -521,6 +521,7 @@ private fun ReverseScheduleSection(state: CrumbRatioUiState, onAction: (CrumbAct
                 ProPreviewGateCard(
                     featureTitle = stringResource(R.string.reverse_pro_title),
                     featureSummary = stringResource(R.string.reverse_pro_summary),
+                    isBillingLive = state.isBillingLive,
                     onUnlockProPreview = {
                         if (state.isBillingLive) {
                             onAction(CrumbAction.OpenSubscriptionScreen)

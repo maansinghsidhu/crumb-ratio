@@ -460,4 +460,10 @@
     <string name="status_account_deleted">تم حذف الحساب السحابي. تمت العودة لوضع الضيف دون اتصال.</string>
     <string name="status_cache_cleared">تم مسح ذاكرة التصدير المؤقتة (تم تحرير %1$s).</string>
     <string name="status_generic_error">تعذر إكمال الطلب. يرجى المحاولة مرة أخرى.</string>
+    <string name="badge_pro_live">CRUMBRATIO PRO</string>
+    <string name="cta_upgrade_pro">الترقية إلى Pro</string>
+    <string name="subscription_plan_options_live_title">اختر خطتك</string>
+    <string name="subscription_cta_subscribe_pro">اشترك · %1$s</string>
+    <string name="subscription_cta_manage_active_pro">Pro نشط · الإدارة عبر Google Play</string>
+    <string name="subscription_renewal_disclosure">يتجدد تلقائياً بسعر الخطة المختارة ما لم يتم الإلغاء قبل 24 ساعة على الأقل من نهاية الفترة الحالية. يمكنك الإدارة أو الإلغاء في أي وقت عبر اشتراكات Google Play.</string>
 </resources>

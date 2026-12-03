@@ -460,4 +460,10 @@
     <string name="status_account_deleted">क्लाउड खाता हटाया गया। ऑफ़लाइन अतिथि मोड में वापस।</string>
     <string name="status_cache_cleared">अस्थायी निर्यात कैश साफ़ हुआ (%1$s मुक्त)।</string>
     <string name="status_generic_error">अनुरोध पूरा नहीं हो सका। कृपया पुनः प्रयास करें।</string>
+    <string name="badge_pro_live">CRUMBRATIO PRO</string>
+    <string name="cta_upgrade_pro">Pro में अपग्रेड करें</string>
+    <string name="subscription_plan_options_live_title">अपना प्लान चुनें</string>
+    <string name="subscription_cta_subscribe_pro">सब्सक्राइब करें · %1$s</string>
+    <string name="subscription_cta_manage_active_pro">Pro सक्रिय · Google Play पर प्रबंधित करें</string>
+    <string name="subscription_renewal_disclosure">यदि वर्तमान अवधि समाप्त होने से कम से कम 24 घंटे पहले रद्द नहीं किया गया तो चयनित प्लान मूल्य पर स्वतः नवीनीकृत हो जाएगा। Google Play सब्सक्रिप्शन में कभी भी प्रबंधित या रद्द करें।</string>
 </resources>

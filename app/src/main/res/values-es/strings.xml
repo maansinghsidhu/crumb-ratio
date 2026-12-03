@@ -460,4 +460,10 @@
     <string name="status_account_deleted">Cuenta en la nube eliminada. Has vuelto al modo offline.</string>
     <string name="status_cache_cleared">Caché temporal de exportación limpiada (%1$s liberados).</string>
     <string name="status_generic_error">No se pudo completar la solicitud. Inténtalo de nuevo.</string>
+    <string name="badge_pro_live">CRUMBRATIO PRO</string>
+    <string name="cta_upgrade_pro">Mejorar a Pro</string>
+    <string name="subscription_plan_options_live_title">Elige tu plan</string>
+    <string name="subscription_cta_subscribe_pro">Suscribirse · %1$s</string>
+    <string name="subscription_cta_manage_active_pro">Pro activo · Gestionar en Google Play</string>
+    <string name="subscription_renewal_disclosure">Se renueva automáticamente al precio del plan seleccionado a menos que se cancele al menos 24 horas antes del final del período actual. Gestiona o cancela en cualquier momento en Suscripciones de Google Play.</string>
 </resources>

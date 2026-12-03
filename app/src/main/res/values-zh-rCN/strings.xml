@@ -460,4 +460,10 @@
     <string name="status_account_deleted">云端账户已删除，已切换回离线访客模式。</string>
     <string name="status_cache_cleared">已清理临时导出缓存（释放 %1$s）。</string>
     <string name="status_generic_error">无法完成请求，请重试。</string>
+    <string name="badge_pro_live">CRUMBRATIO PRO</string>
+    <string name="cta_upgrade_pro">升级至 Pro</string>
+    <string name="subscription_plan_options_live_title">选择订阅方案</string>
+    <string name="subscription_cta_subscribe_pro">订阅 · %1$s</string>
+    <string name="subscription_cta_manage_active_pro">Pro 已启用 · 在 Google Play 管理</string>
+    <string name="subscription_renewal_disclosure">除非在当前周期结束前至少 24 小时取消，否则将按所选方案价格自动续订。您可以随时在 Google Play 订阅中管理或取消。</string>
 </resources>

@@ -129,7 +129,9 @@
     <string name="ledger_grams_format">%1$sg</string>
     <string name="ledger_percent_format">%1$s%%</string>
     <string name="badge_pro_preview">PRO PREVIEW</string>
+    <string name="badge_pro_live">CRUMBRATIO PRO</string>
     <string name="cta_try_pro_preview">Try Pro Features (Preview)</string>
+    <string name="cta_upgrade_pro">Upgrade to Pro</string>
 
     <!-- Hydration Wheel -->
     <string name="cd_hydration_wheel">Hydration wheel %1$s%% across %2$d flours</string>
@@ -357,14 +359,14 @@
     <string name="legal_privacy_title">Privacy Policy</string>
     <string name="legal_terms_title">Terms of Service</string>
     <string name="legal_licenses_title">Open-Source Licenses</string>
-    <string name="legal_privacy_p1">CrumbRatio is designed offline-first. Your baker\'s formulas, DDT math, fermentation timers, and crumb journal entries are stored locally on your device in an encrypted-at-rest Android Room database.</string>
+    <string name="legal_privacy_p1">CrumbRatio is designed offline-first. Your baker\'s formulas, DDT math, fermentation timers, and crumb journal entries are stored locally on your device in an Android Room database protected by Android device encryption.</string>
     <string name="legal_privacy_foss">FOSS Edition Guarantee: This build contains zero analytics, zero advertising SDKs, zero Google Play Services, and makes zero background network connections.</string>
     <string name="legal_privacy_play_sync">Optional Cloud Sync (Google Play Edition): Account sign-in is strictly optional. If you choose to sign in with Google or Email/Password, only your account identifier and the formulas, journal entries, and bench preferences you sync are stored in CrumbRatio\'s isolated cloud database.</string>
     <string name="legal_privacy_play_delete">Account Deletion: You can permanently delete your cloud account and all synced cloud records at any time from Settings → Account &amp; Cloud Sync → Delete Account.</string>
     <string name="legal_privacy_no_sell">No Personal Data Sold: CrumbRatio never sells, rents, or shares your recipes or personal information with third-party data brokers or advertisers.</string>
     <string name="legal_terms_p1">1. Purpose: CrumbRatio provides baking math, hydration calculations, fermentation timelines, and optional AI crumb diagnostics for informational and culinary use.</string>
     <string name="legal_terms_p2">2. Your Formulas &amp; Content: You retain full ownership of every custom bread formula, tasting note, and bake journal entry you create or export.</string>
-    <string name="legal_terms_p3">3. Subscriptions &amp; Previews: Core scaling, DDT water temperature, 26+ bundled recipes, and the fold timer are free forever. Optional Pro upgrades unlock advanced planning and export tools.</string>
+    <string name="legal_terms_p3">3. Subscriptions: Core scaling, DDT water temperature, 26+ bundled recipes, and the fold timer are free forever. Optional auto-renewing CrumbRatio Pro subscriptions unlock advanced planning, export, and AI tools and can be managed or canceled anytime in Google Play Subscriptions.</string>
     <string name="legal_terms_p4">4. Food Safety: Always verify internal bread temperatures and kitchen food-safety practices independently when baking.</string>
     <string name="license_apache_2">Apache License 2.0</string>
     <string name="license_sil_ofl">SIL Open Font License 1.1</string>
@@ -435,6 +437,7 @@
     <string name="subscription_cta_preview_pro">Preview %1$s Pro Free</string>
     <string name="subscription_cta_subscribe_pro">Subscribe · %1$s</string>
     <string name="subscription_cta_manage_active_pro">Pro Active · Manage on Google Play</string>
+    <string name="subscription_renewal_disclosure">Auto-renews at the selected plan price unless canceled at least 24 hours before the end of the current period. Manage or cancel anytime in Google Play Subscriptions.</string>
     <string name="action_restore_purchases">Restore Purchases</string>
     <string name="action_manage_plan">Manage Plan</string>
 

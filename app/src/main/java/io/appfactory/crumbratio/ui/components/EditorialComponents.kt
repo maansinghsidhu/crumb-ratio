@@ -201,6 +201,7 @@ fun ProPreviewGateCard(
     featureSummary: String,
     onUnlockProPreview: () -> Unit,
     modifier: Modifier = Modifier,
+    isBillingLive: Boolean = false,
 ) {
     HearthCard(modifier = modifier.testTag("pro_preview_gate_card")) {
         Row(
@@ -222,7 +223,10 @@ fun ProPreviewGateCard(
                         tint = MaterialTheme.colorScheme.secondary,
                     )
                     Text(
-                        text = stringResource(R.string.badge_pro_preview),
+                        text =
+                        stringResource(
+                            if (isBillingLive) R.string.badge_pro_live else R.string.badge_pro_preview,
+                        ),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                         maxLines = 1,
@@ -255,7 +259,7 @@ fun ProPreviewGateCard(
                 .testTag("unlock_pro_preview_button"),
         ) {
             Text(
-                text = stringResource(R.string.cta_try_pro_preview),
+                text = stringResource(if (isBillingLive) R.string.cta_upgrade_pro else R.string.cta_try_pro_preview),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

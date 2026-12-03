@@ -1,0 +1,1 @@
+Optimierte Edge-to-Edge-Darstellung mit adaptiven Systemleisten unter Android 15/16, sichere Display-Cutout-Abstände sowie verbesserte Speicher- und Startleistung durch R8-Optimierung.

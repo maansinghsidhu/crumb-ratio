@@ -1,0 +1,1 @@
+Affichage bord à bord optimisé pour Android 15/16 avec barres système adaptatives et marges d’encoche, ainsi qu’une mémoire réduite et un démarrage accéléré grâce à R8.

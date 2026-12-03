@@ -1,0 +1,1 @@
+Diseño de borde a borde optimizado para Android 15 y 16 con barras del sistema adaptativas y márgenes para muesca, además de menor uso de memoria y arranque más rápido con R8.

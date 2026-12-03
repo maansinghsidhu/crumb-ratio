@@ -19,7 +19,7 @@ android {
         applicationId = "io.appfactory.crumbratio"
         minSdk = 26
         targetSdk = 36
-        versionCode = 10005
+        versionCode = 10006
         versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

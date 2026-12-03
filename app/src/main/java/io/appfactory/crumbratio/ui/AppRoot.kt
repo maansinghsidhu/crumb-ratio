@@ -1,12 +1,24 @@
 package io.appfactory.crumbratio.ui
 
 import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
+import android.graphics.Color
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.rounded.AutoStories
@@ -26,8 +38,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -76,13 +88,25 @@ fun CrumbRatioApp(viewModel: CrumbRatioViewModel, modifier: Modifier = Modifier)
             ThemeMode.DARK -> true
         }
 
-    val window = (view.context as? Activity)?.window
-    if (!view.isInEditMode && window != null) {
-        SideEffect {
-            WindowCompat.getInsetsController(window, view).apply {
-                isAppearanceLightStatusBars = !darkTheme
-                isAppearanceLightNavigationBars = !darkTheme
+    val componentActivity = context.findComponentActivity()
+    if (!view.isInEditMode) {
+        DisposableEffect(componentActivity, view, darkTheme) {
+            val barStyle =
+                SystemBarStyle.auto(
+                    lightScrim = Color.TRANSPARENT,
+                    darkScrim = Color.TRANSPARENT,
+                ) { darkTheme }
+            componentActivity?.enableEdgeToEdge(
+                statusBarStyle = barStyle,
+                navigationBarStyle = barStyle,
+            )
+            (componentActivity?.window ?: (view.context as? Activity)?.window)?.let { window ->
+                WindowCompat.getInsetsController(window, view).apply {
+                    isAppearanceLightStatusBars = !darkTheme
+                    isAppearanceLightNavigationBars = !darkTheme
+                }
             }
+            onDispose {}
         }
     }
 
@@ -133,9 +157,11 @@ fun AppRoot(
     onExport: (String) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
+    val barInsets = WindowInsets.systemBars.union(WindowInsets.displayCutout)
     Box(modifier = modifier.fillMaxSize().semantics { testTagsAsResourceId = true }) {
         Scaffold(
             modifier = Modifier.fillMaxSize(),
+            contentWindowInsets = barInsets,
             topBar = {
                 CenterAlignedTopAppBar(
                     title = {
@@ -146,6 +172,7 @@ fun AppRoot(
                             overflow = TextOverflow.Ellipsis,
                         )
                     },
+                    windowInsets = barInsets.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top),
                     colors =
                     TopAppBarDefaults.centerAlignedTopAppBarColors(
                         containerColor = MaterialTheme.colorScheme.surface,
@@ -158,6 +185,7 @@ fun AppRoot(
                 CrumbBottomBar(
                     activeTab = state.activeTab,
                     onSelectTab = { onAction(CrumbAction.SelectTab(it)) },
+                    windowInsets = barInsets.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
                 )
             },
         ) { innerPadding ->
@@ -242,8 +270,11 @@ private fun AppModalOverlays(
 }
 
 @Composable
-private fun CrumbBottomBar(activeTab: CrumbTab, onSelectTab: (CrumbTab) -> Unit) {
-    NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
+private fun CrumbBottomBar(activeTab: CrumbTab, onSelectTab: (CrumbTab) -> Unit, windowInsets: WindowInsets) {
+    NavigationBar(
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        windowInsets = windowInsets,
+    ) {
         CrumbTab.entries.forEach { tab ->
             val label = stringResource(tab.labelRes)
             NavigationBarItem(
@@ -255,6 +286,12 @@ private fun CrumbBottomBar(activeTab: CrumbTab, onSelectTab: (CrumbTab) -> Unit)
             )
         }
     }
+}
+
+private tailrec fun Context.findComponentActivity(): ComponentActivity? = when (this) {
+    is ComponentActivity -> this
+    is ContextWrapper -> baseContext.findComponentActivity()
+    else -> null
 }
 
 private fun iconForTab(tab: CrumbTab): ImageVector = when (tab) {

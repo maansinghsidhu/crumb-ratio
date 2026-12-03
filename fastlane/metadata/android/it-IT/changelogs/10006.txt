@@ -1,0 +1,1 @@
+Layout edge-to-edge perfezionato per Android 15/16 con barre di sistema adattive e margini per il cutout, oltre a memoria ridotta e avvio più rapido grazie all’ottimizzazione R8.

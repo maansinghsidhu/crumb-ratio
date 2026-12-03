@@ -1,0 +1,1 @@
+Layout de ponta a ponta aprimorado para Android 15/16 com barras do sistema adaptáveis e margens de recorte, além de menor uso de memória e inicialização mais rápida com R8.

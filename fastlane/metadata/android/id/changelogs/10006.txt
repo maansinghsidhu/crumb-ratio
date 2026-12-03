@@ -1,0 +1,1 @@
+Penyempurnaan tampilan edge-to-edge Android 15/16 dengan bilah sistem adaptif dan inset cutout, serta efisiensi memori dan kecepatan mulai lebih baik dengan optimasi R8.

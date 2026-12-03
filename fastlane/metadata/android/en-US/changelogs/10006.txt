@@ -1,0 +1,1 @@
+Polished Android 15/16 edge-to-edge layout with adaptive light/dark system bars and display cutout insets, plus improved memory footprint and startup speed with R8 optimization.

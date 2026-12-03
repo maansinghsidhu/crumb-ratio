@@ -1,0 +1,1 @@
+Android 15/16 için uyarlanabilir sistem çubukları ve ekran kesimi boşluklarıyla geliştirilmiş tam ekran düzeni, ayrıca R8 optimizasyonuyla daha düşük bellek kullanımı ve daha hızlı açılış.

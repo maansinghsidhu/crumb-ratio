@@ -53,7 +53,7 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
     override suspend fun signInWithGoogle(activity: Activity?): Result<AccountState.SignedIn> {
         val webClientId = PlayFirebaseEnv.resolveWebClientId(context)
         val resolvedActivity = activity ?: PlayFirebaseEnv.unwrapActivity(context)
-        return if (!isFirebaseConfigured || webClientId.isBlank() || resolvedActivity == null) {
+        return if (!isFirebaseConfigured || webClientId.isBlank()) {
             val preview =
                 AccountState.SignedIn(
                     uid = "preview-google-baker",
@@ -65,6 +65,12 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
             lastReauthenticatedAtMs = System.currentTimeMillis()
             _accountState.value = preview
             Result.success(preview)
+        } else if (resolvedActivity == null) {
+            Result.failure(
+                IllegalStateException(
+                    "Unable to open Google Sign-In right now. Try Email Sign-In or continue offline.",
+                ),
+            )
         } else {
             runCatching {
                 val googleCred = requestGoogleIdCredential(resolvedActivity, webClientId)
@@ -182,9 +188,15 @@ class PlatformAccountAuthRepository(private val context: Context) : AccountAuthR
     override suspend fun reauthenticateWithGoogle(activity: Activity?): Result<Unit> {
         val webClientId = PlayFirebaseEnv.resolveWebClientId(context)
         val resolvedActivity = activity ?: PlayFirebaseEnv.unwrapActivity(context)
-        return if (!isFirebaseConfigured || webClientId.isBlank() || resolvedActivity == null) {
+        return if (!isFirebaseConfigured || webClientId.isBlank()) {
             lastReauthenticatedAtMs = System.currentTimeMillis()
             Result.success(Unit)
+        } else if (resolvedActivity == null) {
+            Result.failure(
+                IllegalStateException(
+                    "Unable to verify Google Sign-In right now. Please reopen Settings and try again.",
+                ),
+            )
         } else {
             runCatching {
                 val user =

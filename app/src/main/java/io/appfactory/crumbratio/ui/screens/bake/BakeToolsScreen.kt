@@ -348,7 +348,7 @@ private fun ActiveFoldTimerCard(session: ActiveBakeSession, nowMs: Long, onActio
     val activeStage = session.stages.getOrNull(session.currentStageIndex)
     val remainingSec =
         if (session.isPaused) {
-            session.remainingSecondsWhenPaused
+            session.remainingSecondsWhenPaused.coerceAtLeast(0)
         } else {
             ((session.nextStageTriggerMs - nowMs) / 1000L).coerceAtLeast(0L).toInt()
         }
@@ -468,6 +468,14 @@ private fun StageRailCard(stages: List<BakeStage>) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
+                val statusCd =
+                    stringResource(
+                        when (stage.status) {
+                            BakeStageStatus.DONE -> R.string.stage_status_done
+                            BakeStageStatus.ACTIVE -> R.string.stage_status_active
+                            BakeStageStatus.PENDING -> R.string.stage_status_pending
+                        },
+                    )
                 Icon(
                     imageVector =
                     when (stage.status) {
@@ -475,7 +483,7 @@ private fun StageRailCard(stages: List<BakeStage>) {
                         BakeStageStatus.ACTIVE -> Icons.Rounded.Schedule
                         BakeStageStatus.PENDING -> Icons.Rounded.RadioButtonUnchecked
                     },
-                    contentDescription = stage.status.name,
+                    contentDescription = statusCd,
                     tint =
                     when (stage.status) {
                         BakeStageStatus.DONE -> MaterialTheme.colorScheme.tertiary

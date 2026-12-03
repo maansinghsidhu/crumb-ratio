@@ -165,7 +165,6 @@
     <string name="weights_ledger_title">烘焙百分比称重表</string>
     <string name="weights_ledger_subtitle">总烘焙%%: %1$s%% · 全谷物占比: %2$d%%</string>
     <string name="ledger_water_direct">水（主面团）</string>
-    <string name="ledger_preferment_hyd">%1$s (%2$s%% 水合)</string>
     <string name="ledger_preferment_flour">  ↳ 酵种面粉</string>
     <string name="ledger_preferment_water">  ↳ 酵种水</string>
     <string name="ledger_fine_sea_salt">细海盐</string>
@@ -427,9 +426,6 @@
     <string name="plan_yearly_title">年度</string>
     <string name="plan_yearly_price">$19.99 / 年</string>
     <string name="plan_yearly_badge" formatted="false">立省 44%</string>
-    <string name="plan_lifetime_title">终身买断</string>
-    <string name="plan_lifetime_price">$39.99 一次</string>
-    <string name="plan_lifetime_badge">一次付费</string>
     <string name="subscription_cta_switch_free">Pro 已启用 · 切回免费版</string>
     <string name="subscription_cta_preview_pro">免费预览 %1$s Pro</string>
     <string name="action_restore_purchases">恢复购买</string>
@@ -468,4 +464,15 @@
     <string name="subscription_renewal_disclosure">除非在当前周期结束前至少 24 小时取消，否则将按所选方案价格自动续订。您可以随时在 Google Play 订阅中管理或取消。</string>
     <string name="action_pick_crumb_photo">选择气孔照片</string>
     <string name="subscription_cta_start_trial">开始 7 天免费试用 · %1$s</string>
+    <string name="cd_remove_flour">移除 %1$s</string>
+    <string name="action_clear_filters">清除筛选</string>
+    <string name="stage_status_done">已完成</string>
+    <string name="stage_status_active">进行中</string>
+    <string name="stage_status_pending">待开始</string>
+    <string name="cd_crumb_rating">气孔评分 %1$d / 5</string>
+    <string name="cd_crumb_photo_preview">%1$s 的面包照片</string>
+    <string name="journal_photo_attached">已附加面包照片</string>
+    <string name="plan_free_trial_badge">7天免费试用</string>
+    <string name="subscription_pending_notice">您的 Google Play 购买正在等待确认。完成后将自动解锁 Pro 功能。</string>
+    <string name="subscription_trial_renewal_disclosure">包含7天免费试用，试用期结束前至少24小时未取消将按 %1$s 自动续订。您可随时在 Google Play 订阅中管理或取消。</string>
 </resources>

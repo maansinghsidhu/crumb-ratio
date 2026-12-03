@@ -14,7 +14,11 @@ import io.appfactory.crumbratio.ui.CrumbRatioViewModel
 class MainActivity : ComponentActivity() {
     private val viewModel: CrumbRatioViewModel by viewModels {
         val app = application as CrumbRatioApplication
-        CrumbRatioViewModel.Factory(app.container)
+        CrumbRatioViewModel.Factory(
+            container = app.container,
+            owner = this,
+            defaultArgs = intent?.extras,
+        )
     }
 
     override fun attachBaseContext(newBase: Context) {

@@ -1,0 +1,4 @@
+- CrumbRatio v1.0.0 Release-Build (10003)
+- Offline-Bäckerprozente, wahre Hydration, DDT-Rechner, 26+ Rezepte & Falttimer-Widget
+- CrumbRatio Pro (Monats-/Jahresabo mit 7-tägiger kostenloser Testphase)
+- Datenschutzfreundlicher Android Photo Picker fürs Backjournal (ohne Speicherberechtigungen)

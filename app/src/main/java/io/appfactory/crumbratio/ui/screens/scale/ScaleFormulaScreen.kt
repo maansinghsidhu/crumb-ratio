@@ -13,11 +13,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.BookmarkAdd
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -452,18 +455,37 @@ private fun FlourBlendEditorSection(
     }
     Spacer(modifier = Modifier.height(6.dp))
     state.activeFormula.flours.forEach { flour ->
-        MetricStepperRow(
-            label = flour.name,
-            valueText = "${flour.percentage.toInt()}%",
-            onDecrement = {
-                if (flour.percentage <= 5.0 && state.activeFormula.flours.size > 1) {
-                    onAction(CrumbAction.RemoveFlourFromBlend(flour.id))
-                } else {
-                    onAction(CrumbAction.AdjustFlourShare(flour.id, -5.0))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            MetricStepperRow(
+                label = flour.name,
+                valueText = "${flour.percentage.toInt()}%",
+                onDecrement = {
+                    if (flour.percentage <= 5.0 && state.activeFormula.flours.size > 1) {
+                        onAction(CrumbAction.RemoveFlourFromBlend(flour.id))
+                    } else {
+                        onAction(CrumbAction.AdjustFlourShare(flour.id, -5.0))
+                    }
+                },
+                onIncrement = { onAction(CrumbAction.AdjustFlourShare(flour.id, 5.0)) },
+                modifier = Modifier.weight(1f),
+            )
+            if (state.activeFormula.flours.size > 1) {
+                IconButton(
+                    onClick = { onAction(CrumbAction.RemoveFlourFromBlend(flour.id)) },
+                    modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.DeleteOutline,
+                        contentDescription = stringResource(R.string.cd_remove_flour, flour.name),
+                        tint = MaterialTheme.colorScheme.error,
+                    )
                 }
-            },
-            onIncrement = { onAction(CrumbAction.AdjustFlourShare(flour.id, 5.0)) },
-        )
+            }
+        }
     }
 }
 
@@ -512,7 +534,10 @@ private fun AddFlourDialog(onDismiss: () -> Unit, onConfirm: (String, FlourType,
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.dialog_add_flour_title)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -561,7 +586,10 @@ private fun SaveFormulaDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.dialog_save_formula_title)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },

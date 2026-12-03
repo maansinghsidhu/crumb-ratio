@@ -165,7 +165,6 @@
     <string name="weights_ledger_title">Tabla de pesos del panadero</string>
     <string name="weights_ledger_subtitle">%% Panadero total: %1$s%% · Integral: %2$d%%</string>
     <string name="ledger_water_direct">Agua (amasado directo)</string>
-    <string name="ledger_preferment_hyd">%1$s (%2$s%% hid.)</string>
     <string name="ledger_preferment_flour">  ↳ Harina del prefermento</string>
     <string name="ledger_preferment_water">  ↳ Agua del prefermento</string>
     <string name="ledger_fine_sea_salt">Sal marina fina</string>
@@ -427,9 +426,6 @@
     <string name="plan_yearly_title">Anual</string>
     <string name="plan_yearly_price">$19.99 / año</string>
     <string name="plan_yearly_badge" formatted="false">AHORRA 44%</string>
-    <string name="plan_lifetime_title">De por vida</string>
-    <string name="plan_lifetime_price">$39.99 único</string>
-    <string name="plan_lifetime_badge">PAGO ÚNICO</string>
     <string name="subscription_cta_switch_free">Pro activo · Volver a Gratis</string>
     <string name="subscription_cta_preview_pro">Probar Pro %1$s gratis</string>
     <string name="action_restore_purchases">Restaurar compras</string>
@@ -468,4 +464,15 @@
     <string name="subscription_renewal_disclosure">Se renueva automáticamente al precio del plan seleccionado a menos que se cancele al menos 24 horas antes del final del período actual. Gestiona o cancela en cualquier momento en Suscripciones de Google Play.</string>
     <string name="action_pick_crumb_photo">Elegir foto de miga</string>
     <string name="subscription_cta_start_trial">Iniciar prueba gratis de 7 días · %1$s</string>
+    <string name="cd_remove_flour">Quitar %1$s</string>
+    <string name="action_clear_filters">Limpiar filtros</string>
+    <string name="stage_status_done">Completado</string>
+    <string name="stage_status_active">En curso</string>
+    <string name="stage_status_pending">Pendiente</string>
+    <string name="cd_crumb_rating">Calificación de miga %1$d de 5</string>
+    <string name="cd_crumb_photo_preview">Foto de miga para %1$s</string>
+    <string name="journal_photo_attached">Foto de miga adjunta</string>
+    <string name="plan_free_trial_badge">PRUEBA GRATIS DE 7 DÍAS</string>
+    <string name="subscription_pending_notice">Tu compra de Google Play está pendiente de confirmación. Pro se desbloqueará automáticamente al completarse.</string>
+    <string name="subscription_trial_renewal_disclosure">Comienza con una prueba gratuita de 7 días y luego se renueva automáticamente por %1$s a menos que se cancele al menos 24 horas antes del final de la prueba. Gestiona o cancela en Suscripciones de Google Play.</string>
 </resources>

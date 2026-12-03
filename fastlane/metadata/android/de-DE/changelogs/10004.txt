@@ -1,0 +1,1 @@
+Release-Feinschliff: adaptives App-Symbol, alle 13 Sprachen offline gebündelt, 7-tägige Pro-Testphase & Status für ausstehende Käufe, Journal-Vorschaubilder, Widget-Direktstart für den Falt-Timer sowie Barrierefreiheits- und Layout-Verbesserungen.

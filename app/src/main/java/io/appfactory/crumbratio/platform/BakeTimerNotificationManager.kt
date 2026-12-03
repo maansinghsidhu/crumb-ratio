@@ -157,6 +157,8 @@ class BakeNotificationActionReceiver : BroadcastReceiver() {
                     BakeTimerNotificationManager.cancel(context)
                 }
                 runCatching { ActiveBakeGlanceWidget().updateAll(context) }
+            } catch (_: Exception) {
+                // Prevent background receiver crashes on transient DB/notification errors
             } finally {
                 pendingResult.finish()
             }

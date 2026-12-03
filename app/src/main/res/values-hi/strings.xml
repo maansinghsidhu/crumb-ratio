@@ -165,7 +165,6 @@
     <string name="weights_ledger_title">बेकर वज़न तालिका</string>
     <string name="weights_ledger_subtitle">कुल बेकर %%: %1$s%% · साबुत अनाज: %2$d%%</string>
     <string name="ledger_water_direct">पानी (डायरेक्ट मिक्स)</string>
-    <string name="ledger_preferment_hyd">%1$s (%2$s%% हाइड)</string>
     <string name="ledger_preferment_flour">  ↳ प्री-फ़र्मेंट आटा</string>
     <string name="ledger_preferment_water">  ↳ प्री-फ़र्मेंट पानी</string>
     <string name="ledger_fine_sea_salt">महीन समुद्री नमक</string>
@@ -427,9 +426,6 @@
     <string name="plan_yearly_title">वार्षिक</string>
     <string name="plan_yearly_price">$19.99 / वर्ष</string>
     <string name="plan_yearly_badge" formatted="false">44% बचत</string>
-    <string name="plan_lifetime_title">आजीवन</string>
-    <string name="plan_lifetime_price">$39.99 एक बार</string>
-    <string name="plan_lifetime_badge">एकमुश्त</string>
     <string name="subscription_cta_switch_free">Pro सक्रिय · निःशुल्क पर लौटें</string>
     <string name="subscription_cta_preview_pro">%1$s Pro मुफ़्त आज़माएँ</string>
     <string name="action_restore_purchases">खरीदारी बहाल करें</string>
@@ -468,4 +464,15 @@
     <string name="subscription_renewal_disclosure">यदि वर्तमान अवधि समाप्त होने से कम से कम 24 घंटे पहले रद्द नहीं किया गया तो चयनित प्लान मूल्य पर स्वतः नवीनीकृत हो जाएगा। Google Play सब्सक्रिप्शन में कभी भी प्रबंधित या रद्द करें।</string>
     <string name="action_pick_crumb_photo">क्रम फोटो चुनें</string>
     <string name="subscription_cta_start_trial">7 दिन का निःशुल्क ट्रायल शुरू करें · %1$s</string>
+    <string name="cd_remove_flour">%1$s हटाएँ</string>
+    <string name="action_clear_filters">फ़िल्टर साफ़ करें</string>
+    <string name="stage_status_done">पूर्ण</string>
+    <string name="stage_status_active">चालू</string>
+    <string name="stage_status_pending">आगामी</string>
+    <string name="cd_crumb_rating">क्रम रेटिंग %1$d में से 5</string>
+    <string name="cd_crumb_photo_preview">%1$s के लिए ब्रेड फ़ोटो</string>
+    <string name="journal_photo_attached">ब्रेड फ़ोटो संलग्न</string>
+    <string name="plan_free_trial_badge">7 दिन मुफ़्त ट्रायल</string>
+    <string name="subscription_pending_notice">आपकी Google Play खरीदारी की पुष्टि लंबित है। पूरा होते ही Pro सुविधाएँ अपने आप अनलॉक हो जाएँगी।</string>
+    <string name="subscription_trial_renewal_disclosure">7 दिनों के मुफ़्त ट्रायल के साथ शुरू होता है, फिर ट्रायल समाप्त होने से कम से कम 24 घंटे पहले रद्द न करने पर %1$s पर ऑटो-रिन्यू होगा। Google Play सब्सक्रिप्शन में कभी भी प्रबंधित करें।</string>
 </resources>

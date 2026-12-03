@@ -3,9 +3,11 @@ package io.appfactory.crumbratio.platform
 import android.app.Activity
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.preferencesDataStore
 import com.android.billingclient.api.AcknowledgePurchaseParams
 import com.android.billingclient.api.BillingClient
@@ -31,10 +33,16 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.coroutines.resume
 
-private val Context.playBillingCacheStore: DataStore<Preferences> by preferencesDataStore(name = "play_billing_cache")
+private val Context.playBillingCacheStore: DataStore<Preferences> by preferencesDataStore(
+    name = "play_billing_cache",
+    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
+)
 
 /**
  * Play-flavor EntitlementRepository backed by Google Play Billing Library v7.
@@ -56,6 +64,7 @@ class PlatformEntitlementRepository(
     private val _source = MutableStateFlow(EntitlementSource.DEFAULT_FREE)
     private val _billingCatalog = MutableStateFlow(BillingCatalogState())
     private val productDetailsByPlan = mutableMapOf<BillingPlan, ProductDetails>()
+    private val connectionMutex = Mutex()
 
     override val tier: StateFlow<AppTier>
         get() = fallbackDelegate?.tier ?: _tier.asStateFlow()
@@ -200,21 +209,29 @@ class PlatformEntitlementRepository(
     private suspend fun ensureConnected(): Boolean {
         val client = billingClient ?: return false
         if (client.isReady) return true
-        return suspendCancellableCoroutine { cont ->
-            client.startConnection(
-                object : BillingClientStateListener {
-                    override fun onBillingSetupFinished(billingResult: BillingResult) {
-                        val connected = billingResult.responseCode == BillingClient.BillingResponseCode.OK
-                        _billingCatalog.value = _billingCatalog.value.copy(isConnected = connected)
-                        if (cont.isActive) cont.resume(connected)
+        return connectionMutex.withLock {
+            if (client.isReady) return@withLock true
+            withTimeoutOrNull(12_000L) {
+                suspendCancellableCoroutine { cont ->
+                    cont.invokeOnCancellation {
+                        _billingCatalog.value = _billingCatalog.value.copy(isConnected = client.isReady)
                     }
+                    client.startConnection(
+                        object : BillingClientStateListener {
+                            override fun onBillingSetupFinished(billingResult: BillingResult) {
+                                val connected = billingResult.responseCode == BillingClient.BillingResponseCode.OK
+                                _billingCatalog.value = _billingCatalog.value.copy(isConnected = connected)
+                                if (cont.isActive) cont.resume(connected)
+                            }
 
-                    override fun onBillingServiceDisconnected() {
-                        _billingCatalog.value = _billingCatalog.value.copy(isConnected = false)
-                        if (cont.isActive) cont.resume(false)
-                    }
-                },
-            )
+                            override fun onBillingServiceDisconnected() {
+                                _billingCatalog.value = _billingCatalog.value.copy(isConnected = false)
+                                if (cont.isActive) cont.resume(false)
+                            }
+                        },
+                    )
+                }
+            } ?: false
         }
     }
 
@@ -279,6 +296,7 @@ class PlatformEntitlementRepository(
         }
         val hasPendingOnly =
             !hasAcknowledgedPro && relevant.any { it.purchaseState == Purchase.PurchaseState.PENDING }
+        _billingCatalog.value = _billingCatalog.value.copy(hasPendingPurchase = hasPendingOnly)
         if (hasPendingOnly) {
             return
         }

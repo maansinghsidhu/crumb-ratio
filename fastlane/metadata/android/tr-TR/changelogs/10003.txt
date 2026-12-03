@@ -1,0 +1,4 @@
+- CrumbRatio v1.0.0 yayına hazır sürüm (10003)
+- Çevrimdışı fırıncı yüzdesi, gerçek hidrasyon, DDT su sıcaklığı, 26+ tarif ve katlama zamanlayıcı
+- CrumbRatio Pro abonelikleri (7 gün ücretsiz denemeli aylık ve yıllık)
+- Depolama izni gerektirmeyen gizlilik odaklı Android Fotoğraf Seçici

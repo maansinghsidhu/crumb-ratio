@@ -179,13 +179,13 @@ fun LedgerIngredientRow(name: String, grams: Double, percent: Double, modifier: 
                 modifier = Modifier.padding(end = 12.dp),
             )
             Surface(
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                color = MaterialTheme.colorScheme.primaryContainer,
                 shape = RoundedCornerShape(8.dp),
             ) {
                 Text(
                     text = stringResource(R.string.ledger_percent_format, percent.toString()),
                     style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
                     maxLines = 1,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
                 )

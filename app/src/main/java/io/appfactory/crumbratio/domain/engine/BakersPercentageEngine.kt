@@ -54,8 +54,8 @@ object BakersPercentageEngine {
         val safeLoafCount = request.loafCount.coerceIn(1, 48)
         val rawTotalTargetG =
             when (request.scalingMode) {
-                ScalingMode.TOTAL_WEIGHT -> request.targetTotalWeightG
-                ScalingMode.LOAF_COUNT -> safeLoafCount * request.weightPerLoafG
+                ScalingMode.TOTAL_WEIGHT -> request.targetTotalWeightG.finiteOr(900.0)
+                ScalingMode.LOAF_COUNT -> safeLoafCount * request.weightPerLoafG.finiteOr(900.0)
                 ScalingMode.PAN_BANNETON -> safeLoafCount * request.panPreset.targetDoughG
             }
         val clampedTotalG = rawTotalTargetG.coerceIn(MIN_DOUGH_WEIGHT_G, MAX_DOUGH_WEIGHT_G)
@@ -108,21 +108,22 @@ object BakersPercentageEngine {
     }
 
     private fun computeWeights(formula: BreadFormula, clampedTotalG: Double): ComputedWeights {
-        val inclusionsPct = formula.inclusions.sumOf { it.percentage.coerceAtLeast(0.0) }
-        val waterPct = formula.waterPercent.coerceIn(35.0, 125.0)
-        val saltPct = formula.saltPercent.coerceIn(0.0, 5.0)
-        val yeastPct = formula.instantYeastPercent.coerceIn(0.0, 5.0)
-        val fatPct = formula.oilButterPercent.coerceIn(0.0, 60.0)
-        val sweetPct = formula.sugarHoneyPercent.coerceIn(0.0, 40.0)
+        val inclusionsPct = formula.inclusions.sumOf { it.percentage.finiteOr(0.0).coerceAtLeast(0.0) }
+        val waterPct = formula.waterPercent.finiteOr(75.0).coerceIn(35.0, 125.0)
+        val saltPct = formula.saltPercent.finiteOr(2.0).coerceIn(0.0, 5.0)
+        val yeastPct = formula.instantYeastPercent.finiteOr(0.0).coerceIn(0.0, 5.0)
+        val fatPct = formula.oilButterPercent.finiteOr(0.0).coerceIn(0.0, 60.0)
+        val sweetPct = formula.sugarHoneyPercent.finiteOr(0.0).coerceIn(0.0, 40.0)
         val totalBakerPct = 100.0 + waterPct + saltPct + yeastPct + fatPct + sweetPct + inclusionsPct
 
         val totalFlourG = clampedTotalG * (100.0 / totalBakerPct)
         val totalWaterG = totalFlourG * (waterPct / 100.0)
+        val rawPrefFlourShare = formula.preferment.flourPercentOfTotal.finiteOr(0.0)
         val hasPref =
             formula.preferment.type != PrefermentType.NONE &&
-                formula.preferment.flourPercentOfTotal > 0.0
-        val prefFlourShare = if (hasPref) formula.preferment.flourPercentOfTotal.coerceIn(1.0, 50.0) else 0.0
-        val prefHyd = formula.preferment.hydrationPercent.coerceIn(45.0, 150.0)
+                rawPrefFlourShare > 0.0
+        val prefFlourShare = if (hasPref) rawPrefFlourShare.coerceIn(1.0, 50.0) else 0.0
+        val prefHyd = formula.preferment.hydrationPercent.finiteOr(100.0).coerceIn(45.0, 150.0)
         val prefFlourG = totalFlourG * (prefFlourShare / 100.0)
         val prefWaterG = (prefFlourG * (prefHyd / 100.0)).coerceAtMost(totalWaterG)
 
@@ -144,7 +145,7 @@ object BakersPercentageEngine {
     }
 
     private fun normalizeFlours(formula: BreadFormula): List<Triple<String, FlourType, Double>> {
-        val valid = formula.flours.filter { it.percentage > 0.0 }
+        val valid = formula.flours.filter { it.percentage.isFinite() && it.percentage > 0.0 }
         if (valid.isEmpty()) return listOf(Triple("Bread Flour", FlourType.BREAD, 100.0))
         val sum = valid.sumOf { it.percentage }
         return valid.map { flour -> Triple(flour.name, flour.flourType, (flour.percentage / sum) * 100.0) }
@@ -216,5 +217,7 @@ object BakersPercentageEngine {
         }
     }
 
-    fun round1(value: Double): Double = round(value * 10.0) / 10.0
+    fun round1(value: Double): Double = if (value.isFinite()) round(value * 10.0) / 10.0 else 0.0
+
+    private fun Double.finiteOr(fallback: Double): Double = if (isFinite()) this else fallback
 }

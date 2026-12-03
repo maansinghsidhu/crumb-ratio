@@ -165,7 +165,6 @@
     <string name="weights_ledger_title">Fırıncı Ağırlık Cetveli</string>
     <string name="weights_ledger_subtitle">Toplam Fırıncı %%: %%%1$s · Tam Tahıl: %%%2$d</string>
     <string name="ledger_water_direct">Su (Ana Hamur)</string>
-    <string name="ledger_preferment_hyd">%1$s (%%%2$s hid.)</string>
     <string name="ledger_preferment_flour">  ↳ Ön Maya Unu</string>
     <string name="ledger_preferment_water">  ↳ Ön Maya Suyu</string>
     <string name="ledger_fine_sea_salt">İnce Deniz Tuzu</string>
@@ -427,9 +426,6 @@
     <string name="plan_yearly_title">Yıllık</string>
     <string name="plan_yearly_price">$19.99 / yıl</string>
     <string name="plan_yearly_badge" formatted="false">%44 TASARRUF</string>
-    <string name="plan_lifetime_title">Ömür Boyu</string>
-    <string name="plan_lifetime_price">$39.99 tek</string>
-    <string name="plan_lifetime_badge">TEK SEFERLİK</string>
     <string name="subscription_cta_switch_free">Pro Etkin · Ücretsize Dön</string>
     <string name="subscription_cta_preview_pro">%1$s Pro\'yu Ücretsiz Dene</string>
     <string name="action_restore_purchases">Satın Alımları Geri Yükle</string>
@@ -468,4 +464,15 @@
     <string name="subscription_renewal_disclosure">Mevcut dönemin bitiminden en az 24 saat önce iptal edilmediği sürece seçilen plan fiyatından otomatik olarak yenilenir. Google Play Abonelikler üzerinden istediğiniz zaman yönetin veya iptal edin.</string>
     <string name="action_pick_crumb_photo">Ekmek İçi Fotoğrafı Seç</string>
     <string name="subscription_cta_start_trial">7 Günlük Ücretsiz Denemeyi Başlat · %1$s</string>
+    <string name="cd_remove_flour">%1$s kaldır</string>
+    <string name="action_clear_filters">Filtreleri Temizle</string>
+    <string name="stage_status_done">Tamamlandı</string>
+    <string name="stage_status_active">Devam Ediyor</string>
+    <string name="stage_status_pending">Bekliyor</string>
+    <string name="cd_crumb_rating">İç doku puanı 5 üzerinden %1$d</string>
+    <string name="cd_crumb_photo_preview">%1$s için ekmek fotoğrafı</string>
+    <string name="journal_photo_attached">Ekmek fotoğrafı eklendi</string>
+    <string name="plan_free_trial_badge">7 GÜN ÜCRETSİZ DENEME</string>
+    <string name="subscription_pending_notice">Google Play satın alımınız onay bekliyor. Tamamlandığında Pro özellikler otomatik açılır.</string>
+    <string name="subscription_trial_renewal_disclosure">7 günlük ücretsiz denemeyle başlar, deneme bitiminden en az 24 saat önce iptal edilmezse %1$s üzerinden otomatik yenilenir. Google Play Aboneliklerinden istediğiniz zaman yönetin.</string>
 </resources>

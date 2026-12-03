@@ -165,7 +165,6 @@
     <string name="weights_ledger_title">ベーカーズ重量台帳</string>
     <string name="weights_ledger_subtitle">総ベーカーズ%%: %1$s%% · 全粒粉・ライ比率: %2$d%%</string>
     <string name="ledger_water_direct">水（本捏ね）</string>
-    <string name="ledger_preferment_hyd">%1$s (加水 %2$s%%)</string>
     <string name="ledger_preferment_flour">  ↳ 元種の粉</string>
     <string name="ledger_preferment_water">  ↳ 元種の水</string>
     <string name="ledger_fine_sea_salt">細粒海塩</string>
@@ -427,9 +426,6 @@
     <string name="plan_yearly_title">年額</string>
     <string name="plan_yearly_price">$19.99 / 年</string>
     <string name="plan_yearly_badge" formatted="false">44% お得</string>
-    <string name="plan_lifetime_title">買い切り</string>
-    <string name="plan_lifetime_price">$39.99 1回</string>
-    <string name="plan_lifetime_badge">永久ライセンス</string>
     <string name="subscription_cta_switch_free">Pro有効中 · 無料版に戻す</string>
     <string name="subscription_cta_preview_pro">%1$s Proを無料で試す</string>
     <string name="action_restore_purchases">購入を復元</string>
@@ -468,4 +464,15 @@
     <string name="subscription_renewal_disclosure">現在の期間終了の24時間前までに解約しない限り、選択したプラン料金で自動更新されます。Google Playの定期購入からいつでも管理・解約できます。</string>
     <string name="action_pick_crumb_photo">クラム写真を選択</string>
     <string name="subscription_cta_start_trial">7日間無料トライアル開始 · %1$s</string>
+    <string name="cd_remove_flour">%1$sを削除</string>
+    <string name="action_clear_filters">フィルターをクリア</string>
+    <string name="stage_status_done">完了</string>
+    <string name="stage_status_active">進行中</string>
+    <string name="stage_status_pending">予定</string>
+    <string name="cd_crumb_rating">クラム評価 5点中%1$d点</string>
+    <string name="cd_crumb_photo_preview">%1$sのクラム写真</string>
+    <string name="journal_photo_attached">写真を添付済み</string>
+    <string name="plan_free_trial_badge">7日間無料トライアル</string>
+    <string name="subscription_pending_notice">Google Playでの購入確認を待機中です。確定後にPro機能が自動で有効になります。</string>
+    <string name="subscription_trial_renewal_disclosure">7日間の無料トライアル終了の24時間前までに解約しない限り、終了後は%1$sで自動更新されます。Google Playの定期購入からいつでも管理・解約できます。</string>
 </resources>

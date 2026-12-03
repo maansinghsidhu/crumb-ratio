@@ -1,0 +1,4 @@
+- CrumbRatio v1.0.0 listo para lanzamiento (10003)
+- Porcentaje de panadero offline, hidratación real, calculadora DDT, 26+ recetas y temporizador
+- Suscripciones CrumbRatio Pro (mensual y anual con prueba gratis de 7 días)
+- Selector de fotos privado de Android para el diario de miga (sin permisos de almacenamiento)

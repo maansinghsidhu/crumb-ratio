@@ -7,6 +7,8 @@ import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
+import androidx.glance.action.ActionParameters
+import androidx.glance.action.actionParametersOf
 import androidx.glance.action.actionStartActivity
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
@@ -20,6 +22,7 @@ import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
+import androidx.glance.material3.ColorProviders
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
@@ -27,6 +30,8 @@ import io.appfactory.crumbratio.MainActivity
 import io.appfactory.crumbratio.R
 import io.appfactory.crumbratio.data.local.CrumbRatioDatabase
 import io.appfactory.crumbratio.data.local.toDomain
+import io.appfactory.crumbratio.ui.theme.CrumbDarkColors
+import io.appfactory.crumbratio.ui.theme.CrumbLightColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.max
@@ -45,7 +50,7 @@ class ActiveBakeGlanceWidget : GlanceAppWidget() {
         val localizedContext = AppLocaleManager.wrapContext(context)
         val snapshot = loadSnapshot(localizedContext)
         provideContent {
-            GlanceTheme {
+            GlanceTheme(colors = ColorProviders(light = CrumbLightColors, dark = CrumbDarkColors)) {
                 ActiveBakeWidgetContent(snapshot = snapshot)
             }
         }
@@ -102,13 +107,17 @@ class ActiveBakeGlanceWidget : GlanceAppWidget() {
 
 @Composable
 private fun ActiveBakeWidgetContent(snapshot: ActiveBakeWidgetSnapshot) {
+    val openTimerAction =
+        actionStartActivity<MainActivity>(
+            actionParametersOf(ActionParameters.Key<String>(MainActivity.EXTRA_START_TAB) to "timer"),
+        )
     Column(
         modifier =
         GlanceModifier
             .fillMaxSize()
             .background(GlanceTheme.colors.surface)
             .padding(14.dp)
-            .clickable(actionStartActivity<MainActivity>()),
+            .clickable(openTimerAction),
     ) {
         Row(modifier = GlanceModifier.fillMaxWidth()) {
             Text(

@@ -50,7 +50,7 @@
 
 | Feature | FOSS Flavor (`foss`) | Play Store Flavor (`play`) |
 | :--- | :--- | :--- |
-| **Telemetry / Analytics** | None (0 trackers) | Optional Crashlytics (Opt-in) |
+| **Telemetry / Analytics** | None (0 trackers) | None (0 trackers / 0 ad SDKs) |
 | **Network Requirement** | 100% Offline Capable | Optional Cloud Sync / AI |
 | **Source Code** | Fully Open Source | Fully Open Source |
 | **Account Required** | None | Optional Google Sign-In |
@@ -71,7 +71,7 @@ Prerequisites: Android Studio Ladybug+, JDK 17, Android SDK 35.
 
 ```bash
 # Clone the repository
-git clone https://github.com/app-factory/crumb-ratio.git
+git clone https://github.com/maansinghsidhu/crumb-ratio.git
 cd crumb-ratio
 
 # Assemble FOSS debug APK

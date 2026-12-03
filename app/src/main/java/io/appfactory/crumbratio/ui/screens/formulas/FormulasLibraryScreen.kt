@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -28,6 +29,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -60,7 +62,7 @@ fun FormulasLibraryScreen(state: CrumbRatioUiState, onAction: (CrumbAction) -> U
         }
 
     LazyColumn(
-        modifier = modifier.fillMaxSize().testTag("formulas_library_screen"),
+        modifier = modifier.fillMaxSize().imePadding().testTag("formulas_library_screen"),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -89,6 +91,16 @@ fun FormulasLibraryScreen(state: CrumbRatioUiState, onAction: (CrumbAction) -> U
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    TextButton(
+                        onClick = {
+                            onAction(CrumbAction.SetSearchQuery(""))
+                            onAction(CrumbAction.SetCategoryFilter(null))
+                        },
+                        modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("clear_formula_filters_btn"),
+                    ) {
+                        Text(stringResource(R.string.action_clear_filters))
+                    }
                 }
             }
         } else {

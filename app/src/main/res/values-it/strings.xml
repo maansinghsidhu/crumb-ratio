@@ -34,7 +34,7 @@
     <string name="nav_formulas">Ricette</string>
     <string name="nav_bake">Cottura</string>
     <string name="nav_journal">Diario</string>
-    <string name="nav_settings">Impostazioni</string>
+    <string name="nav_settings">Opzioni</string>
     <string name="bake_subtab_ddt">Temp. DDT</string>
     <string name="bake_subtab_timer">Timer pieghe</string>
     <string name="bake_subtab_reverse">Piano inverso</string>
@@ -165,7 +165,6 @@
     <string name="weights_ledger_title">Tabella pesi da panificazione</string>
     <string name="weights_ledger_subtitle">%% Panettiere tot.: %1$s%% · Integrale: %2$d%%</string>
     <string name="ledger_water_direct">Acqua (impasto diretto)</string>
-    <string name="ledger_preferment_hyd">%1$s (%2$s%% idr.)</string>
     <string name="ledger_preferment_flour">  ↳ Farina pre-fermento</string>
     <string name="ledger_preferment_water">  ↳ Acqua pre-fermento</string>
     <string name="ledger_fine_sea_salt">Sale marino fino</string>
@@ -427,9 +426,6 @@
     <string name="plan_yearly_title">Annuale</string>
     <string name="plan_yearly_price">$19.99 / anno</string>
     <string name="plan_yearly_badge" formatted="false">RISPARMIA 44%</string>
-    <string name="plan_lifetime_title">A vita</string>
-    <string name="plan_lifetime_price">$39.99 una volta</string>
-    <string name="plan_lifetime_badge">UNA TANTUM</string>
     <string name="subscription_cta_switch_free">Pro attivo · Torna a Gratis</string>
     <string name="subscription_cta_preview_pro">Prova Pro %1$s gratis</string>
     <string name="action_restore_purchases">Ripristina acquisti</string>
@@ -468,4 +464,15 @@
     <string name="subscription_renewal_disclosure">Si rinnova automaticamente al prezzo del piano scelto salvo annullamento almeno 24 ore prima della fine del periodo corrente. Gestisci o annulla in qualsiasi momento su Google Play.</string>
     <string name="action_pick_crumb_photo">Scegli foto della mollica</string>
     <string name="subscription_cta_start_trial">Inizia prova gratuita di 7 giorni · %1$s</string>
+    <string name="cd_remove_flour">Rimuovi %1$s</string>
+    <string name="action_clear_filters">Cancella filtri</string>
+    <string name="stage_status_done">Completato</string>
+    <string name="stage_status_active">In corso</string>
+    <string name="stage_status_pending">In attesa</string>
+    <string name="cd_crumb_rating">Valutazione mollica %1$d su 5</string>
+    <string name="cd_crumb_photo_preview">Foto mollica per %1$s</string>
+    <string name="journal_photo_attached">Foto del pane allegata</string>
+    <string name="plan_free_trial_badge">PROVA GRATUITA 7 GIORNI</string>
+    <string name="subscription_pending_notice">L\'acquisto Google Play è in attesa di conferma. Le funzioni Pro si sbloccheranno automaticamente al termine.</string>
+    <string name="subscription_trial_renewal_disclosure">Inizia con una prova gratuita di 7 giorni, poi si rinnova automaticamente a %1$s salvo disdetta almeno 24 ore prima della fine della prova. Gestisci o annulla in qualsiasi momento su Google Play.</string>
 </resources>

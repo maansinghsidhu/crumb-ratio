@@ -34,7 +34,7 @@
     <string name="nav_formulas">Rezepte</string>
     <string name="nav_bake">Backen</string>
     <string name="nav_journal">Journal</string>
-    <string name="nav_settings">Einstellungen</string>
+    <string name="nav_settings">Optionen</string>
     <string name="bake_subtab_ddt">DDT-Temp.</string>
     <string name="bake_subtab_timer">Falt-Timer</string>
     <string name="bake_subtab_reverse">Rückwärtsplan</string>
@@ -165,7 +165,6 @@
     <string name="weights_ledger_title">Bäcker-Gewichtsliste</string>
     <string name="weights_ledger_subtitle">Gesamt-Bäcker-%%: %1$s%% · Vollkorn: %2$d%%</string>
     <string name="ledger_water_direct">Wasser (Hauptteig)</string>
-    <string name="ledger_preferment_hyd">%1$s (%2$s%% TA)</string>
     <string name="ledger_preferment_flour">  ↳ Vorteig-Mehl</string>
     <string name="ledger_preferment_water">  ↳ Vorteig-Wasser</string>
     <string name="ledger_fine_sea_salt">Feines Meersalz</string>
@@ -427,9 +426,6 @@
     <string name="plan_yearly_title">Jährlich</string>
     <string name="plan_yearly_price">$19.99 / Jahr</string>
     <string name="plan_yearly_badge" formatted="false">44% SPAREN</string>
-    <string name="plan_lifetime_title">Lebenslang</string>
-    <string name="plan_lifetime_price">$39.99 einmalig</string>
-    <string name="plan_lifetime_badge">EINMALIG</string>
     <string name="subscription_cta_switch_free">Pro aktiv · Zurück zu Free</string>
     <string name="subscription_cta_preview_pro">Pro (%1$s) gratis testen</string>
     <string name="action_restore_purchases">Käufe wiederherstellen</string>
@@ -468,4 +464,15 @@
     <string name="subscription_renewal_disclosure">Verlängert sich automatisch zum gewählten Preis, sofern nicht mindestens 24 Stunden vor Ablauf gekündigt wird. Jederzeit in Google Play-Abos verwaltbar oder kündbar.</string>
     <string name="action_pick_crumb_photo">Krumenfoto auswählen</string>
     <string name="subscription_cta_start_trial">7 Tage kostenlos testen · %1$s</string>
+    <string name="cd_remove_flour">%1$s entfernen</string>
+    <string name="action_clear_filters">Filter zurücksetzen</string>
+    <string name="stage_status_done">Erledigt</string>
+    <string name="stage_status_active">Aktiv</string>
+    <string name="stage_status_pending">Ausstehend</string>
+    <string name="cd_crumb_rating">Krumenbewertung %1$d von 5</string>
+    <string name="cd_crumb_photo_preview">Krumenfoto für %1$s</string>
+    <string name="journal_photo_attached">Brotfoto angehängt</string>
+    <string name="plan_free_trial_badge">7 TAGE KOSTENLOS</string>
+    <string name="subscription_pending_notice">Dein Google-Play-Kauf wird noch bestätigt. Pro-Funktionen werden automatisch freigeschaltet.</string>
+    <string name="subscription_trial_renewal_disclosure">Startet mit einer 7-tägigen kostenlosen Testphase und verlängert sich danach automatisch für %1$s, sofern nicht mindestens 24 Stunden vor Ablauf gekündigt wird. Verwaltung jederzeit in Google Play Abos.</string>
 </resources>

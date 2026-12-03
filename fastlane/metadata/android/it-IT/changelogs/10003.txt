@@ -1,0 +1,4 @@
+- CrumbRatio v1.0.0 pronto al lancio (10003)
+- Percentuali del panettiere offline, idratazione reale, calcolatore DDT, 26+ ricette e timer pieghe
+- Abbonamenti CrumbRatio Pro (mensile e annuale con prova gratuita di 7 giorni)
+- Selettore foto Android privato per il diario (nessuna autorizzazione di archiviazione)

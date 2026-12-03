@@ -31,6 +31,7 @@ data class BillingProductOffer(val plan: BillingPlan, val formattedPrice: String
 data class BillingCatalogState(
     val isConnected: Boolean = false,
     val offers: Map<BillingPlan, BillingProductOffer> = emptyMap(),
+    val hasPendingPurchase: Boolean = false,
 )
 
 /**

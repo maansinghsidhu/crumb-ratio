@@ -1,0 +1,4 @@
+- CrumbRatio v1.0.0 prêt pour le lancement (10003)
+- Pourcentages boulangers hors ligne, hydratation réelle, calculateur DDT, 26+ recettes & minuteur
+- Abonnements CrumbRatio Pro (mensuel et annuel avec essai gratuit de 7 jours)
+- Sélecteur de photos Android respectueux de la vie privée (sans permission de stockage)

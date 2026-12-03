@@ -52,6 +52,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.crumbratio.R
@@ -264,50 +265,65 @@ private fun FeatureComparisonCard() {
             Text(
                 stringResource(R.string.subscription_col_feature),
                 style = MaterialTheme.typography.labelLarge,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(0.54f),
             )
             Text(
                 text = stringResource(R.string.subscription_col_free),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.width(64.dp),
+                textAlign = TextAlign.End,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(0.26f).padding(horizontal = 4.dp),
             )
             Text(
                 text = proCol,
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.secondary,
-                modifier = Modifier.width(44.dp),
+                textAlign = TextAlign.End,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(0.20f),
             )
         }
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         rows.forEach { (feature, freeCol, proText) ->
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = feature,
-                    style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.weight(1f).padding(end = 8.dp),
-                )
-                Text(
-                    text = freeCol,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    modifier = Modifier.width(64.dp),
-                )
-                Text(
-                    text = proText,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.secondary,
-                    maxLines = 1,
-                    modifier = Modifier.width(44.dp),
-                )
-            }
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+            FeatureComparisonRow(feature = feature, freeCol = freeCol, proText = proText)
         }
     }
+}
+
+@Composable
+private fun FeatureComparisonRow(feature: String, freeCol: String, proText: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = feature,
+            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.weight(0.54f).padding(end = 8.dp),
+        )
+        Text(
+            text = freeCol,
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.End,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(0.26f).padding(horizontal = 4.dp),
+        )
+        Text(
+            text = proText,
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.secondary,
+            textAlign = TextAlign.End,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(0.20f),
+        )
+    }
+    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
 }
 
 @Composable
@@ -330,12 +346,12 @@ private fun PricingPreviewSection(
             color = MaterialTheme.colorScheme.onBackground,
         )
         BillingPlanOption.entries.forEach { option ->
-            val displayPrice =
-                state.billingCatalog.offers[option.billingPlan]?.formattedPrice
-                    ?: stringResource(option.priceRes)
+            val offer = state.billingCatalog.offers[option.billingPlan]
+            val displayPrice = offer?.formattedPrice ?: stringResource(option.priceRes)
             PlanOptionCard(
                 option = option,
                 displayPrice = displayPrice,
+                hasFreeTrial = offer?.hasFreeTrial == true,
                 selected = selectedPlan == option,
                 onSelect = { onSelectPlan(option) },
             )
@@ -344,7 +360,13 @@ private fun PricingPreviewSection(
 }
 
 @Composable
-private fun PlanOptionCard(option: BillingPlanOption, displayPrice: String, selected: Boolean, onSelect: () -> Unit) {
+private fun PlanOptionCard(
+    option: BillingPlanOption,
+    displayPrice: String,
+    hasFreeTrial: Boolean,
+    selected: Boolean,
+    onSelect: () -> Unit,
+) {
     Card(
         modifier =
         Modifier
@@ -395,6 +417,13 @@ private fun PlanOptionCard(option: BillingPlanOption, displayPrice: String, sele
                 )
                 Column {
                     Text(stringResource(option.titleRes), style = MaterialTheme.typography.titleSmall)
+                    if (hasFreeTrial) {
+                        Text(
+                            text = stringResource(R.string.plan_free_trial_badge),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.tertiary,
+                        )
+                    }
                     option.badgeRes?.let { badgeRes ->
                         Text(
                             text = stringResource(badgeRes),
@@ -433,9 +462,26 @@ private fun SubscriptionActionsSection(
             onManagePlaySubscription = onManagePlaySubscription,
         )
 
-        if (state.isBillingLive) {
+        if (state.billingCatalog.hasPendingPurchase && !state.isPro) {
             Text(
-                text = stringResource(R.string.subscription_renewal_disclosure),
+                text = stringResource(R.string.subscription_pending_notice),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.secondary,
+                modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
+            )
+        }
+
+        if (state.isBillingLive) {
+            val selectedOffer = state.billingCatalog.offers[selectedPlan.billingPlan]
+            val selectedPrice = selectedOffer?.formattedPrice ?: stringResource(selectedPlan.priceRes)
+            val disclosureText =
+                if (selectedOffer?.hasFreeTrial == true && !state.isPro) {
+                    stringResource(R.string.subscription_trial_renewal_disclosure, selectedPrice)
+                } else {
+                    stringResource(R.string.subscription_renewal_disclosure)
+                }
+            Text(
+                text = disclosureText,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),

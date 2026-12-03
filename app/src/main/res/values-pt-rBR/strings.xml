@@ -165,7 +165,6 @@
     <string name="weights_ledger_title">Tabela de pesos do padeiro</string>
     <string name="weights_ledger_subtitle">%% Padeiro total: %1$s%% · Integral: %2$d%%</string>
     <string name="ledger_water_direct">Água (mistura direta)</string>
-    <string name="ledger_preferment_hyd">%1$s (%2$s%% hid.)</string>
     <string name="ledger_preferment_flour">  ↳ Farinha do pré-fermento</string>
     <string name="ledger_preferment_water">  ↳ Água do pré-fermento</string>
     <string name="ledger_fine_sea_salt">Sal marinho fino</string>
@@ -427,9 +426,6 @@
     <string name="plan_yearly_title">Anual</string>
     <string name="plan_yearly_price">$19.99 / ano</string>
     <string name="plan_yearly_badge" formatted="false">ECONOMIZE 44%</string>
-    <string name="plan_lifetime_title">Vitalício</string>
-    <string name="plan_lifetime_price">$39.99 único</string>
-    <string name="plan_lifetime_badge">PAGAMENTO ÚNICO</string>
     <string name="subscription_cta_switch_free">Pro ativo · Voltar ao Grátis</string>
     <string name="subscription_cta_preview_pro">Testar Pro %1$s grátis</string>
     <string name="action_restore_purchases">Restaurar compras</string>
@@ -468,4 +464,15 @@
     <string name="subscription_renewal_disclosure">Renovação automática pelo preço do plano selecionado, salvo cancelamento com pelo menos 24 horas de antecedência. Gerencie ou cancele a qualquer momento em Assinaturas do Google Play.</string>
     <string name="action_pick_crumb_photo">Escolher foto do miolo</string>
     <string name="subscription_cta_start_trial">Iniciar teste grátis de 7 dias · %1$s</string>
+    <string name="cd_remove_flour">Remover %1$s</string>
+    <string name="action_clear_filters">Limpar filtros</string>
+    <string name="stage_status_done">Concluído</string>
+    <string name="stage_status_active">Em andamento</string>
+    <string name="stage_status_pending">Próximo</string>
+    <string name="cd_crumb_rating">Nota do miolo %1$d de 5</string>
+    <string name="cd_crumb_photo_preview">Foto do miolo de %1$s</string>
+    <string name="journal_photo_attached">Foto do pão anexada</string>
+    <string name="plan_free_trial_badge">TESTE GRÁTIS DE 7 DIAS</string>
+    <string name="subscription_pending_notice">Sua compra no Google Play aguarda confirmação. Os recursos Pro serão liberados automaticamente.</string>
+    <string name="subscription_trial_renewal_disclosure">Começa com teste grátis de 7 dias e renova automaticamente por %1$s, a menos que seja cancelado 24 horas antes do fim do teste. Gerencie a qualquer momento no Google Play.</string>
 </resources>

@@ -1,5 +1,6 @@
 package io.appfactory.crumbratio.data.repository
 
+import androidx.room.withTransaction
 import io.appfactory.crumbratio.data.local.CrumbRatioDatabase
 import io.appfactory.crumbratio.data.local.toDomain
 import io.appfactory.crumbratio.data.local.toEntity
@@ -10,16 +11,19 @@ import io.appfactory.crumbratio.domain.model.BakeStageStatus
 import io.appfactory.crumbratio.domain.model.BreadFormula
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import java.util.UUID
 
 class CrumbRatioRepository(private val database: CrumbRatioDatabase) {
+    private val bundledIds: Set<String> by lazy { BundledFormulasCatalog.all().map { it.id }.toSet() }
+
     val formulas: Flow<List<BreadFormula>> =
-        database.formulaDao().observeAll().map { list -> list.map { it.toDomain() } }
+        database.formulaDao().observeAll().map { list -> list.map { it.toDomain() } }.flowOn(Dispatchers.Default)
 
     val activeBake: Flow<ActiveBakeSession?> =
-        database.activeBakeDao().observeLatest().map { it?.toDomain() }
+        database.activeBakeDao().observeLatest().map { it?.toDomain() }.flowOn(Dispatchers.Default)
 
     suspend fun ensureBundledFormulasSeeded() = withContext(Dispatchers.IO) {
         val entities = BundledFormulasCatalog.all().map { it.toEntity() }
@@ -31,18 +35,16 @@ class CrumbRatioRepository(private val database: CrumbRatioDatabase) {
     }
 
     suspend fun importFormulas(formulas: List<BreadFormula>): Int = withContext(Dispatchers.IO) {
-        var imported = 0
-        formulas.forEach { formula ->
-            val clean =
-                if (formula.id.isBlank()) {
-                    formula.copy(id = "custom-${UUID.randomUUID()}", isBundled = false)
-                } else {
-                    formula.copy(isBundled = false)
-                }
-            database.formulaDao().upsert(clean.toEntity())
-            imported++
+        val valid =
+            formulas
+                .take(MAX_IMPORT_FORMULAS)
+                .mapNotNull { sanitizeImportedFormula(it, bundledIds) }
+        database.withTransaction {
+            valid.forEach { clean ->
+                database.formulaDao().upsert(clean.toEntity())
+            }
         }
-        imported
+        valid.size
     }
 
     suspend fun toggleFavorite(id: String, favorite: Boolean) = withContext(Dispatchers.IO) {
@@ -75,15 +77,20 @@ class CrumbRatioRepository(private val database: CrumbRatioDatabase) {
                 isPaused = false,
                 remainingSecondsWhenPaused = 0,
             )
-        database.activeBakeDao().clearAll()
-        database.activeBakeDao().upsert(session.toEntity())
+        database.withTransaction {
+            database.activeBakeDao().clearAll()
+            database.activeBakeDao().upsert(session.toEntity())
+        }
         session
     }
 
     suspend fun markCurrentStageDone(nowMs: Long = System.currentTimeMillis()): ActiveBakeSession? =
         withContext(Dispatchers.IO) {
             val current = database.activeBakeDao().getLatestSnapshot()?.toDomain() ?: return@withContext null
-            val idx = current.currentStageIndex.coerceIn(0, (current.stages.size - 1).coerceAtLeast(0))
+            if (current.stages.isEmpty() || current.currentStageIndex >= current.stages.size) {
+                return@withContext current
+            }
+            val idx = current.currentStageIndex.coerceIn(0, current.stages.size - 1)
             val nextIdx = (idx + 1).coerceAtMost(current.stages.size)
             val updatedStages =
                 current.stages.mapIndexed { i, stage ->
@@ -145,4 +152,30 @@ class CrumbRatioRepository(private val database: CrumbRatioDatabase) {
     suspend fun clearActiveBake() = withContext(Dispatchers.IO) {
         database.activeBakeDao().clearAll()
     }
+
+    companion object {
+        private const val MAX_IMPORT_FORMULAS = 500
+    }
+}
+
+private fun sanitizeImportedFormula(formula: BreadFormula, bundledIds: Set<String>): BreadFormula? {
+    val cleanName = formula.name.trim().take(120)
+    if (cleanName.isBlank()) return null
+    val safeId =
+        if (formula.id.isBlank() || formula.id in bundledIds) {
+            "custom-${UUID.randomUUID().toString().take(8)}"
+        } else {
+            formula.id.take(120)
+        }
+    return formula.copy(
+        id = safeId,
+        name = cleanName,
+        description = formula.description.trim().take(500),
+        waterPercent = formula.waterPercent.takeIf { it.isFinite() }?.coerceIn(35.0, 125.0) ?: 75.0,
+        saltPercent = formula.saltPercent.takeIf { it.isFinite() }?.coerceIn(0.0, 5.0) ?: 2.0,
+        defaultTotalWeightG =
+        formula.defaultTotalWeightG.takeIf { it.isFinite() }?.coerceIn(100.0, 50000.0) ?: 900.0,
+        defaultLoafCount = formula.defaultLoafCount.coerceIn(1, 48),
+        isBundled = false,
+    )
 }

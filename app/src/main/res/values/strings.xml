@@ -167,7 +167,6 @@
     <string name="weights_ledger_title">Baker\'s Weight Ledger</string>
     <string name="weights_ledger_subtitle">Total Baker\'s %%: %1$s%% · Whole Grain: %2$d%%</string>
     <string name="ledger_water_direct">Water (Direct Mix)</string>
-    <string name="ledger_preferment_hyd">%1$s (%2$s%% hyd)</string>
     <string name="ledger_preferment_flour">  ↳ Preferment Flour</string>
     <string name="ledger_preferment_water">  ↳ Preferment Water</string>
     <string name="ledger_fine_sea_salt">Fine Sea Salt</string>
@@ -431,9 +430,6 @@
     <string name="plan_yearly_title">Yearly</string>
     <string name="plan_yearly_price">$19.99 / yr</string>
     <string name="plan_yearly_badge" formatted="false">SAVE 44%</string>
-    <string name="plan_lifetime_title">Lifetime</string>
-    <string name="plan_lifetime_price">$39.99 once</string>
-    <string name="plan_lifetime_badge">ONE-TIME</string>
     <string name="subscription_cta_switch_free">Pro Active · Switch Back to Free</string>
     <string name="subscription_cta_preview_pro">Preview %1$s Pro Free</string>
     <string name="subscription_cta_subscribe_pro">Subscribe · %1$s</string>
@@ -468,4 +464,15 @@
     <string name="status_account_deleted">Cloud account deleted. Returned to offline guest mode.</string>
     <string name="status_cache_cleared">Cleared temporary export cache (%1$s freed).</string>
     <string name="status_generic_error">Unable to complete request. Please try again.</string>
+    <string name="cd_remove_flour">Remove %1$s</string>
+    <string name="action_clear_filters">Clear Filters</string>
+    <string name="stage_status_done">Done</string>
+    <string name="stage_status_active">In Progress</string>
+    <string name="stage_status_pending">Upcoming</string>
+    <string name="cd_crumb_rating">Crumb rating %1$d out of 5</string>
+    <string name="cd_crumb_photo_preview">Crumb photo for %1$s</string>
+    <string name="journal_photo_attached">Crumb photo attached</string>
+    <string name="plan_free_trial_badge">7-DAY FREE TRIAL</string>
+    <string name="subscription_pending_notice">Your Google Play purchase is pending confirmation. Pro features unlock automatically once finalized.</string>
+    <string name="subscription_trial_renewal_disclosure">Starts with a 7-day free trial, then auto-renews at %1$s unless canceled at least 24 hours before the trial ends. Manage or cancel anytime in Google Play Subscriptions.</string>
 </resources>

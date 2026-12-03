@@ -165,7 +165,6 @@
     <string name="weights_ledger_title">베이커스 중량 계량표</string>
     <string name="weights_ledger_subtitle">총 베이커스 %%: %1$s%% · 통곡물: %2$d%%</string>
     <string name="ledger_water_direct">물 (본반죽)</string>
-    <string name="ledger_preferment_hyd">%1$s (%2$s%% 수분)</string>
     <string name="ledger_preferment_flour">  ↳ 발효종 밀가루</string>
     <string name="ledger_preferment_water">  ↳ 발효종 물</string>
     <string name="ledger_fine_sea_salt">고운 천일염</string>
@@ -427,9 +426,6 @@
     <string name="plan_yearly_title">연간</string>
     <string name="plan_yearly_price">$19.99 / 년</string>
     <string name="plan_yearly_badge" formatted="false">44% 할인</string>
-    <string name="plan_lifetime_title">평생 소장</string>
-    <string name="plan_lifetime_price">$39.99 1회</string>
-    <string name="plan_lifetime_badge">일회성 결제</string>
     <string name="subscription_cta_switch_free">Pro 활성 · 무료로 돌아가기</string>
     <string name="subscription_cta_preview_pro">%1$s Pro 무료 미리보기</string>
     <string name="action_restore_purchases">구매 복원</string>
@@ -468,4 +464,15 @@
     <string name="subscription_renewal_disclosure">현재 기간 종료 최소 24시간 전에 취소하지 않으면 선택한 요금제 가격으로 자동 갱신됩니다. Google Play 정기 결제에서 언제든지 관리하거나 취소할 수 있습니다.</string>
     <string name="action_pick_crumb_photo">크럼 사진 선택</string>
     <string name="subscription_cta_start_trial">7일 무료 체험 시작 · %1$s</string>
+    <string name="cd_remove_flour">%1$s 삭제</string>
+    <string name="action_clear_filters">필터 지우기</string>
+    <string name="stage_status_done">완료</string>
+    <string name="stage_status_active">진행 중</string>
+    <string name="stage_status_pending">예정</string>
+    <string name="cd_crumb_rating">크럼 평점 5점 중 %1$d점</string>
+    <string name="cd_crumb_photo_preview">%1$s 크럼 사진</string>
+    <string name="journal_photo_attached">빵 사진 첨부됨</string>
+    <string name="plan_free_trial_badge">7일 무료 체험</string>
+    <string name="subscription_pending_notice">Google Play 결제 확인 대기 중입니다. 완료되면 Pro 기능이 자동으로 잠금 해제됩니다.</string>
+    <string name="subscription_trial_renewal_disclosure">7일 무료 체험 후 체험 종료 최소 24시간 전에 해지하지 않으면 %1$s로 자동 갱신됩니다. Google Play 정기 결제에서 언제든지 관리하거나 해지할 수 있습니다.</string>
 </resources>

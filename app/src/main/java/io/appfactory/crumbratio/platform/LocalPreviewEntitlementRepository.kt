@@ -3,8 +3,10 @@ package io.appfactory.crumbratio.platform
 import android.app.Activity
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.CoroutineScope
@@ -16,7 +18,10 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
-private val Context.entitlementDataStore: DataStore<Preferences> by preferencesDataStore(name = "entitlements")
+private val Context.entitlementDataStore: DataStore<Preferences> by preferencesDataStore(
+    name = "entitlements",
+    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
+)
 
 /**
  * Local DataStore-backed EntitlementRepository for FOSS builds and Robolectric tests.

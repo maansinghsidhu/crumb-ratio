@@ -14,10 +14,13 @@ import kotlin.math.round
 object DdtCalculatorEngine {
     fun calculate(input: DdtInput): DdtResult {
         val multiplier = if (input.includeStarter) 4 else 3
-        val sumKnown =
-            input.ambientTempC + input.flourTempC + input.frictionFactorC +
-                if (input.includeStarter) input.starterTempC else 0.0
-        val requiredC = round1((input.desiredDoughTempC * multiplier) - sumKnown)
+        val ddt = if (input.desiredDoughTempC.isFinite()) input.desiredDoughTempC else 24.0
+        val ambient = if (input.ambientTempC.isFinite()) input.ambientTempC else 22.0
+        val flour = if (input.flourTempC.isFinite()) input.flourTempC else 21.0
+        val friction = if (input.frictionFactorC.isFinite()) input.frictionFactorC else 2.0
+        val starter = if (input.starterTempC.isFinite()) input.starterTempC else 23.0
+        val sumKnown = ambient + flour + friction + if (input.includeStarter) starter else 0.0
+        val requiredC = round1((ddt * multiplier) - sumKnown)
 
         val (status, advisory) =
             when {
@@ -65,5 +68,5 @@ object DdtCalculatorEngine {
         "${celsiusToFahrenheit(tempC)}°F"
     }
 
-    private fun round1(value: Double): Double = round(value * 10.0) / 10.0
+    private fun round1(value: Double): Double = if (value.isFinite()) round(value * 10.0) / 10.0 else 0.0
 }

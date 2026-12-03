@@ -1,0 +1,1 @@
+Launch-ready polish: adaptive Hearth Bakery launcher icon, all 13 languages bundled for offline per-app switching, 7-day Pro free trial & pending-purchase handling, crumb journal Photo Picker thumbnails, Glance widget Fold Timer deep-linking, and accessibility/RTL refinements.

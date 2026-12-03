@@ -19,7 +19,7 @@ android {
         applicationId = "io.appfactory.crumbratio"
         minSdk = 26
         targetSdk = 35
-        versionCode = 10003
+        versionCode = 10004
         versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -122,6 +122,13 @@ android {
         warningsAsErrors = false
         checkReleaseBuilds = false
     }
+
+    bundle {
+        language {
+            // Keep all 13 bundled strings inside Play AAB so the in-app language picker works offline
+            enableSplit = false
+        }
+    }
 }
 
 ksp {
@@ -182,7 +189,7 @@ dependencies {
     "playImplementation"(libs.firebase.ai)
     "playImplementation"(libs.kotlinx.coroutines.play.services)
     "playImplementation"(libs.play.billing.ktx)
-    "playImplementation"("com.google.android.play:review-ktx:2.0.2")
+    "playImplementation"(libs.play.review.ktx)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)

@@ -1,9 +1,12 @@
 package io.appfactory.crumbratio.ui.screens.journal
 
 import android.content.Intent
+import android.graphics.BitmapFactory
+import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -19,7 +22,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.AddPhotoAlternate
@@ -43,16 +48,24 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.crumbratio.R
@@ -69,6 +82,8 @@ import io.appfactory.crumbratio.ui.components.HearthCard
 import io.appfactory.crumbratio.ui.components.MetricStepperRow
 import io.appfactory.crumbratio.ui.components.ProPreviewGateCard
 import io.appfactory.crumbratio.ui.theme.MonoMetricStyle
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 @Composable
 fun JournalAdvisorScreen(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit, modifier: Modifier = Modifier) {
@@ -122,6 +137,7 @@ private fun BakeJournalSection(state: CrumbRatioUiState, onAction: (CrumbAction)
     var showAddDialog by rememberSaveable { mutableStateOf(false) }
 
     LazyColumn(
+        modifier = Modifier.testTag("bake_journal_list"),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
@@ -226,7 +242,11 @@ private fun JournalEntryCard(entry: BakeJournalEntry, useCelsius: Boolean, onDel
                 Icon(Icons.Rounded.DeleteOutline, contentDescription = stringResource(R.string.cd_delete_journal_entry))
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+        val ratingCd = stringResource(R.string.cd_crumb_rating, entry.crumbRating)
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
+            modifier = Modifier.clearAndSetSemantics { contentDescription = ratingCd },
+        ) {
             repeat(entry.crumbRating) {
                 Icon(
                     imageVector = Icons.Rounded.Star,
@@ -246,13 +266,10 @@ private fun JournalEntryCard(entry: BakeJournalEntry, useCelsius: Boolean, onDel
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         if (entry.photoUri.isNotBlank()) {
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = stringResource(R.string.journal_photo_ref_prefix, entry.photoUri),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.secondary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+            Spacer(modifier = Modifier.height(8.dp))
+            CrumbPhotoThumbnail(
+                uriOrTag = entry.photoUri,
+                formulaName = entry.formulaName,
             )
         }
     }
@@ -279,18 +296,22 @@ private fun FormulaComparisonCard(state: CrumbRatioUiState, onAction: (CrumbActi
             FormulaCycleChip(
                 label = stringResource(R.string.compare_chip_a, formulaA.name),
                 onClick = {
-                    val idx = state.formulas.indexOfFirst { it.id == formulaA.id }.coerceAtLeast(0)
-                    val next = state.formulas[(idx + 1) % state.formulas.size]
-                    onAction(CrumbAction.SetCompareFormulas(next.id, formulaB.id))
+                    if (state.formulas.isNotEmpty()) {
+                        val idx = state.formulas.indexOfFirst { it.id == formulaA.id }.coerceAtLeast(0)
+                        val next = state.formulas[(idx + 1) % state.formulas.size]
+                        onAction(CrumbAction.SetCompareFormulas(next.id, formulaB.id))
+                    }
                 },
                 modifier = Modifier.weight(1f),
             )
             FormulaCycleChip(
                 label = stringResource(R.string.compare_chip_b, formulaB.name),
                 onClick = {
-                    val idx = state.formulas.indexOfFirst { it.id == formulaB.id }.coerceAtLeast(0)
-                    val next = state.formulas[(idx + 1) % state.formulas.size]
-                    onAction(CrumbAction.SetCompareFormulas(formulaA.id, next.id))
+                    if (state.formulas.isNotEmpty()) {
+                        val idx = state.formulas.indexOfFirst { it.id == formulaB.id }.coerceAtLeast(0)
+                        val next = state.formulas[(idx + 1) % state.formulas.size]
+                        onAction(CrumbAction.SetCompareFormulas(formulaA.id, next.id))
+                    }
                 },
                 modifier = Modifier.weight(1f),
             )
@@ -503,7 +524,10 @@ private fun AddJournalEntryDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.dialog_journal_title)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 MetricStepperRow(
                     label = stringResource(R.string.dialog_journal_rating),
                     valueText = stringResource(R.string.dialog_journal_rating_value, rating),
@@ -568,17 +592,84 @@ private fun CrumbPhotoPickerSection(photoLabel: String, onPhotoLabelChange: (Str
                 PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
             )
         },
-        modifier = Modifier.fillMaxWidth().testTag("pick_crumb_photo_button"),
+        modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp).testTag("pick_crumb_photo_button"),
     ) {
         Icon(Icons.Rounded.AddPhotoAlternate, contentDescription = null)
         Spacer(modifier = Modifier.sizeIn(minWidth = 8.dp))
         Text(stringResource(R.string.action_pick_crumb_photo))
     }
+    if (photoLabel.isNotBlank()) {
+        CrumbPhotoThumbnail(uriOrTag = photoLabel, formulaName = stringResource(R.string.dialog_journal_title))
+    }
     OutlinedTextField(
-        value = photoLabel,
+        value = if (photoLabel.startsWith("content://") || photoLabel.startsWith("file://")) "" else photoLabel,
         onValueChange = onPhotoLabelChange,
         label = { Text(stringResource(R.string.dialog_journal_photo_label)) },
+        placeholder = {
+            if (photoLabel.startsWith("content://") || photoLabel.startsWith("file://")) {
+                Text(stringResource(R.string.journal_photo_attached))
+            }
+        },
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
     )
+}
+
+@Composable
+private fun CrumbPhotoThumbnail(uriOrTag: String, formulaName: String) {
+    val context = LocalContext.current
+    val isUri = uriOrTag.startsWith("content://") || uriOrTag.startsWith("file://")
+    var bitmap by remember(uriOrTag) { mutableStateOf<ImageBitmap?>(null) }
+    LaunchedEffect(uriOrTag) {
+        bitmap =
+            if (!isUri) {
+                null
+            } else {
+                withContext(Dispatchers.IO) {
+                    runCatching {
+                        val parsed = Uri.parse(uriOrTag)
+                        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                        context.contentResolver.openInputStream(parsed)?.use {
+                            BitmapFactory.decodeStream(it, null, bounds)
+                        }
+                        val maxDim = maxOf(bounds.outWidth, bounds.outHeight).coerceAtLeast(1)
+                        var sample = 1
+                        while (maxDim / sample > 480) {
+                            sample *= 2
+                        }
+                        val decodeOpts = BitmapFactory.Options().apply { inSampleSize = sample }
+                        context.contentResolver.openInputStream(parsed)?.use {
+                            BitmapFactory.decodeStream(it, null, decodeOpts)?.asImageBitmap()
+                        }
+                    }.getOrNull()
+                }
+            }
+    }
+    if (bitmap != null) {
+        Image(
+            bitmap = bitmap!!,
+            contentDescription = stringResource(R.string.cd_crumb_photo_preview, formulaName),
+            contentScale = ContentScale.Crop,
+            modifier =
+            Modifier
+                .fillMaxWidth()
+                .height(140.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .testTag("crumb_photo_thumbnail"),
+        )
+    } else {
+        Text(
+            text =
+            if (isUri) {
+                stringResource(R.string.journal_photo_attached)
+            } else {
+                stringResource(R.string.journal_photo_ref_prefix, uriOrTag)
+            },
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.secondary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.testTag("crumb_photo_thumbnail"),
+        )
+    }
 }

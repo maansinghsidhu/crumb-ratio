@@ -45,8 +45,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -64,6 +64,7 @@ import io.appfactory.crumbratio.ui.theme.FlourSwatchWholeWheat
 import io.appfactory.crumbratio.ui.theme.MonoHeroMetricStyle
 import kotlin.math.atan2
 import kotlin.math.cos
+import kotlin.math.hypot
 import kotlin.math.sin
 
 /**
@@ -72,8 +73,10 @@ import kotlin.math.sin
 @Composable
 fun HydrationCompositionWheel(breakdown: ScaledFormulaBreakdown, modifier: Modifier = Modifier) {
     val haptic = LocalHapticFeedback.current
+    val hapticsEnabled = LocalHapticsEnabled.current
     var selectedSliceIndex by remember { mutableIntStateOf(-1) }
     val latestSlices by rememberUpdatedState(breakdown.flourSlices)
+    val latestHapticsEnabled by rememberUpdatedState(hapticsEnabled)
 
     LaunchedEffect(breakdown.flourSlices.size) {
         selectedSliceIndex = -1
@@ -101,13 +104,19 @@ fun HydrationCompositionWheel(breakdown: ScaledFormulaBreakdown, modifier: Modif
             modifier =
             Modifier
                 .size(220.dp)
-                .semantics {
+                .clearAndSetSemantics {
                     contentDescription = wheelDescription
                 }.pointerInput(Unit) {
                     detectTapGestures { offset ->
                         val hit = hitTestSlice(offset, size.width / 2f, size.height / 2f, latestSlices)
-                        selectedSliceIndex = if (selectedSliceIndex == hit) -1 else hit
-                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        if (hit >= 0) {
+                            selectedSliceIndex = if (selectedSliceIndex == hit) -1 else hit
+                            if (latestHapticsEnabled) {
+                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            }
+                        } else if (selectedSliceIndex != -1) {
+                            selectedSliceIndex = -1
+                        }
                     }
                 },
             contentAlignment = Alignment.Center,
@@ -128,7 +137,9 @@ fun HydrationCompositionWheel(breakdown: ScaledFormulaBreakdown, modifier: Modif
             selectedIndex = selectedSliceIndex,
             onSelect = { idx ->
                 selectedSliceIndex = if (selectedSliceIndex == idx) -1 else idx
-                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                if (hapticsEnabled) {
+                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                }
             },
         )
     }
@@ -263,15 +274,22 @@ private fun WheelCenterReadout(breakdown: ScaledFormulaBreakdown, inspectedSlice
 }
 
 private fun hitTestSlice(offset: Offset, cx: Float, cy: Float, slices: List<FlourWheelSlice>): Int {
-    val rawDeg = Math.toDegrees(atan2((offset.y - cy).toDouble(), (offset.x - cx).toDouble()))
-    val angleDeg = (rawDeg + 90.0 + 360.0) % 360.0
-    var running = 0.0
-    slices.forEachIndexed { idx, slice ->
-        val span = (slice.sharePercent / 100.0) * 360.0
-        if (angleDeg >= running && angleDeg <= running + span) return idx
-        running += span
+    val dist = hypot((offset.x - cx).toDouble(), (offset.y - cy).toDouble())
+    var hitIndex = -1
+    // Ignore center readout taps; outer flour ring spans ~62%..104% of wheel radius
+    if (dist in (cx * 0.62)..(cx * 1.04)) {
+        val rawDeg = Math.toDegrees(atan2((offset.y - cy).toDouble(), (offset.x - cx).toDouble()))
+        val angleDeg = (rawDeg + 90.0 + 360.0) % 360.0
+        var running = 0.0
+        slices.forEachIndexed { idx, slice ->
+            val span = (slice.sharePercent / 100.0) * 360.0
+            if (hitIndex == -1 && angleDeg >= running && angleDeg <= running + span) {
+                hitIndex = idx
+            }
+            running += span
+        }
     }
-    return -1
+    return hitIndex
 }
 
 @OptIn(ExperimentalLayoutApi::class)

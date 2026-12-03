@@ -1,0 +1,4 @@
+- CrumbRatio v1.0.0 pronto para lançamento (10003)
+- Porcentagem de padeiro offline, hidratação real, calculadora DDT, 26+ receitas e timer de dobras
+- Assinaturas CrumbRatio Pro (mensal e anual com teste grátis de 7 dias)
+- Seletor de fotos Android privado para o diário de miolo (sem permissão de armazenamento)

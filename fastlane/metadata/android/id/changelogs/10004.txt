@@ -1,0 +1,1 @@
+Penyempurnaan rilis: ikon aplikasi adaptif, semua 13 bahasa tersedia offline, uji coba gratis Pro 7 hari & penanganan pembelian tertunda, thumbnail foto jurnal, tautan widget ke timer lipatan, serta peningkatan aksesibilitas.

@@ -165,7 +165,6 @@
     <string name="weights_ledger_title">Pesée du boulanger</string>
     <string name="weights_ledger_subtitle">%% Boulanger total : %1$s%% · Complète : %2$d%%</string>
     <string name="ledger_water_direct">Eau (pétrissage direct)</string>
-    <string name="ledger_preferment_hyd">%1$s (%2$s%% hyd.)</string>
     <string name="ledger_preferment_flour">  ↳ Farine du pré-ferment</string>
     <string name="ledger_preferment_water">  ↳ Eau du pré-ferment</string>
     <string name="ledger_fine_sea_salt">Sel marin fin</string>
@@ -427,9 +426,6 @@
     <string name="plan_yearly_title">Annuel</string>
     <string name="plan_yearly_price">$19.99 / an</string>
     <string name="plan_yearly_badge" formatted="false">ÉCONOMISEZ 44%</string>
-    <string name="plan_lifetime_title">À vie</string>
-    <string name="plan_lifetime_price">$39.99 une fois</string>
-    <string name="plan_lifetime_badge">PAIEMENT UNIQUE</string>
     <string name="subscription_cta_switch_free">Pro actif · Revenir au Gratuit</string>
     <string name="subscription_cta_preview_pro">Tester Pro %1$s gratuitement</string>
     <string name="action_restore_purchases">Restaurer les achats</string>
@@ -468,4 +464,15 @@
     <string name="subscription_renewal_disclosure">Renouvellement automatique au tarif choisi sauf annulation au moins 24 heures avant la fin de la période en cours. Gérez ou annulez à tout moment dans Abonnements Google Play.</string>
     <string name="action_pick_crumb_photo">Choisir une photo de mie</string>
     <string name="subscription_cta_start_trial">Essai gratuit de 7 jours · %1$s</string>
+    <string name="cd_remove_flour">Retirer %1$s</string>
+    <string name="action_clear_filters">Effacer les filtres</string>
+    <string name="stage_status_done">Terminé</string>
+    <string name="stage_status_active">En cours</string>
+    <string name="stage_status_pending">À venir</string>
+    <string name="cd_crumb_rating">Note de mie %1$d sur 5</string>
+    <string name="cd_crumb_photo_preview">Photo de mie pour %1$s</string>
+    <string name="journal_photo_attached">Photo de pain jointe</string>
+    <string name="plan_free_trial_badge">ESSAI GRATUIT 7 JOURS</string>
+    <string name="subscription_pending_notice">Votre achat Google Play est en attente de confirmation. Pro sera activé automatiquement dès validation.</string>
+    <string name="subscription_trial_renewal_disclosure">Commence par un essai gratuit de 7 jours, puis se renouvelle automatiquement à %1$s sauf annulation au moins 24 h avant la fin de l\'essai. Gérez ou annulez à tout moment dans Google Play.</string>
 </resources>

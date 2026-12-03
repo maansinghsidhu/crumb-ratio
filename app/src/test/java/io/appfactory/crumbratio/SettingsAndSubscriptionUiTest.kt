@@ -16,6 +16,9 @@ import io.appfactory.crumbratio.platform.AccountState
 import io.appfactory.crumbratio.platform.AppTier
 import io.appfactory.crumbratio.platform.AuthCapabilities
 import io.appfactory.crumbratio.platform.AuthProvider
+import io.appfactory.crumbratio.platform.BillingCatalogState
+import io.appfactory.crumbratio.platform.BillingPlan
+import io.appfactory.crumbratio.platform.BillingProductOffer
 import io.appfactory.crumbratio.ui.AppRoot
 import io.appfactory.crumbratio.ui.CrumbAction
 import io.appfactory.crumbratio.ui.CrumbRatioUiState
@@ -298,5 +301,65 @@ class SettingsAndSubscriptionUiTest {
         composeRule.onNodeWithText("CrumbRatio").assertIsDisplayed()
         composeRule.onNodeWithTag("hydration_composition_wheel").assertIsDisplayed()
         composeRule.onNodeWithTag("nav_settings").assertIsDisplayed()
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h891dp", fontScale = 1.5f)
+    fun subscriptionScreenShowsSevenDayFreeTrialBadgeAndTrialDisclosure() {
+        composeRule.setContent {
+            CrumbRatioTheme(darkTheme = true) {
+                SubscriptionScreen(
+                    state =
+                    CrumbRatioUiState(
+                        tier = AppTier.FREE,
+                        isBillingLive = true,
+                        billingCatalog =
+                        BillingCatalogState(
+                            isConnected = true,
+                            offers =
+                            mapOf(
+                                BillingPlan.YEARLY to
+                                    BillingProductOffer(
+                                        plan = BillingPlan.YEARLY,
+                                        formattedPrice = "$19.99 / yr",
+                                        hasFreeTrial = true,
+                                    ),
+                            ),
+                            hasPendingPurchase = true,
+                        ),
+                    ),
+                    onAction = {},
+                    onBack = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("7-DAY FREE TRIAL").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("subscription_primary_cta").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Start 7-Day Free Trial · \$19.99 / yr").assertIsDisplayed()
+        composeRule
+            .onNodeWithText(
+                "Starts with a 7-day free trial, then auto-renews at \$19.99 / yr unless canceled " +
+                    "at least 24 hours before the trial ends. Manage or cancel anytime in Google Play Subscriptions.",
+            ).performScrollTo()
+            .assertIsDisplayed()
+        composeRule
+            .onNodeWithText(
+                "Your Google Play purchase is pending confirmation. Pro features unlock automatically once finalized.",
+            ).performScrollTo()
+            .assertIsDisplayed()
+    }
+
+    @Test
+    @Config(qualifiers = "ar-rSA-w411dp-h891dp")
+    fun appRootAndSubscriptionRenderCleanlyInArabicRtl() {
+        composeRule.setContent {
+            CrumbRatioTheme(darkTheme = false) {
+                AppRoot(state = CrumbRatioUiState(showSubscriptionScreen = true))
+            }
+        }
+
+        composeRule.onNodeWithTag("subscription_screen").assertIsDisplayed()
+        composeRule.onNodeWithTag("plan_card_yearly").performScrollTo().assertIsDisplayed()
     }
 }

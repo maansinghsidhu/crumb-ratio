@@ -166,14 +166,20 @@ object RecipeCardExporter {
     private fun drawHeader(ctx: CardDrawContext, formula: BreadFormula, breakdown: ScaledFormulaBreakdown): Float {
         val s = ctx.vp.scale
         val headerHeight = 96f * s
+        val maxTitleWidth = ctx.vp.width - (ctx.margin * 2f)
         ctx.canvas.drawRect(0f, 0f, ctx.vp.width, headerHeight, ctx.paints.headerBg)
         ctx.canvas.drawRect(0f, headerHeight, ctx.vp.width, headerHeight + 4f * s, ctx.paints.amber)
         ctx.canvas.drawText("CRUMBRATIO · KITCHEN BENCH CARD", ctx.margin, 28f * s, ctx.paints.sub)
-        ctx.canvas.drawText(formula.name, ctx.margin, 58f * s, ctx.paints.title)
+        ctx.canvas.drawText(
+            ellipsizeText(formula.name, ctx.paints.title, maxTitleWidth),
+            ctx.margin,
+            58f * s,
+            ctx.paints.title,
+        )
         val metrics =
             "HYDRATION ${breakdown.trueHydrationPercent}% · TOTAL ${breakdown.totalDoughWeightG.toInt()}g · " +
                 "${breakdown.loafCount}x ${breakdown.weightPerLoafG.toInt()}g · BAKE ${formula.bakeTempC}°C"
-        ctx.canvas.drawText(metrics, ctx.margin, 80f * s, ctx.paints.sub)
+        ctx.canvas.drawText(ellipsizeText(metrics, ctx.paints.sub, maxTitleWidth), ctx.margin, 80f * s, ctx.paints.sub)
         return headerHeight
     }
 
@@ -182,16 +188,26 @@ object RecipeCardExporter {
         var y = startY
         ctx.canvas.drawText("Baker's Formula Weights", ctx.margin, y, ctx.paints.section)
         y += 16f * s
-        breakdown.rows.take(14).forEach { row ->
+        val rowPitch = if (breakdown.rows.size > 12) 19f * s else 21f * s
+        breakdown.rows.take(15).forEach { row ->
+            val metricText = "${row.grams} g  (${row.bakerPercent}%)"
+            val maxLabelWidth =
+                (ctx.vp.width - ctx.margin * 2f - ctx.paints.mono.measureText(metricText) - 12f * s)
+                    .coerceAtLeast(80f * s)
             ctx.canvas.drawLine(ctx.margin, y - 10f * s, ctx.vp.width - ctx.margin, y - 10f * s, ctx.paints.divider)
-            ctx.canvas.drawText(row.label, ctx.margin, y + 4f * s, ctx.paints.body)
             ctx.canvas.drawText(
-                "${row.grams} g  (${row.bakerPercent}%)",
+                ellipsizeText(row.label, ctx.paints.body, maxLabelWidth),
+                ctx.margin,
+                y + 4f * s,
+                ctx.paints.body,
+            )
+            ctx.canvas.drawText(
+                metricText,
                 ctx.vp.width - ctx.margin,
                 y + 4f * s,
                 ctx.paints.mono,
             )
-            y += 22f * s
+            y += rowPitch
         }
         return y
     }
@@ -200,19 +216,38 @@ object RecipeCardExporter {
         val s = ctx.vp.scale
         var y = startY
         ctx.canvas.drawText("Reverse Bake Timeline", ctx.margin, y, ctx.paints.section)
-        y += 18f * s
-        schedule.steps.take(9).forEach { step ->
-            if (y < ctx.vp.height - 42f * s) {
-                ctx.canvas.drawText(step.title, ctx.margin, y, ctx.paints.body)
+        y += 16f * s
+        val pitch = 17.5f * s
+        schedule.steps.forEach { step ->
+            if (y < ctx.vp.height - 28f * s) {
+                val timeText = FermentationScheduleEngine.formatStepTime(step)
+                val maxTitleWidth =
+                    (ctx.vp.width - ctx.margin * 2f - ctx.paints.mono.measureText(timeText) - 12f * s)
+                        .coerceAtLeast(80f * s)
                 ctx.canvas.drawText(
-                    FermentationScheduleEngine.formatStepTime(step),
+                    ellipsizeText(step.title, ctx.paints.body, maxTitleWidth),
+                    ctx.margin,
+                    y,
+                    ctx.paints.body,
+                )
+                ctx.canvas.drawText(
+                    timeText,
                     ctx.vp.width - ctx.margin,
                     y,
                     ctx.paints.mono,
                 )
-                y += 20f * s
+                y += pitch
             }
         }
+    }
+
+    private fun ellipsizeText(text: String, paint: Paint, maxWidth: Float): String {
+        if (paint.measureText(text) <= maxWidth) return text
+        var end = text.length
+        while (end > 1 && paint.measureText(text.substring(0, end) + "…") > maxWidth) {
+            end--
+        }
+        return text.substring(0, end) + "…"
     }
 
     suspend fun clearExportCache(context: Context): Long = withContext(Dispatchers.IO) {

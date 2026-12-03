@@ -165,7 +165,6 @@
     <string name="weights_ledger_title">جدول أوزان الخباز</string>
     <string name="weights_ledger_subtitle">إجمالي نسبة الخباز: %1$s%% · حبوب كاملة: %2$d%%</string>
     <string name="ledger_water_direct">الماء (العجن المباشر)</string>
-    <string name="ledger_preferment_hyd">%1$s (%2$s%% ترطيب)</string>
     <string name="ledger_preferment_flour">  ↳ دقيق الخميرة المسبقة</string>
     <string name="ledger_preferment_water">  ↳ ماء الخميرة المسبقة</string>
     <string name="ledger_fine_sea_salt">ملح بحري ناعم</string>
@@ -427,9 +426,6 @@
     <string name="plan_yearly_title">سنوي</string>
     <string name="plan_yearly_price">$19.99 / سنة</string>
     <string name="plan_yearly_badge" formatted="false">وفّر 44%</string>
-    <string name="plan_lifetime_title">مدى الحياة</string>
-    <string name="plan_lifetime_price">$39.99 مرة</string>
-    <string name="plan_lifetime_badge">دفعة واحدة</string>
     <string name="subscription_cta_switch_free">Pro نشط · العودة للمجاني</string>
     <string name="subscription_cta_preview_pro">تجربة Pro (%1$s) مجانًا</string>
     <string name="action_restore_purchases">استعادة المشتريات</string>
@@ -468,4 +464,15 @@
     <string name="subscription_renewal_disclosure">يتجدد تلقائياً بسعر الخطة المختارة ما لم يتم الإلغاء قبل 24 ساعة على الأقل من نهاية الفترة الحالية. يمكنك الإدارة أو الإلغاء في أي وقت عبر اشتراكات Google Play.</string>
     <string name="action_pick_crumb_photo">اختر صورة للخبز</string>
     <string name="subscription_cta_start_trial">ابدأ تجربة مجانية 7 أيام · %1$s</string>
+    <string name="cd_remove_flour">إزالة %1$s</string>
+    <string name="action_clear_filters">مسح التصفية</string>
+    <string name="stage_status_done">مكتمل</string>
+    <string name="stage_status_active">قيد التنفيذ</string>
+    <string name="stage_status_pending">قادم</string>
+    <string name="cd_crumb_rating">تقييم اللُّب %1$d من 5</string>
+    <string name="cd_crumb_photo_preview">صورة اللُّب لـ %1$s</string>
+    <string name="journal_photo_attached">تم إرفاق صورة الخبز</string>
+    <string name="plan_free_trial_badge">تجربة مجانية 7 أيام</string>
+    <string name="subscription_pending_notice">عملية الشراء عبر Google Play بانتظار التأكيد. ستُفتح ميزات Pro تلقائيًا فور الاكتمال.</string>
+    <string name="subscription_trial_renewal_disclosure">يبدأ بتجربة مجانية لمدة 7 أيام، ثم يتجدد تلقائيًا بسعر %1$s ما لم يتم الإلغاء قبل 24 ساعة من انتهاء التجربة. يمكنك الإدارة أو الإلغاء في أي وقت عبر اشتراكات Google Play.</string>
 </resources>

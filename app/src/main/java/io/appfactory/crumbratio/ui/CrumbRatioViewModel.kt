@@ -1,34 +1,52 @@
 package io.appfactory.crumbratio.ui
 
 import android.content.Context
+import android.os.Bundle
 import androidx.glance.appwidget.updateAll
+import androidx.lifecycle.AbstractSavedStateViewModelFactory
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import androidx.savedstate.SavedStateRegistryOwner
 import io.appfactory.crumbratio.AppContainer
 import io.appfactory.crumbratio.R
 import io.appfactory.crumbratio.domain.backup.RecipePackCodec
 import io.appfactory.crumbratio.domain.model.CrumbDiagnosticRequest
+import io.appfactory.crumbratio.domain.model.PanPreset
+import io.appfactory.crumbratio.domain.model.ScalingMode
 import io.appfactory.crumbratio.domain.model.StarterFeedLog
 import io.appfactory.crumbratio.platform.ActiveBakeGlanceWidget
 import io.appfactory.crumbratio.platform.BakeTimerNotificationManager
 import io.appfactory.crumbratio.platform.RecipeCardExporter
 import io.appfactory.crumbratio.platform.localizedString
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.UUID
 
-class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
+class CrumbRatioViewModel(
+    private val container: AppContainer,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+) : ViewModel() {
     private val _uiState =
         MutableStateFlow(
-            CrumbRatioUiState(
-                isBillingLive = container.entitlementRepository.isBillingLive,
-                authCapabilities = container.accountAuthRepository.capabilities,
-                isFirebaseConfigured = container.accountAuthRepository.isFirebaseConfigured,
-                aiBackendLabel = container.aiAdvisorRepository.backendLabel,
+            CrumbActionReducer.recalculate(
+                restoreSavedUiState(
+                    base =
+                    CrumbRatioUiState(
+                        isBillingLive = container.entitlementRepository.isBillingLive,
+                        authCapabilities = container.accountAuthRepository.capabilities,
+                        isFirebaseConfigured = container.accountAuthRepository.isFirebaseConfigured,
+                        aiBackendLabel = container.aiAdvisorRepository.backendLabel,
+                    ),
+                    handle = savedStateHandle,
+                ),
             ),
         )
     val uiState: StateFlow<CrumbRatioUiState> = _uiState.asStateFlow()
@@ -38,7 +56,9 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
     private var hasUserEditedFormula = false
 
     init {
-        viewModelScope.launch { container.repository.ensureBundledFormulasSeeded() }
+        viewModelScope.launch {
+            runCatching { container.repository.ensureBundledFormulasSeeded() }
+        }
         observeFlows()
     }
 
@@ -47,7 +67,9 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
             container.entitlementRepository.tier.collect { t -> _uiState.update { it.copy(tier = t) } }
         }
         viewModelScope.launch {
-            container.entitlementRepository.source.collect { s -> _uiState.update { it.copy(entitlementSource = s) } }
+            container.entitlementRepository.source.collect { s ->
+                _uiState.update { it.copy(entitlementSource = s) }
+            }
         }
         viewModelScope.launch {
             container.entitlementRepository.billingCatalog.collect { catalog ->
@@ -55,7 +77,9 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
             }
         }
         viewModelScope.launch {
-            container.accountAuthRepository.accountState.collect { a -> _uiState.update { it.copy(accountState = a) } }
+            container.accountAuthRepository.accountState.collect { a ->
+                _uiState.update { it.copy(accountState = a) }
+            }
         }
         viewModelScope.launch {
             container.cloudSyncRepository.syncState.collect { sync ->
@@ -63,23 +87,32 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
             }
         }
         viewModelScope.launch {
-            container.preferencesRepository.preferences.collect { p -> _uiState.update { it.copy(preferences = p) } }
+            combine(
+                container.preferencesRepository.preferences,
+                container.repository.formulas,
+            ) { prefs, formulas -> prefs to formulas }
+                .catch { }
+                .collect { (prefs, formulas) ->
+                    _uiState.update { state ->
+                        val withPrefs = state.copy(preferences = prefs)
+                        if (formulas.isNotEmpty()) {
+                            applyFormulaListUpdate(withPrefs, formulas)
+                        } else {
+                            withPrefs
+                        }
+                    }
+                }
         }
         viewModelScope.launch {
-            container.repository.formulas.collect { formulas ->
-                if (formulas.isNotEmpty()) {
-                    _uiState.update { state -> applyFormulaListUpdate(state, formulas) }
-                }
+            container.repository.activeBake.catch { }.collect { b -> _uiState.update { it.copy(activeBake = b) } }
+        }
+        viewModelScope.launch {
+            container.journalRepository.journalEntries.catch { }.collect { j ->
+                _uiState.update { it.copy(journalEntries = j) }
             }
         }
         viewModelScope.launch {
-            container.repository.activeBake.collect { b -> _uiState.update { it.copy(activeBake = b) } }
-        }
-        viewModelScope.launch {
-            container.journalRepository.journalEntries.collect { j -> _uiState.update { it.copy(journalEntries = j) } }
-        }
-        viewModelScope.launch {
-            container.journalRepository.starterFeedLogs.collect { l ->
+            container.journalRepository.starterFeedLogs.catch { }.collect { l ->
                 _uiState.update { it.copy(starterFeedLogs = l) }
             }
         }
@@ -91,18 +124,36 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
     ): CrumbRatioUiState = if (!hasRestoredSavedFormula && !hasUserEditedFormula) {
         hasRestoredSavedFormula = true
         val restored = formulas.find { it.id == state.preferences.selectedFormulaId } ?: formulas.first()
+        val hasSavedWeight = savedStateHandle.contains(KEY_TOTAL_WEIGHT)
         CrumbActionReducer.recalculate(
             state.copy(
                 formulas = formulas,
                 activeFormula = restored,
-                targetTotalWeightG = restored.defaultTotalWeightG,
-                loafCount = restored.defaultLoafCount,
-                weightPerLoafG = restored.defaultTotalWeightG / restored.defaultLoafCount.coerceAtLeast(1),
+                targetTotalWeightG = if (hasSavedWeight) state.targetTotalWeightG else restored.defaultTotalWeightG,
+                loafCount =
+                if (savedStateHandle.contains(KEY_LOAF_COUNT)) {
+                    state.loafCount
+                } else {
+                    restored.defaultLoafCount.coerceAtLeast(1)
+                },
+                weightPerLoafG =
+                if (savedStateHandle.contains(KEY_WEIGHT_PER_LOAF)) {
+                    state.weightPerLoafG
+                } else {
+                    restored.defaultTotalWeightG / restored.defaultLoafCount.coerceAtLeast(1)
+                },
                 reverseInput = state.reverseInput.copy(formulaName = restored.name),
             ),
         )
     } else if (hasUserEditedFormula) {
-        state.copy(formulas = formulas)
+        val syncedFav = formulas.find { it.id == state.activeFormula.id }?.isFavorite
+        val nextActive =
+            if (syncedFav != null && syncedFav != state.activeFormula.isFavorite) {
+                state.activeFormula.copy(isFavorite = syncedFav)
+            } else {
+                state.activeFormula
+            }
+        state.copy(formulas = formulas, activeFormula = nextActive)
     } else {
         val active = formulas.find { it.id == state.activeFormula.id } ?: formulas.first()
         CrumbActionReducer.recalculate(state.copy(formulas = formulas, activeFormula = active))
@@ -110,18 +161,37 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
 
     fun handleDeepLinkTab(tabKey: String?) {
         when (tabKey) {
-            "scale" -> _uiState.update { it.copy(activeTab = CrumbTab.SCALE) }
-            "ddt" -> _uiState.update { it.copy(activeTab = CrumbTab.BAKE, activeBakeSubTab = BakeSubTab.DDT) }
-            "timer", "bake" ->
+            "scale" -> {
+                savedStateHandle[KEY_ACTIVE_TAB] = CrumbTab.SCALE.name
+                _uiState.update { it.copy(activeTab = CrumbTab.SCALE) }
+            }
+            "ddt" -> {
+                savedStateHandle[KEY_ACTIVE_TAB] = CrumbTab.BAKE.name
+                savedStateHandle[KEY_BAKE_SUBTAB] = BakeSubTab.DDT.name
+                _uiState.update { it.copy(activeTab = CrumbTab.BAKE, activeBakeSubTab = BakeSubTab.DDT) }
+            }
+            "timer", "bake" -> {
+                savedStateHandle[KEY_ACTIVE_TAB] = CrumbTab.BAKE.name
+                savedStateHandle[KEY_BAKE_SUBTAB] = BakeSubTab.TIMER.name
                 _uiState.update { it.copy(activeTab = CrumbTab.BAKE, activeBakeSubTab = BakeSubTab.TIMER) }
+            }
         }
     }
 
     fun dispatch(action: CrumbAction) {
         when (action) {
-            is CrumbAction.SelectTab -> _uiState.update { it.copy(activeTab = action.tab) }
-            is CrumbAction.SelectBakeSubTab -> _uiState.update { it.copy(activeBakeSubTab = action.subTab) }
-            is CrumbAction.SelectJournalSubTab -> _uiState.update { it.copy(activeJournalSubTab = action.subTab) }
+            is CrumbAction.SelectTab -> {
+                savedStateHandle[KEY_ACTIVE_TAB] = action.tab.name
+                _uiState.update { it.copy(activeTab = action.tab) }
+            }
+            is CrumbAction.SelectBakeSubTab -> {
+                savedStateHandle[KEY_BAKE_SUBTAB] = action.subTab.name
+                _uiState.update { it.copy(activeBakeSubTab = action.subTab) }
+            }
+            is CrumbAction.SelectJournalSubTab -> {
+                savedStateHandle[KEY_JOURNAL_SUBTAB] = action.subTab.name
+                _uiState.update { it.copy(activeJournalSubTab = action.subTab) }
+            }
             is CrumbAction.ClearStatusMessage -> _uiState.update { it.copy(statusMessage = null) }
             is CrumbAction.OpenAuthScreen ->
                 _uiState.update {
@@ -147,7 +217,11 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
             is CrumbAction.RemoveFlourFromBlend,
             -> {
                 hasUserEditedFormula = true
-                _uiState.update { CrumbActionReducer.reduceScaling(it, action) }
+                _uiState.update { current ->
+                    val next = CrumbActionReducer.reduceScaling(current, action)
+                    persistScalingState(savedStateHandle, next)
+                    next
+                }
             }
             is CrumbAction.UpdateDdt,
             is CrumbAction.ApplyMixerPreset,
@@ -183,14 +257,18 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
                 state.copy(
                     activeFormula = found,
                     targetTotalWeightG = found.defaultTotalWeightG,
-                    loafCount = found.defaultLoafCount,
+                    loafCount = found.defaultLoafCount.coerceAtLeast(1),
                     weightPerLoafG = found.defaultTotalWeightG / found.defaultLoafCount.coerceAtLeast(1),
                     reverseInput = state.reverseInput.copy(formulaName = found.name),
                     activeTab = if (action.switchToScale) CrumbTab.SCALE else state.activeTab,
                 )
+            savedStateHandle[KEY_ACTIVE_TAB] = next.activeTab.name
+            persistScalingState(savedStateHandle, next)
             CrumbActionReducer.recalculate(next)
         }
-        viewModelScope.launch { container.preferencesRepository.setSelectedFormulaId(found.id) }
+        viewModelScope.launch {
+            runCatching { container.preferencesRepository.setSelectedFormulaId(found.id) }
+        }
     }
 
     private fun handleBakeSessionAction(action: CrumbAction) {
@@ -285,32 +363,47 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
                     container.repository.toggleFavorite(action.formulaId, action.favorite)
                 is CrumbAction.DeleteCustomFormula ->
                     container.repository.deleteCustomFormula(action.formulaId)
-                is CrumbAction.ImportRecipePackJson ->
-                    RecipePackCodec
-                        .decodePack(action.rawJson)
-                        .onSuccess { pack ->
-                            val count = container.repository.importFormulas(pack.formulas)
-                            _uiState.update {
-                                it.copy(
-                                    statusMessage =
-                                    container.appContext.localizedString(R.string.status_imported_formulas, count),
-                                )
-                            }
-                        }.onFailure { err ->
-                            _uiState.update {
-                                it.copy(
-                                    statusMessage =
-                                    container.appContext.localizedString(
-                                        R.string.status_import_failed,
-                                        err.message.orEmpty(),
-                                    ),
-                                )
-                            }
+                is CrumbAction.ImportRecipePackJson -> {
+                    val trimmed = action.rawJson.trim()
+                    if (trimmed.length > MAX_IMPORT_CHARS) {
+                        _uiState.update {
+                            it.copy(
+                                statusMessage =
+                                container.appContext.localizedString(
+                                    R.string.status_import_failed,
+                                    "JSON pack exceeds 512 KB limit.",
+                                ),
+                            )
                         }
+                    } else {
+                        withContext(Dispatchers.Default) { RecipePackCodec.decodePack(trimmed) }
+                            .onSuccess { pack ->
+                                val count = container.repository.importFormulas(pack.formulas)
+                                _uiState.update {
+                                    it.copy(
+                                        statusMessage =
+                                        container.appContext.localizedString(R.string.status_imported_formulas, count),
+                                    )
+                                }
+                            }.onFailure { err ->
+                                _uiState.update {
+                                    it.copy(
+                                        statusMessage =
+                                        container.appContext.localizedString(
+                                            R.string.status_import_failed,
+                                            err.message.orEmpty(),
+                                        ),
+                                    )
+                                }
+                            }
+                    }
+                }
                 is CrumbAction.AddJournalEntry -> {
-                    container.journalRepository.addJournalEntry(
-                        CrumbActionReducer.buildJournalEntry(_uiState.value, action),
-                    )
+                    val entry =
+                        withContext(Dispatchers.Default) {
+                            CrumbActionReducer.buildJournalEntry(_uiState.value, action)
+                        }
+                    container.journalRepository.addJournalEntry(entry)
                     _uiState.update {
                         it.copy(statusMessage = container.appContext.localizedString(R.string.status_added_journal))
                     }
@@ -402,11 +495,61 @@ class CrumbRatioViewModel(private val container: AppContainer) : ViewModel() {
         }
     }
 
-    class Factory(private val container: AppContainer) : ViewModelProvider.Factory {
+    class Factory(private val container: AppContainer, owner: SavedStateRegistryOwner, defaultArgs: Bundle? = null) :
+        AbstractSavedStateViewModelFactory(owner, defaultArgs) {
         @Suppress("UNCHECKED_CAST")
-        override fun <T : ViewModel> create(modelClass: Class<T>): T = CrumbRatioViewModel(container) as T
+        override fun <T : ViewModel> create(key: String, modelClass: Class<T>, handle: SavedStateHandle): T =
+            CrumbRatioViewModel(container = container, savedStateHandle = handle) as T
+    }
+
+    companion object {
+        private const val KEY_ACTIVE_TAB = "active_tab"
+        private const val KEY_BAKE_SUBTAB = "bake_subtab"
+        private const val KEY_JOURNAL_SUBTAB = "journal_subtab"
+        private const val KEY_SCALING_MODE = "scaling_mode"
+        private const val KEY_TOTAL_WEIGHT = "target_total_weight_g"
+        private const val KEY_LOAF_COUNT = "loaf_count"
+        private const val KEY_WEIGHT_PER_LOAF = "weight_per_loaf_g"
+        private const val KEY_PAN_PRESET = "selected_pan_preset"
+        private const val MAX_IMPORT_CHARS = 524_288
     }
 }
+
+private fun restoreSavedUiState(base: CrumbRatioUiState, handle: SavedStateHandle): CrumbRatioUiState {
+    val tab = handle.get<String>(KEY_ACTIVE_TAB)?.let { runCatching { CrumbTab.valueOf(it) }.getOrNull() }
+    val bakeSub = handle.get<String>(KEY_BAKE_SUBTAB)?.let { runCatching { BakeSubTab.valueOf(it) }.getOrNull() }
+    val journalSub =
+        handle.get<String>(KEY_JOURNAL_SUBTAB)?.let { runCatching { JournalSubTab.valueOf(it) }.getOrNull() }
+    val mode = handle.get<String>(KEY_SCALING_MODE)?.let { runCatching { ScalingMode.valueOf(it) }.getOrNull() }
+    val pan = handle.get<String>(KEY_PAN_PRESET)?.let { runCatching { PanPreset.valueOf(it) }.getOrNull() }
+    return base.copy(
+        activeTab = tab ?: base.activeTab,
+        activeBakeSubTab = bakeSub ?: base.activeBakeSubTab,
+        activeJournalSubTab = journalSub ?: base.activeJournalSubTab,
+        scalingMode = mode ?: base.scalingMode,
+        targetTotalWeightG = handle.get<Double>(KEY_TOTAL_WEIGHT) ?: base.targetTotalWeightG,
+        loafCount = handle.get<Int>(KEY_LOAF_COUNT) ?: base.loafCount,
+        weightPerLoafG = handle.get<Double>(KEY_WEIGHT_PER_LOAF) ?: base.weightPerLoafG,
+        selectedPanPreset = pan ?: base.selectedPanPreset,
+    )
+}
+
+private fun persistScalingState(handle: SavedStateHandle, state: CrumbRatioUiState) {
+    handle[KEY_SCALING_MODE] = state.scalingMode.name
+    handle[KEY_TOTAL_WEIGHT] = state.targetTotalWeightG
+    handle[KEY_LOAF_COUNT] = state.loafCount
+    handle[KEY_WEIGHT_PER_LOAF] = state.weightPerLoafG
+    handle[KEY_PAN_PRESET] = state.selectedPanPreset.name
+}
+
+private const val KEY_ACTIVE_TAB = "active_tab"
+private const val KEY_BAKE_SUBTAB = "bake_subtab"
+private const val KEY_JOURNAL_SUBTAB = "journal_subtab"
+private const val KEY_SCALING_MODE = "scaling_mode"
+private const val KEY_TOTAL_WEIGHT = "target_total_weight_g"
+private const val KEY_LOAF_COUNT = "loaf_count"
+private const val KEY_WEIGHT_PER_LOAF = "weight_per_loaf_g"
+private const val KEY_PAN_PRESET = "selected_pan_preset"
 
 private suspend fun applySettingsAction(container: AppContainer, action: CrumbAction, onStatus: (String) -> Unit) {
     if (applyBillingAction(container, action, onStatus)) return

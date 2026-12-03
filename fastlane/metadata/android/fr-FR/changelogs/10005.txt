@@ -1,0 +1,1 @@
+SDK cible Android 16 (API 36), bibliothèque Google Play Billing 8.0, symboles de débogage natifs, icône adaptative, 13 langues hors ligne et essai gratuit Pro de 7 jours.

@@ -1,0 +1,1 @@
+Android 16 (API 36) 타겟 SDK, Google Play Billing Library 8.0, 네이티브 디버그 심볼, 어댑티브 앱 아이콘, 13개 언어 오프라인 번들 및 Pro 7일 무료 체험 지원.

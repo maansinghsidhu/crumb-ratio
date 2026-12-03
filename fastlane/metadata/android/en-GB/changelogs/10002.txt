@@ -1,0 +1,4 @@
+- Initial Google Play release of CrumbRatio v1.0.0
+- Offline baker's percentage engine, true hydration math, DDT water temp calculator, 26+ bundled formulas, and fold timer widget
+- Optional CrumbRatio Pro subscriptions (Monthly & Yearly) for reverse-time bake planning, starter tracker, crumb journal, printable PDF/PNG cards, and AI crumb troubleshooter
+- Optional encrypted-in-transit Cloud Sync with Google or Email sign-in

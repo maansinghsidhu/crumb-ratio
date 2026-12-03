@@ -1,0 +1,1 @@
+Android 16 (API 36) ターゲットSDK、Google Play Billing Library 8.0、ネイティブデバッグシンボル、アダプティブアイコン、13言語オフライン同梱、Pro 7日間無料トライアルに対応。

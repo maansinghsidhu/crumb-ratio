@@ -1,0 +1,1 @@
+Target SDK Android 16 (API 36), libreria Google Play Billing 8.0, simboli di debug nativi, icona adattiva, tutte le 13 lingue offline e prova gratuita Pro di 7 giorni.

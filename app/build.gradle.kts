@@ -13,13 +13,13 @@ plugins {
 
 android {
     namespace = "io.appfactory.crumbratio"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "io.appfactory.crumbratio"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 10004
+        targetSdk = 36
+        versionCode = 10005
         versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -84,6 +84,9 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            ndk {
+                debugSymbolLevel = "FULL"
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",

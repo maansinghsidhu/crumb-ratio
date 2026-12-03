@@ -1,0 +1,20 @@
+CrumbRatio is an offline-first sourdough baker's percentage & true hydration engine, fermentation fold scheduler, and DDT water temperature planner built for artisan bread makers.
+
+Whether you bake country boules, ciabatta, Neapolitan pizza dough, focaccia, or whole rye bread, CrumbRatio gives you precise culinary math with zero ads and no mandatory sign-up wall.
+
+FREE CORE FEATURES:
+- Baker's Percentage Engine: Calculate multi-flour blends (bread flour, whole wheat, rye, spelt, emmer), active sourdough starter/levain hydration, salt, water, and inclusions.
+- Interactive Flour-Blend Wheel: Visual breakdown and dynamic ratio adjustments across your favorite grain profiles.
+- Desired Dough Temperature (DDT) Calculator: Precise water temperature formulas factoring in ambient kitchen temp, flour temp, starter temp, and mixer friction factor for consistent bulk fermentation.
+- 26+ Bundled Recipes: Tested artisan formulas ready to scale instantly offline.
+- Fold Timer & Home Screen Widget: Bulk-fermentation and stretch-and-fold countdown timer with local notifications and Glance widgets.
+
+OPTIONAL CRUMBRATIO PRO (MONTHLY OR YEARLY SUBSCRIPTION):
+- Reverse-Time Bake Planner: Work backward from your target oven-out time ("I want bread out of the oven at 8:00 AM").
+- Starter Feeding Ratio & Kinetics Tracker: Log feedings and estimate peak readiness by ambient temperature.
+- Crumb Journal & Formula Compare: Track ambient temp, humidity, crust/crumb notes, and photo tags across bakes.
+- Printable PDF / PNG Recipe Cards: Export clean kitchen bench cards.
+- AI Crumb Troubleshooter: Diagnose fermentation timing, hydration adjustments, and crumb structure.
+
+PRIVACY & OPTIONAL CLOUD SYNC:
+All core baking tools work 100% offline with zero ads and zero trackers. Account sign-in (Google or Email) is strictly optional for cloud backup, and you can permanently delete your cloud account and synced data anytime in Settings.

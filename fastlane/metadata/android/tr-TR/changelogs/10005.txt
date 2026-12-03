@@ -1,0 +1,1 @@
+Android 16 (API 36) hedef SDK, Google Play Billing Library 8.0, yerel hata ayıklama sembolleri, uyarlanabilir simge, 13 dil çevrimdışı destek ve 7 günlük Pro ücretsiz deneme.

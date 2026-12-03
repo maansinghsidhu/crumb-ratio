@@ -1,0 +1,1 @@
+Android 16 (API 36) Target-SDK, Google Play Billing Library 8.0, native Debug-Symbole, adaptives App-Symbol, alle 13 Sprachen offline gebündelt und 7-tägige Pro-Testphase.

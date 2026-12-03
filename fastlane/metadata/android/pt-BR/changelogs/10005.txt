@@ -1,0 +1,1 @@
+Target SDK Android 16 (API 36), Google Play Billing Library 8.0, símbolos de depuração nativos, ícone adaptativo, todos os 13 idiomas offline e teste grátis Pro de 7 dias.

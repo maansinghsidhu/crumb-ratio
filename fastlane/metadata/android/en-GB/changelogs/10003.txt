@@ -1,0 +1,5 @@
+- CrumbRatio v1.0.0 launch-ready build (10003)
+- Offline baker's percentage engine, true hydration math, DDT calculator, 26+ bundled formulas & fold timer widget
+- CrumbRatio Pro subscriptions (Monthly & Yearly with 7-day free trial and regional PPP pricing)
+- Privacy-preserving Android Photo Picker for Crumb Journal entries (zero storage permissions required)
+- Hardened Auto Backup rules excluding local billing cache and optional encrypted Cloud Sync

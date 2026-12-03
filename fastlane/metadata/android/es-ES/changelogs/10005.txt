@@ -1,0 +1,1 @@
+SDK objetivo Android 16 (API 36), biblioteca de facturación de Google Play 8.0, símbolos de depuración nativos, icono adaptable, 13 idiomas sin conexión y prueba Pro de 7 días.

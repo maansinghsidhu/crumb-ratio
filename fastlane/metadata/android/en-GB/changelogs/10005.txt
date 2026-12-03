@@ -1,0 +1,1 @@
+Android 16 (API 36) target SDK, Google Play Billing Library 8.0, native debug symbols, adaptive Hearth Bakery icon, all 13 languages bundled offline, and 7-day Pro free trial.

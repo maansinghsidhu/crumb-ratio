@@ -58,6 +58,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.crumbratio.BuildConfig
 import io.appfactory.crumbratio.R
 import io.appfactory.crumbratio.platform.AppTier
 import io.appfactory.crumbratio.platform.BillingPlan
@@ -456,13 +457,15 @@ private fun SubscriptionActionsSection(
     onOpenLegal: (LegalDocumentType) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        SubscriptionPrimaryButton(
-            state = state,
-            selectedPlan = selectedPlan,
-            onAction = onAction,
-            onSubscribe = onSubscribe,
-            onManagePlaySubscription = onManagePlaySubscription,
-        )
+        if (state.isBillingLive || BuildConfig.DEBUG) {
+            SubscriptionPrimaryButton(
+                state = state,
+                selectedPlan = selectedPlan,
+                onAction = onAction,
+                onSubscribe = onSubscribe,
+                onManagePlaySubscription = onManagePlaySubscription,
+            )
+        }
 
         if (state.billingCatalog.hasPendingPurchase && !state.isPro) {
             Text(

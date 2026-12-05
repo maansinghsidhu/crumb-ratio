@@ -35,6 +35,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.appfactory.crumbratio.BuildConfig
 import io.appfactory.crumbratio.R
 import io.appfactory.crumbratio.ui.theme.MonoMetricStyle
 
@@ -248,21 +249,25 @@ fun ProPreviewGateCard(
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Spacer(modifier = Modifier.height(14.dp))
-        Button(
-            onClick = onUnlockProPreview,
-            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
-            modifier =
-            Modifier
-                .fillMaxWidth()
-                .sizeIn(minHeight = 48.dp)
-                .testTag("unlock_pro_preview_button"),
-        ) {
-            Text(
-                text = stringResource(if (isBillingLive) R.string.cta_upgrade_pro else R.string.cta_try_pro_preview),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+        if (isBillingLive || BuildConfig.DEBUG) {
+            Spacer(modifier = Modifier.height(14.dp))
+            Button(
+                onClick = onUnlockProPreview,
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
+                modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .sizeIn(minHeight = 48.dp)
+                    .testTag("unlock_pro_preview_button"),
+            ) {
+                Text(
+                    text = stringResource(
+                        if (isBillingLive) R.string.cta_upgrade_pro else R.string.cta_try_pro_preview,
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
     }
 }

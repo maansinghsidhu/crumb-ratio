@@ -541,33 +541,28 @@ private fun WeightsLedgerCard(state: CrumbRatioUiState) {
 }
 
 @Composable
-private fun localizedLedgerRowLabel(rawLabel: String): String {
-    val exactMatch =
-        when (rawLabel) {
-            "Water (Direct Mix)" -> stringResource(R.string.ledger_water_direct)
-            "  ↳ Preferment Flour" -> stringResource(R.string.ledger_preferment_flour)
-            "  ↳ Preferment Water" -> stringResource(R.string.ledger_preferment_water)
-            "Fine Sea Salt" -> stringResource(R.string.ledger_fine_sea_salt)
-            "Instant Yeast" -> stringResource(R.string.ledger_instant_yeast)
-            "Olive Oil / Butter" -> stringResource(R.string.ledger_olive_oil_butter)
-            "Honey / Sugar" -> stringResource(R.string.ledger_honey_sugar)
-            else -> null
+private fun localizedLedgerRowLabel(rawLabel: String): String = when (rawLabel) {
+    "Water (Direct Mix)" -> stringResource(R.string.ledger_water_direct)
+    "  ↳ Preferment Flour" -> stringResource(R.string.ledger_preferment_flour)
+    "  ↳ Preferment Water" -> stringResource(R.string.ledger_preferment_water)
+    "Fine Sea Salt" -> stringResource(R.string.ledger_fine_sea_salt)
+    "Instant Yeast" -> stringResource(R.string.ledger_instant_yeast)
+    "Olive Oil / Butter" -> stringResource(R.string.ledger_olive_oil_butter)
+    "Honey / Sugar" -> stringResource(R.string.ledger_honey_sugar)
+    else -> {
+        val flourMatch = FlourType.entries.firstOrNull { it.displayName == rawLabel }
+        val prefMatch = PrefermentType.entries.firstOrNull { rawLabel.startsWith("${it.displayName} (") }
+        when {
+            flourMatch != null -> stringResource(flourMatch.displayNameRes)
+            prefMatch != null ->
+                stringResource(
+                    R.string.ledger_preferment_summary_format,
+                    stringResource(prefMatch.displayNameRes),
+                    rawLabel.substringAfter("(").substringBefore("%").trim(),
+                )
+            else -> rawLabel
         }
-    if (exactMatch != null) return exactMatch
-
-    val flourTypeMatch = FlourType.entries.firstOrNull { it.displayName == rawLabel }
-    if (flourTypeMatch != null) return stringResource(flourTypeMatch.displayNameRes)
-
-    val prefTypeMatch = PrefermentType.entries.firstOrNull { rawLabel.startsWith("${it.displayName} (") }
-    if (prefTypeMatch != null) {
-        val hydPart = rawLabel.substringAfter("(").substringBefore("%").trim()
-        return stringResource(
-            R.string.ledger_preferment_summary_format,
-            stringResource(prefTypeMatch.displayNameRes),
-            hydPart,
-        )
     }
-    return rawLabel
 }
 
 @OptIn(ExperimentalLayoutApi::class, ExperimentalComposeUiApi::class)

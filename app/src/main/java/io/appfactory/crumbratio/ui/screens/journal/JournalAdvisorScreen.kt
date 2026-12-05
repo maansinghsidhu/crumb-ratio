@@ -379,7 +379,6 @@ private fun CompareMetricRow(metric: String, valA: String, valB: String) {
     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AiCrumbLabSection(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit) {
     LazyColumn(
@@ -388,77 +387,83 @@ private fun AiCrumbLabSection(state: CrumbRatioUiState, onAction: (CrumbAction) 
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         item(key = "ai_inputs") {
-            HearthCard {
-                EditorialSectionHeader(
-                    title = stringResource(R.string.ai_lab_title),
-                    subtitle = stringResource(R.string.ai_lab_subtitle, state.aiBackendLabel),
-                )
-                Spacer(modifier = Modifier.height(10.dp))
-                Text(
-                    text = stringResource(R.string.ai_symptom_label),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Spacer(modifier = Modifier.height(6.dp))
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    CrumbSymptom.entries.forEach { symptom ->
-                        FilterChip(
-                            selected = state.selectedSymptom == symptom,
-                            onClick = { onAction(CrumbAction.SelectSymptom(symptom)) },
-                            label = {
-                                Text(
-                                    stringResource(symptom.labelRes),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            },
-                            modifier = Modifier.testTag("symptom_chip_${symptom.name.lowercase()}"),
-                        )
-                    }
-                }
-                Spacer(modifier = Modifier.height(10.dp))
-                MetricStepperRow(
-                    label = stringResource(R.string.ai_actual_bulk_label),
-                    valueText = stringResource(R.string.ai_actual_bulk_value, state.diagnosticBulkHours.toString()),
-                    onDecrement = { onAction(CrumbAction.AdjustDiagnosticBulkHours(-0.5)) },
-                    onIncrement = { onAction(CrumbAction.AdjustDiagnosticBulkHours(0.5)) },
-                    decrementTag = "ai_bulk_dec",
-                    incrementTag = "ai_bulk_inc",
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                OutlinedTextField(
-                    value = state.diagnosticNotes,
-                    onValueChange = { onAction(CrumbAction.SetDiagnosticNotes(it)) },
-                    label = { Text(stringResource(R.string.ai_notes_label)) },
-                    maxLines = 2,
-                    modifier = Modifier.fillMaxWidth().testTag("ai_notes_input"),
-                )
-                Spacer(modifier = Modifier.height(12.dp))
-                Button(
-                    onClick = { onAction(CrumbAction.RunCrumbDiagnosis) },
-                    enabled = !state.isDiagnosing,
-                    modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp).testTag("run_ai_diagnosis_btn"),
-                ) {
-                    if (state.isDiagnosing) {
-                        CircularProgressIndicator(strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimary)
-                    } else {
-                        Icon(Icons.Rounded.AutoAwesome, contentDescription = null)
-                        Text(
-                            " " + stringResource(R.string.action_diagnose_formula, state.activeFormula.name),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                }
-            }
+            AiInputsCard(state = state, onAction = onAction)
         }
 
         state.diagnosticReport?.let { report ->
             item(key = "ai_report") {
                 DiagnosticReportCard(report = report)
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AiInputsCard(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit) {
+    HearthCard {
+        EditorialSectionHeader(
+            title = stringResource(R.string.ai_lab_title),
+            subtitle = stringResource(R.string.ai_lab_subtitle, state.aiBackendLabel),
+        )
+        Spacer(modifier = Modifier.height(10.dp))
+        Text(
+            text = stringResource(R.string.ai_symptom_label),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            CrumbSymptom.entries.forEach { symptom ->
+                FilterChip(
+                    selected = state.selectedSymptom == symptom,
+                    onClick = { onAction(CrumbAction.SelectSymptom(symptom)) },
+                    label = {
+                        Text(
+                            stringResource(symptom.labelRes),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
+                    modifier = Modifier.testTag("symptom_chip_${symptom.name.lowercase()}"),
+                )
+            }
+        }
+        Spacer(modifier = Modifier.height(10.dp))
+        MetricStepperRow(
+            label = stringResource(R.string.ai_actual_bulk_label),
+            valueText = stringResource(R.string.ai_actual_bulk_value, state.diagnosticBulkHours.toString()),
+            onDecrement = { onAction(CrumbAction.AdjustDiagnosticBulkHours(-0.5)) },
+            onIncrement = { onAction(CrumbAction.AdjustDiagnosticBulkHours(0.5)) },
+            decrementTag = "ai_bulk_dec",
+            incrementTag = "ai_bulk_inc",
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        OutlinedTextField(
+            value = state.diagnosticNotes,
+            onValueChange = { onAction(CrumbAction.SetDiagnosticNotes(it)) },
+            label = { Text(stringResource(R.string.ai_notes_label)) },
+            maxLines = 2,
+            modifier = Modifier.fillMaxWidth().testTag("ai_notes_input"),
+        )
+        Spacer(modifier = Modifier.height(12.dp))
+        Button(
+            onClick = { onAction(CrumbAction.RunCrumbDiagnosis) },
+            enabled = !state.isDiagnosing,
+            modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp).testTag("run_ai_diagnosis_btn"),
+        ) {
+            if (state.isDiagnosing) {
+                CircularProgressIndicator(strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimary)
+            } else {
+                Icon(Icons.Rounded.AutoAwesome, contentDescription = null)
+                Text(
+                    " " + stringResource(R.string.action_diagnose_formula, state.activeFormula.name),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }

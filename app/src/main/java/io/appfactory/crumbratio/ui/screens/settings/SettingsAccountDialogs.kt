@@ -217,7 +217,7 @@ internal fun ImportJsonDialog(onDismiss: () -> Unit, onImport: (String) -> Unit)
     var rawJson by rememberSaveable { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
-        modifier = Modifier.semantics { testTagsAsResourceId = true },
+        modifier = Modifier.semantics { testTagsAsResourceId = true }.testTag("import_json_dialog"),
         title = { Text(stringResource(R.string.dialog_import_json_title)) },
         text = {
             OutlinedTextField(
@@ -226,16 +226,23 @@ internal fun ImportJsonDialog(onDismiss: () -> Unit, onImport: (String) -> Unit)
                 label = { Text(stringResource(R.string.dialog_import_json_label)) },
                 minLines = 4,
                 maxLines = 8,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().testTag("import_json_input"),
             )
         },
         confirmButton = {
-            TextButton(onClick = { onImport(rawJson) }, enabled = rawJson.isNotBlank()) {
+            TextButton(
+                onClick = { onImport(rawJson) },
+                enabled = rawJson.isNotBlank(),
+                modifier = Modifier.testTag("confirm_import_json_btn"),
+            ) {
                 Text(stringResource(R.string.action_import))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.testTag("cancel_import_json_btn"),
+            ) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
@@ -287,6 +294,7 @@ internal fun LanguageSectionCard(onOpenLanguagePicker: () -> Unit) {
     }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 internal fun LanguagePickerDialog(onDismiss: () -> Unit) {
     val context = LocalContext.current
@@ -297,6 +305,7 @@ internal fun LanguagePickerDialog(onDismiss: () -> Unit) {
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true }.testTag("language_picker_dialog"),
         title = { Text(stringResource(R.string.settings_language_dialog_title)) },
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
@@ -316,7 +325,7 @@ internal fun LanguagePickerDialog(onDismiss: () -> Unit) {
                                         AppLocaleManager.setApplicationLocale(activity, tag)
                                     }
                                 },
-                            ),
+                            ).testTag("language_option_${tag.ifEmpty { "system" }}"),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         RadioButton(selected = selected, onClick = null)
@@ -327,7 +336,10 @@ internal fun LanguagePickerDialog(onDismiss: () -> Unit) {
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.heightIn(min = 48.dp).testTag("language_cancel_btn"),
+            ) {
                 Text(stringResource(R.string.action_cancel))
             }
         },

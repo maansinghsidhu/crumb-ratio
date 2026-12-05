@@ -1,0 +1,98 @@
+appId: io.appfactory.crumbratio
+---
+- launchApp:
+    clearState: true
+- assertVisible: "CrumbRatio"
+- assertVisible:
+    id: "hydration_composition_wheel"
+- tapOn:
+    id: "dismiss_onboarding_btn"
+- assertNotVisible:
+    id: "onboarding_banner"
+- takeScreenshot: "01_scale_onboarding_dismissed"
+- tapOn:
+    id: "wheel_legend_chip_0"
+- assertVisible: "80.0%"
+- takeScreenshot: "02_scale_wheel_slice_selected"
+- scrollUntilVisible:
+    element:
+      id: "weight_increment_btn"
+    direction: DOWN
+- tapOn:
+    id: "weight_increment_btn"
+- tapOn:
+    id: "weight_increment_btn"
+- assertVisible: "1000 g"
+- takeScreenshot: "03_scale_total_weight_scaled"
+- tapOn:
+    id: "scale_mode_loaves"
+- tapOn:
+    id: "loaf_count_inc"
+- assertVisible: "2"
+- tapOn:
+    id: "weight_per_loaf_inc"
+- takeScreenshot: "04_scale_loaf_count_mode"
+- tapOn:
+    id: "scale_mode_pan"
+- scrollUntilVisible:
+    element:
+      id: "pan_preset_banneton_10_oval"
+    direction: DOWN
+- tapOn:
+    id: "pan_preset_banneton_10_oval"
+- takeScreenshot: "05_scale_pan_banneton_mode"
+- scrollUntilVisible:
+    element:
+      id: "hydration_increment_btn"
+    direction: DOWN
+- tapOn:
+    id: "hydration_increment_btn"
+- assertVisible: "76%"
+- scrollUntilVisible:
+    element:
+      id: "salt_increment_btn"
+    direction: DOWN
+- tapOn:
+    id: "salt_increment_btn"
+- assertVisible: "2.1%"
+- takeScreenshot: "06_scale_hydration_and_salt"
+- scrollUntilVisible:
+    element:
+      id: "preferment_chip_biga"
+    direction: DOWN
+- tapOn:
+    id: "preferment_chip_biga"
+- assertVisible:
+    id: "preferment_pct_value"
+- tapOn:
+    id: "preferment_pct_inc"
+- takeScreenshot: "07_scale_preferment_biga"
+- scrollUntilVisible:
+    element:
+      id: "add_flour_btn"
+    direction: DOWN
+- tapOn:
+    id: "add_flour_btn"
+- assertVisible:
+    id: "add_flour_dialog"
+- tapOn:
+    id: "add_flour_type_spelt_einkorn"
+- tapOn:
+    id: "add_flour_confirm_btn"
+- scrollUntilVisible:
+    element: "Spelt / Einkorn"
+    direction: DOWN
+- assertVisible: "Spelt / Einkorn"
+- takeScreenshot: "08_scale_flour_added"
+- scrollUntilVisible:
+    element:
+      id: "save_formula_btn"
+    direction: UP
+- tapOn:
+    id: "save_formula_btn"
+- assertVisible:
+    id: "save_formula_dialog"
+- tapOn:
+    id: "save_formula_confirm_btn"
+- assertVisible: "Country Sourdough Boule (Custom)"
+- takeScreenshot: "09_scale_custom_formula_saved"

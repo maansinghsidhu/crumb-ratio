@@ -165,6 +165,7 @@
     <string name="weights_ledger_title">Tabla de pesos del panadero</string>
     <string name="weights_ledger_subtitle">%% Panadero total: %1$s%% · Integral: %2$d%%</string>
     <string name="ledger_water_direct">Agua (amasado directo)</string>
+    <string name="ledger_preferment_summary_format">%1$s (%2$s%% hidr.)</string>
     <string name="ledger_preferment_flour">  ↳ Harina del prefermento</string>
     <string name="ledger_preferment_water">  ↳ Agua del prefermento</string>
     <string name="ledger_fine_sea_salt">Sal marina fina</string>
@@ -437,6 +438,7 @@
     <string name="status_logged_starter">Refresco %1$s registrado.</string>
     <string name="status_saved_formula">\'%1$s\' guardada en la biblioteca.</string>
     <string name="status_imported_formulas">Se importaron %1$d fórmula(s).</string>
+    <string name="status_import_too_large">El paquete JSON supera el límite de 512 KB.</string>
     <string name="status_import_failed">Error al importar: %1$s</string>
     <string name="status_added_journal">Horneado añadido al Diario de miga.</string>
     <string name="status_pro_restored">Plan CrumbRatio Pro restaurado.</string>

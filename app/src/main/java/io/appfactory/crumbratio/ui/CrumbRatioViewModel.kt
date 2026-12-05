@@ -371,7 +371,7 @@ class CrumbRatioViewModel(
                                 statusMessage =
                                 container.appContext.localizedString(
                                     R.string.status_import_failed,
-                                    "JSON pack exceeds 512 KB limit.",
+                                    container.appContext.localizedString(R.string.status_import_too_large),
                                 ),
                             )
                         }
@@ -580,7 +580,9 @@ private suspend fun applyBillingAction(
         container.entitlementRepository
             .launchSubscriptionPurchase(action.activity, action.plan)
             .onSuccess(onStatus)
-            .onFailure { err -> onStatus(err.message ?: "Unable to complete purchase.") }
+            .onFailure { err ->
+                onStatus(err.message ?: container.appContext.localizedString(R.string.status_generic_error))
+            }
         true
     }
     is CrumbAction.RestorePurchases -> {

@@ -206,6 +206,8 @@ private fun DdtInputsCard(state: CrumbRatioUiState, onAction: (CrumbAction) -> U
             onIncrement = {
                 onAction(CrumbAction.UpdateDdt { it.copy(ambientTempC = (it.ambientTempC + 1.0).coerceIn(10.0, 38.0)) })
             },
+            decrementTag = "ddt_ambient_dec",
+            incrementTag = "ddt_ambient_inc",
         )
         Spacer(modifier = Modifier.height(6.dp))
         MetricStepperRow(
@@ -217,6 +219,8 @@ private fun DdtInputsCard(state: CrumbRatioUiState, onAction: (CrumbAction) -> U
             onIncrement = {
                 onAction(CrumbAction.UpdateDdt { it.copy(flourTempC = (it.flourTempC + 1.0).coerceIn(10.0, 35.0)) })
             },
+            decrementTag = "ddt_flour_dec",
+            incrementTag = "ddt_flour_inc",
         )
         Spacer(modifier = Modifier.height(8.dp))
         DdtStarterAndFrictionSection(state = state, onAction = onAction)
@@ -232,12 +236,17 @@ private fun DdtStarterAndFrictionSection(state: CrumbRatioUiState, onAction: (Cr
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Text(stringResource(R.string.label_include_levain_starter), style = MaterialTheme.typography.bodyMedium)
+        Text(
+            text = stringResource(R.string.label_include_levain_starter),
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.weight(1f).padding(end = 10.dp),
+        )
         Switch(
             checked = state.ddtInput.includeStarter,
             onCheckedChange = { checked ->
                 onAction(CrumbAction.UpdateDdt { it.copy(includeStarter = checked) })
             },
+            modifier = Modifier.testTag("ddt_include_starter_switch"),
         )
     }
     if (state.ddtInput.includeStarter) {
@@ -258,6 +267,8 @@ private fun DdtStarterAndFrictionSection(state: CrumbRatioUiState, onAction: (Cr
                     },
                 )
             },
+            decrementTag = "ddt_starter_dec",
+            incrementTag = "ddt_starter_inc",
         )
     }
     Spacer(modifier = Modifier.height(10.dp))
@@ -283,6 +294,7 @@ private fun DdtStarterAndFrictionSection(state: CrumbRatioUiState, onAction: (Cr
                 selected = state.ddtInput.frictionFactorC == preset.frictionC,
                 onClick = { onAction(CrumbAction.ApplyMixerPreset(preset)) },
                 label = { Text(stringResource(preset.labelRes), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                modifier = Modifier.testTag("mixer_preset_${preset.name.lowercase()}"),
             )
         }
     }
@@ -392,7 +404,7 @@ private fun ActiveFoldTimerCard(session: ActiveBakeSession, nowMs: Long, onActio
             Spacer(modifier = Modifier.height(10.dp))
             Button(
                 onClick = { onAction(CrumbAction.ClearActiveBake) },
-                modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp),
+                modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp).testTag("finish_clear_bake_btn"),
             ) {
                 Text(stringResource(R.string.action_finish_clear_bake))
             }
@@ -433,7 +445,7 @@ private fun ActiveFoldActionButtons(isPaused: Boolean, onAction: (CrumbAction) -
     ) {
         TextButton(
             onClick = { onAction(CrumbAction.TogglePauseBake) },
-            modifier = Modifier.sizeIn(minHeight = 48.dp),
+            modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("toggle_pause_bake_btn"),
         ) {
             val icon = if (isPaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause
             Icon(imageVector = icon, contentDescription = null)
@@ -445,7 +457,7 @@ private fun ActiveFoldActionButtons(isPaused: Boolean, onAction: (CrumbAction) -
         }
         TextButton(
             onClick = { onAction(CrumbAction.ClearActiveBake) },
-            modifier = Modifier.sizeIn(minHeight = 48.dp),
+            modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("end_bake_btn"),
         ) {
             Text(
                 stringResource(R.string.action_end_bake),
@@ -568,6 +580,7 @@ private fun ReverseInputsCard(state: CrumbRatioUiState, onAction: (CrumbAction) 
             onIncrement = {
                 onAction(CrumbAction.UpdateReverseSchedule { it.copy(ovenOutHour = (it.ovenOutHour + 1) % 24) })
             },
+            decrementTag = "reverse_oven_hour_dec",
             incrementTag = "reverse_oven_hour_inc",
             valueTag = "reverse_oven_out_value",
         )
@@ -589,6 +602,8 @@ private fun ReverseInputsCard(state: CrumbRatioUiState, onAction: (CrumbAction) 
                     },
                 )
             },
+            decrementTag = "reverse_ambient_dec",
+            incrementTag = "reverse_ambient_inc",
         )
         Spacer(modifier = Modifier.height(6.dp))
         MetricStepperRow(
@@ -608,6 +623,8 @@ private fun ReverseInputsCard(state: CrumbRatioUiState, onAction: (CrumbAction) 
                     },
                 )
             },
+            decrementTag = "reverse_retard_dec",
+            incrementTag = "reverse_retard_inc",
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
@@ -690,6 +707,7 @@ private fun StarterTrackerCard(state: CrumbRatioUiState, onAction: (CrumbAction)
                         onAction(CrumbAction.UpdateReverseSchedule { it.copy(starterRatio = preset) })
                     },
                     label = { Text(preset.label, maxLines = 1) },
+                    modifier = Modifier.testTag("starter_ratio_${preset.name.lowercase()}"),
                 )
             }
         }

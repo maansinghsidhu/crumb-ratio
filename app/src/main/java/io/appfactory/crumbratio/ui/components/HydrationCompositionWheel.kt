@@ -247,6 +247,12 @@ private fun WheelCenterReadout(breakdown: ScaledFormulaBreakdown, inspectedSlice
                     overflow = TextOverflow.Ellipsis,
                 )
             } else {
+                val localizedName =
+                    if (slice.name == slice.flourType.displayName) {
+                        stringResource(slice.flourType.displayNameRes)
+                    } else {
+                        slice.name
+                    }
                 Text(
                     text = "${slice.sharePercent}%",
                     style = heroStyle,
@@ -255,7 +261,7 @@ private fun WheelCenterReadout(breakdown: ScaledFormulaBreakdown, inspectedSlice
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    text = slice.name,
+                    text = localizedName,
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary,
                     maxLines = 1,
@@ -302,6 +308,12 @@ private fun FlourSliceLegend(slices: List<FlourWheelSlice>, selectedIndex: Int, 
     ) {
         slices.forEachIndexed { idx, slice ->
             val selected = idx == selectedIndex
+            val localizedName =
+                if (slice.name == slice.flourType.displayName) {
+                    stringResource(slice.flourType.displayNameRes)
+                } else {
+                    slice.name
+                }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -316,13 +328,14 @@ private fun FlourSliceLegend(slices: List<FlourWheelSlice>, selectedIndex: Int, 
                             MaterialTheme.colorScheme.surfaceContainerLow
                         },
                     ).clickable { onSelect(idx) }
-                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                    .padding(horizontal = 12.dp, vertical = 10.dp)
+                    .testTag("wheel_legend_chip_$idx"),
             ) {
                 Box(
                     modifier = Modifier.size(9.dp).clip(CircleShape).background(swatchForFlour(slice.flourType)),
                 )
                 Text(
-                    text = "${slice.name} ${slice.sharePercent.toInt()}%",
+                    text = "$localizedName ${slice.sharePercent.toInt()}%",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,

@@ -165,6 +165,7 @@
     <string name="weights_ledger_title">베이커스 중량 계량표</string>
     <string name="weights_ledger_subtitle">총 베이커스 %%: %1$s%% · 통곡물: %2$d%%</string>
     <string name="ledger_water_direct">물 (본반죽)</string>
+    <string name="ledger_preferment_summary_format">%1$s (수분율 %2$s%%)</string>
     <string name="ledger_preferment_flour">  ↳ 발효종 밀가루</string>
     <string name="ledger_preferment_water">  ↳ 발효종 물</string>
     <string name="ledger_fine_sea_salt">고운 천일염</string>
@@ -437,6 +438,7 @@
     <string name="status_logged_starter">%1$s 스타터 급여를 기록했습니다.</string>
     <string name="status_saved_formula">\'%1$s\' 레시피를 라이브러리에 저장했습니다.</string>
     <string name="status_imported_formulas">%1$d개 레시피를 가져왔습니다.</string>
+    <string name="status_import_too_large">JSON 팩이 512 KB 제한을 초과했습니다.</string>
     <string name="status_import_failed">가져오기 실패: %1$s</string>
     <string name="status_added_journal">크럼 일지에 베이킹을 추가했습니다.</string>
     <string name="status_pro_restored">크럼레이시오 Pro 플랜을 복원했습니다.</string>

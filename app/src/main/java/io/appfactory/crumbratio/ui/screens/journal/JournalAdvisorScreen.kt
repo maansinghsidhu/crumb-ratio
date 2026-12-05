@@ -56,6 +56,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
@@ -66,6 +67,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.crumbratio.R
@@ -100,7 +103,7 @@ fun JournalAdvisorScreen(state: CrumbRatioUiState, onAction: (CrumbAction) -> Un
                     icon = {},
                     modifier = Modifier.testTag(tag),
                 ) {
-                    Text(stringResource(subTab.labelRes), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(subTab.labelRes), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -237,7 +240,10 @@ private fun JournalEntryCard(entry: BakeJournalEntry, useCelsius: Boolean, onDel
             }
             IconButton(
                 onClick = onDelete,
-                modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp),
+                modifier =
+                Modifier
+                    .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                    .testTag("delete_journal_entry_${entry.id}"),
             ) {
                 Icon(Icons.Rounded.DeleteOutline, contentDescription = stringResource(R.string.cd_delete_journal_entry))
             }
@@ -302,7 +308,7 @@ private fun FormulaComparisonCard(state: CrumbRatioUiState, onAction: (CrumbActi
                         onAction(CrumbAction.SetCompareFormulas(next.id, formulaB.id))
                     }
                 },
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).testTag("compare_chip_a"),
             )
             FormulaCycleChip(
                 label = stringResource(R.string.compare_chip_b, formulaB.name),
@@ -313,7 +319,7 @@ private fun FormulaComparisonCard(state: CrumbRatioUiState, onAction: (CrumbActi
                         onAction(CrumbAction.SetCompareFormulas(formulaA.id, next.id))
                     }
                 },
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).testTag("compare_chip_b"),
             )
         }
         Spacer(modifier = Modifier.height(10.dp))
@@ -409,6 +415,7 @@ private fun AiCrumbLabSection(state: CrumbRatioUiState, onAction: (CrumbAction) 
                                     overflow = TextOverflow.Ellipsis,
                                 )
                             },
+                            modifier = Modifier.testTag("symptom_chip_${symptom.name.lowercase()}"),
                         )
                     }
                 }
@@ -418,6 +425,8 @@ private fun AiCrumbLabSection(state: CrumbRatioUiState, onAction: (CrumbAction) 
                     valueText = stringResource(R.string.ai_actual_bulk_value, state.diagnosticBulkHours.toString()),
                     onDecrement = { onAction(CrumbAction.AdjustDiagnosticBulkHours(-0.5)) },
                     onIncrement = { onAction(CrumbAction.AdjustDiagnosticBulkHours(0.5)) },
+                    decrementTag = "ai_bulk_dec",
+                    incrementTag = "ai_bulk_inc",
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 OutlinedTextField(
@@ -425,7 +434,7 @@ private fun AiCrumbLabSection(state: CrumbRatioUiState, onAction: (CrumbAction) 
                     onValueChange = { onAction(CrumbAction.SetDiagnosticNotes(it)) },
                     label = { Text(stringResource(R.string.ai_notes_label)) },
                     maxLines = 2,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag("ai_notes_input"),
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 Button(
@@ -508,6 +517,7 @@ private fun DiagnosticReportCard(report: CrumbDiagnosticReport) {
     }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun AddJournalEntryDialog(
     defaultTempC: Double,
@@ -522,6 +532,7 @@ private fun AddJournalEntryDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true }.testTag("add_journal_dialog"),
         title = { Text(stringResource(R.string.dialog_journal_title)) },
         text = {
             Column(
@@ -533,26 +544,30 @@ private fun AddJournalEntryDialog(
                     valueText = stringResource(R.string.dialog_journal_rating_value, rating),
                     onDecrement = { rating = (rating - 1).coerceAtLeast(1) },
                     onIncrement = { rating = (rating + 1).coerceAtMost(5) },
+                    decrementTag = "journal_rating_dec",
+                    incrementTag = "journal_rating_inc",
                 )
                 MetricStepperRow(
                     label = stringResource(R.string.dialog_journal_humidity),
                     valueText = stringResource(R.string.dialog_journal_humidity_value, humidity),
                     onDecrement = { humidity = (humidity - 5).coerceAtLeast(15) },
                     onIncrement = { humidity = (humidity + 5).coerceAtMost(95) },
+                    decrementTag = "journal_humidity_dec",
+                    incrementTag = "journal_humidity_inc",
                 )
                 OutlinedTextField(
                     value = crustNotes,
                     onValueChange = { crustNotes = it },
                     label = { Text(stringResource(R.string.dialog_journal_crust_label)) },
                     singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag("journal_crust_input"),
                 )
                 OutlinedTextField(
                     value = crumbNotes,
                     onValueChange = { crumbNotes = it },
                     label = { Text(stringResource(R.string.dialog_journal_crumb_label)) },
                     singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag("journal_crumb_input"),
                 )
                 CrumbPhotoPickerSection(
                     photoLabel = photoLabel,
@@ -561,12 +576,18 @@ private fun AddJournalEntryDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = { onConfirm(defaultTempC, humidity, rating, crustNotes, crumbNotes, photoLabel) }) {
+            TextButton(
+                onClick = { onConfirm(defaultTempC, humidity, rating, crustNotes, crumbNotes, photoLabel) },
+                modifier = Modifier.testTag("save_journal_entry_btn"),
+            ) {
                 Text(stringResource(R.string.action_save_entry))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.testTag("cancel_journal_entry_btn"),
+            ) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
@@ -611,7 +632,7 @@ private fun CrumbPhotoPickerSection(photoLabel: String, onPhotoLabelChange: (Str
             }
         },
         singleLine = true,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().testTag("journal_photo_input"),
     )
 }
 

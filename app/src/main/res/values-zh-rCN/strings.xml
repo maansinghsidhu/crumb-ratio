@@ -165,6 +165,7 @@
     <string name="weights_ledger_title">烘焙百分比称重表</string>
     <string name="weights_ledger_subtitle">总烘焙%%: %1$s%% · 全谷物占比: %2$d%%</string>
     <string name="ledger_water_direct">水（主面团）</string>
+    <string name="ledger_preferment_summary_format">%1$s（%2$s%% 水合）</string>
     <string name="ledger_preferment_flour">  ↳ 酵种面粉</string>
     <string name="ledger_preferment_water">  ↳ 酵种水</string>
     <string name="ledger_fine_sea_salt">细海盐</string>
@@ -437,6 +438,7 @@
     <string name="status_logged_starter">已记录 %1$s 酵种喂养。</string>
     <string name="status_saved_formula">已将“%1$s”保存至配方库。</string>
     <string name="status_imported_formulas">已导入 %1$d 个配方。</string>
+    <string name="status_import_too_large">JSON 包超过 512 KB 限制。</string>
     <string name="status_import_failed">导入失败: %1$s</string>
     <string name="status_added_journal">已添加烘焙记录到组织日志。</string>
     <string name="status_pro_restored">已恢复面团比率 Pro 方案。</string>

@@ -165,6 +165,7 @@
     <string name="weights_ledger_title">Fırıncı Ağırlık Cetveli</string>
     <string name="weights_ledger_subtitle">Toplam Fırıncı %%: %%%1$s · Tam Tahıl: %%%2$d</string>
     <string name="ledger_water_direct">Su (Ana Hamur)</string>
+    <string name="ledger_preferment_summary_format">%1$s (%% %2$s su)</string>
     <string name="ledger_preferment_flour">  ↳ Ön Maya Unu</string>
     <string name="ledger_preferment_water">  ↳ Ön Maya Suyu</string>
     <string name="ledger_fine_sea_salt">İnce Deniz Tuzu</string>
@@ -437,6 +438,7 @@
     <string name="status_logged_starter">%1$s maya beslemesi kaydedildi.</string>
     <string name="status_saved_formula">\'%1$s\' kitaplığa kaydedildi.</string>
     <string name="status_imported_formulas">%1$d formül içe aktarıldı.</string>
+    <string name="status_import_too_large">JSON paketi 512 KB sınırını aşıyor.</string>
     <string name="status_import_failed">İçe aktarma başarısız: %1$s</string>
     <string name="status_added_journal">Pişirme, İç Doku Günlüğü\'ne eklendi.</string>
     <string name="status_pro_restored">CrumbRatio Pro planı geri yüklendi.</string>

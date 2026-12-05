@@ -165,6 +165,7 @@
     <string name="weights_ledger_title">Tabela de pesos do padeiro</string>
     <string name="weights_ledger_subtitle">%% Padeiro total: %1$s%% · Integral: %2$d%%</string>
     <string name="ledger_water_direct">Água (mistura direta)</string>
+    <string name="ledger_preferment_summary_format">%1$s (%2$s%% hidr.)</string>
     <string name="ledger_preferment_flour">  ↳ Farinha do pré-fermento</string>
     <string name="ledger_preferment_water">  ↳ Água do pré-fermento</string>
     <string name="ledger_fine_sea_salt">Sal marinho fino</string>
@@ -437,6 +438,7 @@
     <string name="status_logged_starter">Alimentação %1$s do levain registrada.</string>
     <string name="status_saved_formula">\'%1$s\' salva na biblioteca.</string>
     <string name="status_imported_formulas">%1$d fórmula(s) importada(s).</string>
+    <string name="status_import_too_large">O pacote JSON excede o limite de 512 KB.</string>
     <string name="status_import_failed">Falha na importação: %1$s</string>
     <string name="status_added_journal">Fornada adicionada ao Diário de miolo.</string>
     <string name="status_pro_restored">Plano CrumbRatio Pro restaurado.</string>

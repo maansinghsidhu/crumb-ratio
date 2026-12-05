@@ -39,9 +39,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.crumbratio.R
@@ -261,6 +265,7 @@ private fun SummaryStatPill(label: String, value: String, modifier: Modifier = M
                 text = label,
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -331,6 +336,9 @@ private fun ScalingModeBody(state: CrumbRatioUiState, onAction: (CrumbAction) ->
                 valueText = stringResource(R.string.unit_grams_value, state.weightPerLoafG.toInt()),
                 onDecrement = { onAction(CrumbAction.AdjustWeightPerLoaf(-50.0)) },
                 onIncrement = { onAction(CrumbAction.AdjustWeightPerLoaf(50.0)) },
+                decrementTag = "weight_per_loaf_dec",
+                incrementTag = "weight_per_loaf_inc",
+                valueTag = "weight_per_loaf_value",
             )
         }
         ScalingMode.PAN_BANNETON -> {
@@ -339,6 +347,9 @@ private fun ScalingModeBody(state: CrumbRatioUiState, onAction: (CrumbAction) ->
                 valueText = "${state.loafCount}",
                 onDecrement = { onAction(CrumbAction.AdjustLoafCount(-1)) },
                 onIncrement = { onAction(CrumbAction.AdjustLoafCount(1)) },
+                decrementTag = "pan_count_dec",
+                incrementTag = "pan_count_inc",
+                valueTag = "pan_count_value",
             )
             Spacer(modifier = Modifier.height(8.dp))
             FlowRow(
@@ -360,6 +371,7 @@ private fun ScalingModeBody(state: CrumbRatioUiState, onAction: (CrumbAction) ->
                                 overflow = TextOverflow.Ellipsis,
                             )
                         },
+                        modifier = Modifier.testTag("pan_preset_${preset.name.lowercase()}"),
                     )
                 }
             }
@@ -395,6 +407,9 @@ private fun HydrationAndFlourCard(
             valueText = "${state.activeFormula.saltPercent}%",
             onDecrement = { onAction(CrumbAction.AdjustSalt(-0.1)) },
             onIncrement = { onAction(CrumbAction.AdjustSalt(0.1)) },
+            decrementTag = "salt_decrement_btn",
+            incrementTag = "salt_increment_btn",
+            valueTag = "salt_value_text",
         )
         Spacer(modifier = Modifier.height(10.dp))
         Text(
@@ -409,6 +424,7 @@ private fun HydrationAndFlourCard(
                     selected = state.activeFormula.preferment.type == type,
                     onClick = { onAction(CrumbAction.SetPrefermentType(type)) },
                     label = { Text(stringResource(type.chipLabelRes), maxLines = 1) },
+                    modifier = Modifier.testTag("preferment_chip_${type.name.lowercase()}"),
                 )
             }
         }
@@ -419,6 +435,9 @@ private fun HydrationAndFlourCard(
                 valueText = "${state.activeFormula.preferment.flourPercentOfTotal.toInt()}%",
                 onDecrement = { onAction(CrumbAction.AdjustPrefermentPercent(-2.0)) },
                 onIncrement = { onAction(CrumbAction.AdjustPrefermentPercent(2.0)) },
+                decrementTag = "preferment_pct_dec",
+                incrementTag = "preferment_pct_inc",
+                valueTag = "preferment_pct_value",
             )
         }
         Spacer(modifier = Modifier.height(12.dp))
@@ -447,21 +466,27 @@ private fun FlourBlendEditorSection(
         )
         OutlinedButton(
             onClick = onAddFlourClick,
-            modifier = Modifier.sizeIn(minHeight = 48.dp),
+            modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("add_flour_btn"),
         ) {
             Icon(Icons.Rounded.Add, contentDescription = null)
             Text(" " + stringResource(R.string.action_add_flour), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
     Spacer(modifier = Modifier.height(6.dp))
-    state.activeFormula.flours.forEach { flour ->
+    state.activeFormula.flours.forEachIndexed { index, flour ->
+        val displayFlourName =
+            if (flour.name == flour.flourType.displayName) {
+                stringResource(flour.flourType.displayNameRes)
+            } else {
+                flour.name
+            }
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             MetricStepperRow(
-                label = flour.name,
+                label = displayFlourName,
                 valueText = "${flour.percentage.toInt()}%",
                 onDecrement = {
                     if (flour.percentage <= 5.0 && state.activeFormula.flours.size > 1) {
@@ -471,16 +496,19 @@ private fun FlourBlendEditorSection(
                     }
                 },
                 onIncrement = { onAction(CrumbAction.AdjustFlourShare(flour.id, 5.0)) },
+                decrementTag = "flour_dec_$index",
+                incrementTag = "flour_inc_$index",
+                valueTag = "flour_val_$index",
                 modifier = Modifier.weight(1f),
             )
             if (state.activeFormula.flours.size > 1) {
                 IconButton(
                     onClick = { onAction(CrumbAction.RemoveFlourFromBlend(flour.id)) },
-                    modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp),
+                    modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).testTag("remove_flour_$index"),
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.DeleteOutline,
-                        contentDescription = stringResource(R.string.cd_remove_flour, flour.name),
+                        contentDescription = stringResource(R.string.cd_remove_flour, displayFlourName),
                         tint = MaterialTheme.colorScheme.error,
                     )
                 }
@@ -513,18 +541,36 @@ private fun WeightsLedgerCard(state: CrumbRatioUiState) {
 }
 
 @Composable
-private fun localizedLedgerRowLabel(rawLabel: String): String = when (rawLabel) {
-    "Water (Direct Mix)" -> stringResource(R.string.ledger_water_direct)
-    "  ↳ Preferment Flour" -> stringResource(R.string.ledger_preferment_flour)
-    "  ↳ Preferment Water" -> stringResource(R.string.ledger_preferment_water)
-    "Fine Sea Salt" -> stringResource(R.string.ledger_fine_sea_salt)
-    "Instant Yeast" -> stringResource(R.string.ledger_instant_yeast)
-    "Olive Oil / Butter" -> stringResource(R.string.ledger_olive_oil_butter)
-    "Honey / Sugar" -> stringResource(R.string.ledger_honey_sugar)
-    else -> rawLabel
+private fun localizedLedgerRowLabel(rawLabel: String): String {
+    val exactMatch =
+        when (rawLabel) {
+            "Water (Direct Mix)" -> stringResource(R.string.ledger_water_direct)
+            "  ↳ Preferment Flour" -> stringResource(R.string.ledger_preferment_flour)
+            "  ↳ Preferment Water" -> stringResource(R.string.ledger_preferment_water)
+            "Fine Sea Salt" -> stringResource(R.string.ledger_fine_sea_salt)
+            "Instant Yeast" -> stringResource(R.string.ledger_instant_yeast)
+            "Olive Oil / Butter" -> stringResource(R.string.ledger_olive_oil_butter)
+            "Honey / Sugar" -> stringResource(R.string.ledger_honey_sugar)
+            else -> null
+        }
+    if (exactMatch != null) return exactMatch
+
+    val flourTypeMatch = FlourType.entries.firstOrNull { it.displayName == rawLabel }
+    if (flourTypeMatch != null) return stringResource(flourTypeMatch.displayNameRes)
+
+    val prefTypeMatch = PrefermentType.entries.firstOrNull { rawLabel.startsWith("${it.displayName} (") }
+    if (prefTypeMatch != null) {
+        val hydPart = rawLabel.substringAfter("(").substringBefore("%").trim()
+        return stringResource(
+            R.string.ledger_preferment_summary_format,
+            stringResource(prefTypeMatch.displayNameRes),
+            hydPart,
+        )
+    }
+    return rawLabel
 }
 
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalComposeUiApi::class)
 @Composable
 private fun AddFlourDialog(onDismiss: () -> Unit, onConfirm: (String, FlourType, Double) -> Unit) {
     var selectedType by rememberSaveable { mutableStateOf(FlourType.WHOLE_WHEAT) }
@@ -532,6 +578,7 @@ private fun AddFlourDialog(onDismiss: () -> Unit, onConfirm: (String, FlourType,
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true }.testTag("add_flour_dialog"),
         title = { Text(stringResource(R.string.dialog_add_flour_title)) },
         text = {
             Column(
@@ -547,6 +594,7 @@ private fun AddFlourDialog(onDismiss: () -> Unit, onConfirm: (String, FlourType,
                             selected = selectedType == type,
                             onClick = { selectedType = type },
                             label = { Text(stringResource(type.displayNameRes), maxLines = 1) },
+                            modifier = Modifier.testTag("add_flour_type_${type.name.lowercase()}"),
                         )
                     }
                 }
@@ -555,22 +603,28 @@ private fun AddFlourDialog(onDismiss: () -> Unit, onConfirm: (String, FlourType,
                     onValueChange = { customName = it },
                     label = { Text(stringResource(R.string.dialog_add_flour_label)) },
                     singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag("add_flour_name_input"),
                 )
             }
         },
         confirmButton = {
-            TextButton(onClick = { onConfirm(customName, selectedType, 15.0) }) {
+            TextButton(
+                onClick = { onConfirm(customName, selectedType, 15.0) },
+                modifier = Modifier.testTag("add_flour_confirm_btn"),
+            ) {
                 Text(stringResource(R.string.dialog_add_flour_confirm))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.testTag("add_flour_cancel_btn"),
+            ) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
 
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalComposeUiApi::class)
 @Composable
 private fun SaveFormulaDialog(
     defaultName: String,
@@ -584,6 +638,7 @@ private fun SaveFormulaDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true }.testTag("save_formula_dialog"),
         title = { Text(stringResource(R.string.dialog_save_formula_title)) },
         text = {
             Column(
@@ -595,14 +650,14 @@ private fun SaveFormulaDialog(
                     onValueChange = { name = it },
                     label = { Text(stringResource(R.string.dialog_save_formula_name_label)) },
                     singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag("save_formula_name_input"),
                 )
                 OutlinedTextField(
                     value = description,
                     onValueChange = { description = it },
                     label = { Text(stringResource(R.string.dialog_save_formula_notes_label)) },
                     maxLines = 2,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag("save_formula_notes_input"),
                 )
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -613,18 +668,25 @@ private fun SaveFormulaDialog(
                             selected = category == cat,
                             onClick = { category = cat },
                             label = { Text(stringResource(cat.labelRes), maxLines = 1) },
+                            modifier = Modifier.testTag("save_formula_cat_${cat.name.lowercase()}"),
                         )
                     }
                 }
             }
         },
         confirmButton = {
-            TextButton(onClick = { onConfirm(name, category, description) }) {
+            TextButton(
+                onClick = { onConfirm(name, category, description) },
+                modifier = Modifier.testTag("save_formula_confirm_btn"),
+            ) {
                 Text(stringResource(R.string.action_save))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.testTag("save_formula_cancel_btn"),
+            ) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }

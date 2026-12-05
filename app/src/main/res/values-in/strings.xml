@@ -165,6 +165,7 @@
     <string name="weights_ledger_title">Daftar Berat Baker</string>
     <string name="weights_ledger_subtitle">Total Baker %%: %1$s%% · Biji Utuh: %2$d%%</string>
     <string name="ledger_water_direct">Air (Adonan Utama)</string>
+    <string name="ledger_preferment_summary_format">%1$s (%2$s%% hidr.)</string>
     <string name="ledger_preferment_flour">  ↳ Tepung Prefermen</string>
     <string name="ledger_preferment_water">  ↳ Air Prefermen</string>
     <string name="ledger_fine_sea_salt">Garam Laut Halus</string>
@@ -437,6 +438,7 @@
     <string name="status_logged_starter">Mencatat penyegaran starter %1$s.</string>
     <string name="status_saved_formula">\'%1$s\' disimpan ke pustaka.</string>
     <string name="status_imported_formulas">Mengimpor %1$d formula.</string>
+    <string name="status_import_too_large">Paket JSON melebihi batas 512 KB.</string>
     <string name="status_import_failed">Impor gagal: %1$s</string>
     <string name="status_added_journal">Panggang ditambahkan ke Jurnal Remah.</string>
     <string name="status_pro_restored">Paket CrumbRatio Pro dipulihkan.</string>

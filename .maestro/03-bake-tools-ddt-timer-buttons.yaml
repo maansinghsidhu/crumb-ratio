@@ -1,0 +1,49 @@
+appId: io.appfactory.crumbratio
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "nav_bake"
+- assertVisible:
+    id: "ddt_required_water_value"
+- tapOn:
+    id: "ddt_target_inc"
+- tapOn:
+    id: "ddt_target_inc"
+- tapOn:
+    id: "ddt_ambient_dec"
+- tapOn:
+    id: "ddt_flour_inc"
+- takeScreenshot: "15_bake_ddt_adjusted"
+- scrollUntilVisible:
+    element:
+      id: "mixer_preset_spiral_mixer"
+    direction: DOWN
+- tapOn:
+    id: "mixer_preset_spiral_mixer"
+- tapOn:
+    id: "ddt_include_starter_switch"
+- takeScreenshot: "16_bake_ddt_mixer_and_3factor"
+- tapOn:
+    id: "bake_subtab_timer"
+- tapOn:
+    id: "start_fold_timer_btn"
+- assertVisible:
+    id: "fold_timer_countdown"
+- takeScreenshot: "17_bake_fold_timer_started"
+- tapOn:
+    id: "snooze_15_min_btn"
+- tapOn:
+    id: "toggle_pause_bake_btn"
+- assertVisible: "Resume"
+- takeScreenshot: "18_bake_fold_timer_paused"
+- tapOn:
+    id: "toggle_pause_bake_btn"
+- tapOn:
+    id: "mark_fold_done_btn"
+- takeScreenshot: "19_bake_fold_marked_done"
+- tapOn:
+    id: "end_bake_btn"
+- assertVisible:
+    id: "start_fold_timer_btn"
+- takeScreenshot: "20_bake_fold_timer_ended"

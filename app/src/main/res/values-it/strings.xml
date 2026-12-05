@@ -165,6 +165,7 @@
     <string name="weights_ledger_title">Tabella pesi da panificazione</string>
     <string name="weights_ledger_subtitle">%% Panettiere tot.: %1$s%% · Integrale: %2$d%%</string>
     <string name="ledger_water_direct">Acqua (impasto diretto)</string>
+    <string name="ledger_preferment_summary_format">%1$s (%2$s%% idr.)</string>
     <string name="ledger_preferment_flour">  ↳ Farina pre-fermento</string>
     <string name="ledger_preferment_water">  ↳ Acqua pre-fermento</string>
     <string name="ledger_fine_sea_salt">Sale marino fino</string>
@@ -437,6 +438,7 @@
     <string name="status_logged_starter">Rinfresco %1$s registrato.</string>
     <string name="status_saved_formula">\'%1$s\' salvata nella libreria.</string>
     <string name="status_imported_formulas">%1$d formula/e importata/e.</string>
+    <string name="status_import_too_large">Il pacchetto JSON supera il limite di 512 KB.</string>
     <string name="status_import_failed">Importazione non riuscita: %1$s</string>
     <string name="status_added_journal">Infornata aggiunta al Diario mollica.</string>
     <string name="status_pro_restored">Piano CrumbRatio Pro ripristinato.</string>

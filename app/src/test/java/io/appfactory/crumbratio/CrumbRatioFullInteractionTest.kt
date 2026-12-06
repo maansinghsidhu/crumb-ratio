@@ -174,54 +174,52 @@ class CrumbRatioFullInteractionTest {
             else -> CrumbActionReducer.reduceScaling(state, action)
         }
 
-    private fun reduceNavAndPrefs(state: CrumbRatioUiState, action: CrumbAction): CrumbRatioUiState =
-        when (action) {
-            is CrumbAction.SelectTab -> state.copy(activeTab = action.tab)
-            is CrumbAction.SelectBakeSubTab -> state.copy(activeBakeSubTab = action.subTab)
-            is CrumbAction.SelectJournalSubTab -> state.copy(activeJournalSubTab = action.subTab)
-            is CrumbAction.DismissOnboarding ->
-                state.copy(preferences = state.preferences.copy(onboardingDismissed = true))
-            is CrumbAction.SetUseCelsius ->
-                state.copy(preferences = state.preferences.copy(useCelsius = action.useCelsius))
-            is CrumbAction.SetPreviewTier -> state.copy(tier = action.tier)
-            else -> state
-        }
+    private fun reduceNavAndPrefs(state: CrumbRatioUiState, action: CrumbAction): CrumbRatioUiState = when (action) {
+        is CrumbAction.SelectTab -> state.copy(activeTab = action.tab)
+        is CrumbAction.SelectBakeSubTab -> state.copy(activeBakeSubTab = action.subTab)
+        is CrumbAction.SelectJournalSubTab -> state.copy(activeJournalSubTab = action.subTab)
+        is CrumbAction.DismissOnboarding ->
+            state.copy(preferences = state.preferences.copy(onboardingDismissed = true))
+        is CrumbAction.SetUseCelsius ->
+            state.copy(preferences = state.preferences.copy(useCelsius = action.useCelsius))
+        is CrumbAction.SetPreviewTier -> state.copy(tier = action.tier)
+        else -> state
+    }
 
-    private fun reduceDomainAndAi(state: CrumbRatioUiState, action: CrumbAction): CrumbRatioUiState =
-        when (action) {
-            is CrumbAction.SelectFormula -> {
-                val found = state.formulas.find { it.id == action.formulaId } ?: state.activeFormula
-                CrumbActionReducer.recalculate(
-                    state.copy(
-                        activeFormula = found,
-                        targetTotalWeightG = found.defaultTotalWeightG,
-                        activeTab = if (action.switchToScale) CrumbTab.SCALE else state.activeTab,
-                    ),
-                )
-            }
-            is CrumbAction.SaveCustomFormula -> {
-                val saved = CrumbActionReducer.buildCustomFormula(state, action)
-                state.copy(formulas = state.formulas + saved)
-            }
-            is CrumbAction.AddJournalEntry -> {
-                val entry = CrumbActionReducer.buildJournalEntry(state, action)
-                state.copy(journalEntries = listOf(entry) + state.journalEntries)
-            }
-            is CrumbAction.RunCrumbDiagnosis -> {
-                val report = CrumbHeuristicAdvisorEngine.diagnose(
-                    CrumbDiagnosticRequest(
-                        formulaName = state.activeFormula.name,
-                        trueHydrationPercent = state.breakdown.trueHydrationPercent,
-                        wholeGrainPercent = state.breakdown.wholeGrainPercent,
-                        ambientTempC = state.ddtInput.ambientTempC,
-                        bulkHours = state.diagnosticBulkHours,
-                        starterRatio = StarterRatioPreset.ONE_TWO_TWO,
-                        symptom = state.selectedSymptom,
-                        notes = state.diagnosticNotes,
-                    ),
-                )
-                state.copy(diagnosticReport = report)
-            }
-            else -> state
+    private fun reduceDomainAndAi(state: CrumbRatioUiState, action: CrumbAction): CrumbRatioUiState = when (action) {
+        is CrumbAction.SelectFormula -> {
+            val found = state.formulas.find { it.id == action.formulaId } ?: state.activeFormula
+            CrumbActionReducer.recalculate(
+                state.copy(
+                    activeFormula = found,
+                    targetTotalWeightG = found.defaultTotalWeightG,
+                    activeTab = if (action.switchToScale) CrumbTab.SCALE else state.activeTab,
+                ),
+            )
         }
+        is CrumbAction.SaveCustomFormula -> {
+            val saved = CrumbActionReducer.buildCustomFormula(state, action)
+            state.copy(formulas = state.formulas + saved)
+        }
+        is CrumbAction.AddJournalEntry -> {
+            val entry = CrumbActionReducer.buildJournalEntry(state, action)
+            state.copy(journalEntries = listOf(entry) + state.journalEntries)
+        }
+        is CrumbAction.RunCrumbDiagnosis -> {
+            val report = CrumbHeuristicAdvisorEngine.diagnose(
+                CrumbDiagnosticRequest(
+                    formulaName = state.activeFormula.name,
+                    trueHydrationPercent = state.breakdown.trueHydrationPercent,
+                    wholeGrainPercent = state.breakdown.wholeGrainPercent,
+                    ambientTempC = state.ddtInput.ambientTempC,
+                    bulkHours = state.diagnosticBulkHours,
+                    starterRatio = StarterRatioPreset.ONE_TWO_TWO,
+                    symptom = state.selectedSymptom,
+                    notes = state.diagnosticNotes,
+                ),
+            )
+            state.copy(diagnosticReport = report)
+        }
+        else -> state
+    }
 }

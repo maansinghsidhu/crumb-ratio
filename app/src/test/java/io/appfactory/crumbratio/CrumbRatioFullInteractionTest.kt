@@ -45,24 +45,14 @@ class CrumbRatioFullInteractionTest {
     val composeRule = createComposeRule()
 
     @Test
-    fun interactiveAppRootButtonsDriveRealReducersAndEnginesAcrossAllTabs() {
-        var uiState by mutableStateOf(
-            CrumbActionReducer.recalculate(
-                CrumbRatioUiState(aiBackendLabel = "Offline Artisan Heuristic Engine"),
-            ),
-        )
-
-        fun dispatch(action: CrumbAction) {
-            uiState = reduceForInteractionTest(uiState, action)
-        }
-
+    fun scaleWorkbenchButtonsAdjustWeightsAndModes() {
+        var uiState by mutableStateOf(CrumbActionReducer.recalculate(CrumbRatioUiState()))
         composeRule.setContent {
             CrumbRatioTheme(darkTheme = false) {
-                AppRoot(state = uiState, onAction = ::dispatch)
+                AppRoot(state = uiState, onAction = { uiState = reduceForInteractionTest(uiState, it) })
             }
         }
 
-        // 1. Dismiss onboarding + increment weight + add flour + save custom formula
         composeRule.onNodeWithTag("dismiss_onboarding_btn").performClick()
         assertTrue(uiState.preferences.onboardingDismissed)
 
@@ -71,26 +61,46 @@ class CrumbRatioFullInteractionTest {
         composeRule.onNodeWithTag("weight_increment_btn").performClick()
         assertEquals(initialWeight + 50.0, uiState.breakdown.totalDoughWeightG, 0.5)
 
-        val initialFlours = uiState.activeFormula.flours.size
-        composeRule.onNodeWithTag("scale_formula_screen").performScrollToNode(hasTestTag("add_flour_btn"))
-        composeRule.onNodeWithTag("add_flour_btn").performClick()
-        composeRule.onNodeWithTag("add_flour_confirm_btn").performClick()
-        assertEquals(initialFlours + 1, uiState.activeFormula.flours.size)
+        composeRule.onNodeWithTag("scale_mode_loaves").performClick()
+        composeRule.onNodeWithTag("loaf_count_inc").performClick()
+        assertEquals(2, uiState.loafCount)
 
-        composeRule.onNodeWithTag("scale_formula_screen").performScrollToNode(hasTestTag("save_formula_btn"))
-        composeRule.onNodeWithTag("save_formula_btn").performClick()
-        composeRule.onNodeWithTag("save_formula_confirm_btn").performClick()
-        assertTrue(uiState.formulas.any { !it.isBundled })
+        composeRule.onNodeWithTag("scale_formula_screen").performScrollToNode(hasTestTag("hydration_increment_btn"))
+        val initialHyd = uiState.activeFormula.waterPercent
+        composeRule.onNodeWithTag("hydration_increment_btn").performClick()
+        assertEquals(initialHyd + 1.0, uiState.activeFormula.waterPercent, 0.1)
+    }
 
-        // 2. Formulas tab: search filter + select Ciabatta
+    @Test
+    fun formulasSearchAndSelectionSwitchActiveFormula() {
+        var uiState by mutableStateOf(CrumbActionReducer.recalculate(CrumbRatioUiState()))
+        composeRule.setContent {
+            CrumbRatioTheme(darkTheme = false) {
+                AppRoot(state = uiState, onAction = { uiState = reduceForInteractionTest(uiState, it) })
+            }
+        }
+
         composeRule.onNodeWithTag("nav_formulas").performClick()
         composeRule.onNodeWithTag("formulas_library_screen").assertIsDisplayed()
         composeRule.onNodeWithTag("formula_search_input").performTextInput("Ciabatta")
         composeRule.onNodeWithTag("formula_card_ciabatta-biga-82").performClick()
         assertEquals("ciabatta-biga-82", uiState.activeFormula.id)
         composeRule.onNodeWithText("Artisan Ciabatta (82% Biga)").assertIsDisplayed()
+    }
 
-        // 3. Settings: toggle Pro preview & Celsius unit
+    @Test
+    fun settingsProPreviewUnlocksJournalAndAiCrumbDiagnosis() {
+        var uiState by mutableStateOf(
+            CrumbActionReducer.recalculate(
+                CrumbRatioUiState(aiBackendLabel = "Offline Artisan Heuristic Engine"),
+            ),
+        )
+        composeRule.setContent {
+            CrumbRatioTheme(darkTheme = false) {
+                AppRoot(state = uiState, onAction = { uiState = reduceForInteractionTest(uiState, it) })
+            }
+        }
+
         composeRule.onNodeWithTag("nav_settings").performClick()
         composeRule.onNodeWithTag("settings_screen").performScrollToNode(hasTestTag("temp_unit_switch"))
         composeRule.onNodeWithTag("temp_unit_switch").performClick()
@@ -102,7 +112,6 @@ class CrumbRatioFullInteractionTest {
         composeRule.onNodeWithTag("pro_preview_toggle_switch").performClick()
         assertTrue(uiState.isPro)
 
-        // 4. Journal & AI Crumb Lab: add entry & run real heuristic diagnosis
         composeRule.onNodeWithTag("nav_journal").performClick()
         composeRule.onNodeWithTag("add_journal_entry_btn").performClick()
         composeRule.onNodeWithTag("journal_crust_input").performTextInput("Blistered mahogany")

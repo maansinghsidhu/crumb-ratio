@@ -102,5 +102,7 @@ appId: io.appfactory.crumbratio
     id: "save_formula_dialog"
 - tapOn:
     id: "save_formula_confirm_btn"
+- tapOn:
+    id: "nav_formulas"
 - assertVisible: "Country Sourdough Boule (Custom)"
 - takeScreenshot: "09_scale_custom_formula_saved"

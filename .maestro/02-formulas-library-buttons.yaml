@@ -56,7 +56,7 @@ appId: io.appfactory.crumbratio
 - scrollUntilVisible:
     element:
       id: "formula_card_ciabatta-biga-82"
-    direction: DOWN
+    direction: UP
     centerElement: true
 - tapOn:
     id: "formula_card_ciabatta-biga-82"

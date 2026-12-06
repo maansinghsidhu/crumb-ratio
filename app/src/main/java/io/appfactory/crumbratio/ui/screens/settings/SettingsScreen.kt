@@ -257,6 +257,7 @@ private fun FossOfflineAccountContent(onExportJson: () -> Unit, onImportJson: ()
     ) {
         OutlinedButton(
             onClick = onExportJson,
+            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
             modifier = Modifier.weight(1f).sizeIn(minHeight = 48.dp).testTag("foss_export_backup_btn"),
         ) {
             Text(
@@ -268,6 +269,7 @@ private fun FossOfflineAccountContent(onExportJson: () -> Unit, onImportJson: ()
         }
         OutlinedButton(
             onClick = onImportJson,
+            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
             modifier = Modifier.weight(1f).sizeIn(minHeight = 48.dp).testTag("foss_import_backup_btn"),
         ) {
             Text(

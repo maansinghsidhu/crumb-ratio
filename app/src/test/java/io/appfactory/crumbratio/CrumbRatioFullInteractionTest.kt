@@ -150,6 +150,32 @@ class CrumbRatioFullInteractionTest {
 
     private fun reduceForInteractionTest(state: CrumbRatioUiState, action: CrumbAction): CrumbRatioUiState =
         when (action) {
+            is CrumbAction.SelectTab,
+            is CrumbAction.SelectBakeSubTab,
+            is CrumbAction.SelectJournalSubTab,
+            is CrumbAction.DismissOnboarding,
+            is CrumbAction.SetUseCelsius,
+            is CrumbAction.SetPreviewTier,
+            -> reduceNavAndPrefs(state, action)
+            is CrumbAction.SelectFormula,
+            is CrumbAction.SaveCustomFormula,
+            is CrumbAction.AddJournalEntry,
+            is CrumbAction.RunCrumbDiagnosis,
+            -> reduceDomainAndAi(state, action)
+            is CrumbAction.SetSearchQuery,
+            is CrumbAction.SetCategoryFilter,
+            is CrumbAction.UpdateDdt,
+            is CrumbAction.ApplyMixerPreset,
+            is CrumbAction.UpdateReverseSchedule,
+            is CrumbAction.SelectSymptom,
+            is CrumbAction.AdjustDiagnosticBulkHours,
+            is CrumbAction.SetDiagnosticNotes,
+            -> CrumbActionReducer.reduceBakeMath(state, action)
+            else -> CrumbActionReducer.reduceScaling(state, action)
+        }
+
+    private fun reduceNavAndPrefs(state: CrumbRatioUiState, action: CrumbAction): CrumbRatioUiState =
+        when (action) {
             is CrumbAction.SelectTab -> state.copy(activeTab = action.tab)
             is CrumbAction.SelectBakeSubTab -> state.copy(activeBakeSubTab = action.subTab)
             is CrumbAction.SelectJournalSubTab -> state.copy(activeJournalSubTab = action.subTab)
@@ -158,6 +184,11 @@ class CrumbRatioFullInteractionTest {
             is CrumbAction.SetUseCelsius ->
                 state.copy(preferences = state.preferences.copy(useCelsius = action.useCelsius))
             is CrumbAction.SetPreviewTier -> state.copy(tier = action.tier)
+            else -> state
+        }
+
+    private fun reduceDomainAndAi(state: CrumbRatioUiState, action: CrumbAction): CrumbRatioUiState =
+        when (action) {
             is CrumbAction.SelectFormula -> {
                 val found = state.formulas.find { it.id == action.formulaId } ?: state.activeFormula
                 CrumbActionReducer.recalculate(
@@ -191,15 +222,6 @@ class CrumbRatioFullInteractionTest {
                 )
                 state.copy(diagnosticReport = report)
             }
-            is CrumbAction.SetSearchQuery,
-            is CrumbAction.SetCategoryFilter,
-            is CrumbAction.UpdateDdt,
-            is CrumbAction.ApplyMixerPreset,
-            is CrumbAction.UpdateReverseSchedule,
-            is CrumbAction.SelectSymptom,
-            is CrumbAction.AdjustDiagnosticBulkHours,
-            is CrumbAction.SetDiagnosticNotes,
-            -> CrumbActionReducer.reduceBakeMath(state, action)
-            else -> CrumbActionReducer.reduceScaling(state, action)
+            else -> state
         }
 }

@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -449,8 +450,9 @@ private fun ActiveFoldActionButtons(isPaused: Boolean, onAction: (CrumbAction) -
         ) {
             val icon = if (isPaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause
             Icon(imageVector = icon, contentDescription = null)
+            Spacer(modifier = Modifier.width(6.dp))
             Text(
-                " " + stringResource(if (isPaused) R.string.action_resume else R.string.action_pause),
+                stringResource(if (isPaused) R.string.action_resume else R.string.action_pause),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

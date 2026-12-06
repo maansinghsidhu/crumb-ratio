@@ -15,12 +15,14 @@ appId: io.appfactory.crumbratio
     element:
       id: "plan_card_monthly"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "plan_card_monthly"
 - scrollUntilVisible:
     element:
       id: "subscription_primary_cta"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "subscription_primary_cta"
 - scrollUntilVisible:
@@ -33,12 +35,14 @@ appId: io.appfactory.crumbratio
     element:
       id: "restore_purchases_btn"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "restore_purchases_btn"
 - scrollUntilVisible:
     element:
       id: "subscription_privacy_btn"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "subscription_privacy_btn"
 - assertVisible:
@@ -56,18 +60,21 @@ appId: io.appfactory.crumbratio
     element:
       id: "temp_unit_switch"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "temp_unit_switch"
 - scrollUntilVisible:
     element:
       id: "dynamic_color_switch"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "dynamic_color_switch"
 - scrollUntilVisible:
     element:
       id: "theme_chip_dark"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "theme_chip_dark"
 - takeScreenshot: "32_settings_dark_dynamic_fahrenheit"
@@ -75,6 +82,7 @@ appId: io.appfactory.crumbratio
     element:
       id: "settings_language_card"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "settings_language_card"
 - assertVisible:
@@ -86,6 +94,7 @@ appId: io.appfactory.crumbratio
     element:
       id: "import_json_btn"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "import_json_btn"
 - assertVisible:
@@ -96,6 +105,7 @@ appId: io.appfactory.crumbratio
     element:
       id: "clear_cache_btn"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "clear_cache_btn"
 - assertVisible:
@@ -107,6 +117,7 @@ appId: io.appfactory.crumbratio
     element:
       id: "oss_licenses_btn"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "oss_licenses_btn"
 - assertVisible:
@@ -117,12 +128,14 @@ appId: io.appfactory.crumbratio
     element:
       id: "developer_preview_header"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "developer_preview_header"
 - scrollUntilVisible:
     element:
       id: "pro_preview_toggle_switch"
     direction: DOWN
+    centerElement: true
 - assertVisible:
     id: "pro_preview_toggle_switch"
 - tapOn:

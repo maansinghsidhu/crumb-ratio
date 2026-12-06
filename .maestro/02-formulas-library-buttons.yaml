@@ -48,7 +48,8 @@ appId: io.appfactory.crumbratio
 - scrollUntilVisible:
     element:
       id: "favorite_btn_tartine-high-hydration-batard"
-    direction: UP
+    direction: DOWN
+    centerElement: true
 - tapOn:
     id: "favorite_btn_tartine-high-hydration-batard"
 - takeScreenshot: "13_formulas_favorite_toggled"
@@ -56,6 +57,7 @@ appId: io.appfactory.crumbratio
     element:
       id: "formula_card_ciabatta-biga-82"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "formula_card_ciabatta-biga-82"
 - assertVisible: "Artisan Ciabatta (82% Biga)"

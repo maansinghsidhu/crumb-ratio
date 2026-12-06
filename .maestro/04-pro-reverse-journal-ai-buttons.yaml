@@ -25,14 +25,16 @@ appId: io.appfactory.crumbratio
     element:
       id: "log_starter_feed_btn"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "starter_ratio_one_three_three"
 - tapOn:
     id: "log_starter_feed_btn"
 - scrollUntilVisible:
-    element: "25g / 75g"
+    element: ".*25g / 75g.*"
     direction: DOWN
-- assertVisible: "25g / 75g"
+    centerElement: true
+- assertVisible: ".*25g / 75g.*"
 - takeScreenshot: "24_starter_feed_logged"
 - tapOn:
     id: "nav_journal"
@@ -55,9 +57,10 @@ appId: io.appfactory.crumbratio
 - tapOn:
     id: "save_journal_entry_btn"
 - scrollUntilVisible:
-    element: "60% RH"
+    element: ".*60% RH.*"
     direction: DOWN
-- assertVisible: "60% RH"
+    centerElement: true
+- assertVisible: ".*60% RH.*"
 - takeScreenshot: "27_journal_entry_saved"
 - tapOn:
     id: "journal_subtab_ai"
@@ -67,12 +70,14 @@ appId: io.appfactory.crumbratio
     element:
       id: "run_ai_diagnosis_btn"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "run_ai_diagnosis_btn"
 - scrollUntilVisible:
     element:
       id: "ai_diagnosis_report_card"
     direction: DOWN
+    centerElement: true
 - assertVisible:
     id: "ai_diagnosis_report_card"
 - takeScreenshot: "28_ai_crumb_lab_diagnosed"

@@ -19,6 +19,7 @@ appId: io.appfactory.crumbratio
     element:
       id: "mixer_preset_spiral_mixer"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "mixer_preset_spiral_mixer"
 - tapOn:

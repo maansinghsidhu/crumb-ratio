@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -156,8 +157,9 @@ private fun BakeJournalSection(state: CrumbRatioUiState, onAction: (CrumbAction)
                     modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp).testTag("add_journal_entry_btn"),
                 ) {
                     Icon(Icons.Rounded.Add, contentDescription = null)
+                    Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        " " + stringResource(R.string.action_log_bake_for, state.activeFormula.name),
+                        stringResource(R.string.action_log_bake_for, state.activeFormula.name),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )

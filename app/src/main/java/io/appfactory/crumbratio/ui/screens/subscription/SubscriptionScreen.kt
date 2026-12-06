@@ -531,6 +531,7 @@ private fun SubscriptionActionsSection(
                 Text(stringResource(R.string.action_privacy_policy))
             }
         }
+        Spacer(modifier = Modifier.height(24.dp))
     }
 }
 

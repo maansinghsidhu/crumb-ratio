@@ -104,9 +104,7 @@ fun HydrationCompositionWheel(breakdown: ScaledFormulaBreakdown, modifier: Modif
             modifier =
             Modifier
                 .size(220.dp)
-                .clearAndSetSemantics {
-                    contentDescription = wheelDescription
-                }.pointerInput(Unit) {
+                .pointerInput(Unit) {
                     detectTapGestures { offset ->
                         val hit = hitTestSlice(offset, size.width / 2f, size.height / 2f, latestSlices)
                         if (hit >= 0) {
@@ -125,6 +123,7 @@ fun HydrationCompositionWheel(breakdown: ScaledFormulaBreakdown, modifier: Modif
                 breakdown = breakdown,
                 selectedSliceIndex = selectedSliceIndex,
                 animatedHydrationSweep = animatedHydrationSweep,
+                wheelDescription = wheelDescription,
             )
             WheelCenterReadout(
                 breakdown = breakdown,
@@ -146,13 +145,20 @@ fun HydrationCompositionWheel(breakdown: ScaledFormulaBreakdown, modifier: Modif
 }
 
 @Composable
-private fun WheelCanvas(breakdown: ScaledFormulaBreakdown, selectedSliceIndex: Int, animatedHydrationSweep: Float) {
+private fun WheelCanvas(
+    breakdown: ScaledFormulaBreakdown,
+    selectedSliceIndex: Int,
+    animatedHydrationSweep: Float,
+    wheelDescription: String,
+) {
     val trackColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f)
     val primaryColor = MaterialTheme.colorScheme.primary
     val secondaryColor = MaterialTheme.colorScheme.secondary
     val surfaceWell = MaterialTheme.colorScheme.surfaceContainerLowest
 
-    Canvas(modifier = Modifier.size(220.dp)) {
+    Canvas(
+        modifier = Modifier.size(220.dp).clearAndSetSemantics { contentDescription = wheelDescription },
+    ) {
         val outerStroke = 18.dp.toPx()
         val innerStroke = 11.dp.toPx()
         val outerInset = outerStroke / 2f + 6.dp.toPx()

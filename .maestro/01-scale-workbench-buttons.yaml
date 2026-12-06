@@ -18,6 +18,7 @@ appId: io.appfactory.crumbratio
     element:
       id: "weight_increment_btn"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "weight_increment_btn"
 - tapOn:
@@ -38,6 +39,7 @@ appId: io.appfactory.crumbratio
     element:
       id: "pan_preset_banneton_10_oval"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "pan_preset_banneton_10_oval"
 - takeScreenshot: "05_scale_pan_banneton_mode"
@@ -45,6 +47,7 @@ appId: io.appfactory.crumbratio
     element:
       id: "hydration_increment_btn"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "hydration_increment_btn"
 - assertVisible: "76%"
@@ -52,6 +55,7 @@ appId: io.appfactory.crumbratio
     element:
       id: "salt_increment_btn"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "salt_increment_btn"
 - assertVisible: "2.1%"
@@ -60,6 +64,7 @@ appId: io.appfactory.crumbratio
     element:
       id: "preferment_chip_biga"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "preferment_chip_biga"
 - assertVisible:
@@ -71,6 +76,7 @@ appId: io.appfactory.crumbratio
     element:
       id: "add_flour_btn"
     direction: DOWN
+    centerElement: true
 - tapOn:
     id: "add_flour_btn"
 - assertVisible:
@@ -82,12 +88,14 @@ appId: io.appfactory.crumbratio
 - scrollUntilVisible:
     element: "Spelt / Einkorn"
     direction: DOWN
+    centerElement: true
 - assertVisible: "Spelt / Einkorn"
 - takeScreenshot: "08_scale_flour_added"
 - scrollUntilVisible:
     element:
       id: "save_formula_btn"
     direction: UP
+    centerElement: true
 - tapOn:
     id: "save_formula_btn"
 - assertVisible:

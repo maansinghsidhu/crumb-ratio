@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -11,6 +13,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
@@ -116,8 +119,10 @@ class CrumbRatioFullInteractionTest {
         composeRule.onNodeWithTag("compare_chip_a").performClick()
         composeRule.onNodeWithTag("compare_chip_b").performClick()
         assertEquals("tartine-high-hydration-batard", uiState.compareFormulaIdA)
+        assertTrue(uiState.compareFormulaIdB.isNotBlank() && uiState.compareFormulaIdB != "tartine-high-hydration-batard")
 
-        composeRule.onNodeWithTag("journal_subtab_ai").performClick()
+        composeRule.onNodeWithTag("journal_subtab_ai").assertIsDisplayed().assertHasClickAction()
+        composeRule.onNodeWithTag("journal_subtab_ai").performSemanticsAction(SemanticsActions.OnClick)
         assertEquals(JournalSubTab.AI_LAB, uiState.activeJournalSubTab)
         composeRule.onNodeWithTag("ai_lab_list").performScrollToNode(hasTestTag("symptom_chip_dense_flat"))
         composeRule.onNodeWithTag("symptom_chip_dense_flat").performClick()

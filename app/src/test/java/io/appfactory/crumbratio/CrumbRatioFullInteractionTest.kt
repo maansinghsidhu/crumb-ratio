@@ -113,13 +113,13 @@ class CrumbRatioFullInteractionTest {
         assertTrue(uiState.isPro)
 
         composeRule.onNodeWithTag("nav_journal").performClick()
-        composeRule.onNodeWithTag("add_journal_entry_btn").performClick()
-        composeRule.onNodeWithTag("journal_rating_dec").performClick()
-        composeRule.onNodeWithTag("save_journal_entry_btn").performClick()
-        assertEquals(1, uiState.journalEntries.size)
-        assertEquals(4, uiState.journalEntries.first().crumbRating)
+        composeRule.onNodeWithTag("compare_chip_a").performClick()
+        composeRule.onNodeWithTag("compare_chip_b").performClick()
+        assertEquals("tartine-high-hydration-batard", uiState.compareFormulaIdA)
 
         composeRule.onNodeWithTag("journal_subtab_ai").performClick()
+        composeRule.onNodeWithTag("symptom_chip_dense_flat").performClick()
+        composeRule.onNodeWithTag("ai_bulk_inc").performClick()
         composeRule.onNodeWithTag("run_ai_diagnosis_btn").performScrollTo().performClick()
         composeRule.onNodeWithTag("ai_diagnosis_report_card").assertIsDisplayed()
         assertTrue(uiState.diagnosticReport?.immediateFixes?.isNotEmpty() == true)
@@ -174,6 +174,7 @@ class CrumbRatioFullInteractionTest {
             -> reduceDomainAndAi(state, action)
             is CrumbAction.SetSearchQuery,
             is CrumbAction.SetCategoryFilter,
+            is CrumbAction.SetCompareFormulas,
             is CrumbAction.UpdateDdt,
             is CrumbAction.ApplyMixerPreset,
             is CrumbAction.UpdateReverseSchedule,

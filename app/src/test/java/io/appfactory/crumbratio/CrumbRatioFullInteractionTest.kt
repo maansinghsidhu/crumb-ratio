@@ -10,7 +10,6 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.room.Room
@@ -26,6 +25,7 @@ import io.appfactory.crumbratio.ui.CrumbAction
 import io.appfactory.crumbratio.ui.CrumbActionReducer
 import io.appfactory.crumbratio.ui.CrumbRatioUiState
 import io.appfactory.crumbratio.ui.CrumbTab
+import io.appfactory.crumbratio.ui.JournalSubTab
 import io.appfactory.crumbratio.ui.theme.CrumbRatioTheme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -118,9 +118,14 @@ class CrumbRatioFullInteractionTest {
         assertEquals("tartine-high-hydration-batard", uiState.compareFormulaIdA)
 
         composeRule.onNodeWithTag("journal_subtab_ai").performClick()
+        assertEquals(JournalSubTab.AI_LAB, uiState.activeJournalSubTab)
+        composeRule.onNodeWithTag("ai_lab_list").performScrollToNode(hasTestTag("symptom_chip_dense_flat"))
         composeRule.onNodeWithTag("symptom_chip_dense_flat").performClick()
+        composeRule.onNodeWithTag("ai_lab_list").performScrollToNode(hasTestTag("ai_bulk_inc"))
         composeRule.onNodeWithTag("ai_bulk_inc").performClick()
-        composeRule.onNodeWithTag("run_ai_diagnosis_btn").performScrollTo().performClick()
+        composeRule.onNodeWithTag("ai_lab_list").performScrollToNode(hasTestTag("run_ai_diagnosis_btn"))
+        composeRule.onNodeWithTag("run_ai_diagnosis_btn").performClick()
+        composeRule.onNodeWithTag("ai_lab_list").performScrollToNode(hasTestTag("ai_diagnosis_report_card"))
         composeRule.onNodeWithTag("ai_diagnosis_report_card").assertIsDisplayed()
         assertTrue(uiState.diagnosticReport?.immediateFixes?.isNotEmpty() == true)
     }

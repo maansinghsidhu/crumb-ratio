@@ -382,7 +382,7 @@ private fun CompareMetricRow(metric: String, valA: String, valB: String) {
 @Composable
 private fun AiCrumbLabSection(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit) {
     LazyColumn(
-        modifier = Modifier.imePadding(),
+        modifier = Modifier.imePadding().testTag("ai_lab_list"),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {

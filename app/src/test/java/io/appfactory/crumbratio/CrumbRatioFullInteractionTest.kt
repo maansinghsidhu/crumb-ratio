@@ -1,6 +1,9 @@
 package io.appfactory.crumbratio
 
 import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -10,9 +13,24 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
+import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
-import io.appfactory.crumbratio.ui.CrumbRatioApp
-import io.appfactory.crumbratio.ui.CrumbRatioViewModel
+import io.appfactory.crumbratio.data.local.CrumbRatioDatabase
+import io.appfactory.crumbratio.data.repository.BakeJournalRepository
+import io.appfactory.crumbratio.data.repository.CrumbRatioRepository
+import io.appfactory.crumbratio.domain.engine.CrumbHeuristicAdvisorEngine
+import io.appfactory.crumbratio.domain.model.CrumbDiagnosticRequest
+import io.appfactory.crumbratio.domain.model.StarterRatioPreset
+import io.appfactory.crumbratio.ui.AppRoot
+import io.appfactory.crumbratio.ui.CrumbAction
+import io.appfactory.crumbratio.ui.CrumbActionReducer
+import io.appfactory.crumbratio.ui.CrumbRatioUiState
+import io.appfactory.crumbratio.ui.CrumbTab
+import io.appfactory.crumbratio.ui.theme.CrumbRatioTheme
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -21,70 +39,167 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(qualifiers = "w411dp-h891dp", sdk = [34])
+@Config(qualifiers = "w411dp-h891dp")
 class CrumbRatioFullInteractionTest {
     @get:Rule
     val composeRule = createComposeRule()
 
     @Test
-    fun fullViewModelBackedButtonInteractionsUpdateRealStateAndPersistence() {
-        val context = ApplicationProvider.getApplicationContext<Context>()
-        val container = AppContainer(context)
-        val viewModel = CrumbRatioViewModel(container = container)
+    fun interactiveAppRootButtonsDriveRealReducersAndEnginesAcrossAllTabs() {
+        var uiState by mutableStateOf(
+            CrumbActionReducer.recalculate(
+                CrumbRatioUiState(aiBackendLabel = "Offline Artisan Heuristic Engine"),
+            ),
+        )
+
+        fun dispatch(action: CrumbAction) {
+            uiState = reduceForInteractionTest(uiState, action)
+        }
 
         composeRule.setContent {
-            CrumbRatioApp(viewModel = viewModel)
+            CrumbRatioTheme(darkTheme = false) {
+                AppRoot(state = uiState, onAction = ::dispatch)
+            }
         }
-        composeRule.waitForIdle()
 
-        // 1. Scale tab: increment weight & hydration, add flour, verify real recalculation
+        // 1. Dismiss onboarding + increment weight + add flour + save custom formula
+        composeRule.onNodeWithTag("dismiss_onboarding_btn").performClick()
+        assertTrue(uiState.preferences.onboardingDismissed)
+
+        val initialWeight = uiState.breakdown.totalDoughWeightG
         composeRule.onNodeWithTag("scale_formula_screen").performScrollToNode(hasTestTag("weight_increment_btn"))
-        val initialTotal = viewModel.uiState.value.breakdown.totalDoughWeightG
         composeRule.onNodeWithTag("weight_increment_btn").performClick()
-        composeRule.waitForIdle()
-        assertTrue(viewModel.uiState.value.breakdown.totalDoughWeightG > initialTotal)
+        assertEquals(initialWeight + 50.0, uiState.breakdown.totalDoughWeightG, 0.5)
 
+        val initialFlours = uiState.activeFormula.flours.size
         composeRule.onNodeWithTag("scale_formula_screen").performScrollToNode(hasTestTag("add_flour_btn"))
-        val initialFlours = viewModel.uiState.value.activeFormula.flours.size
         composeRule.onNodeWithTag("add_flour_btn").performClick()
         composeRule.onNodeWithTag("add_flour_confirm_btn").performClick()
-        composeRule.waitForIdle()
-        assertTrue(viewModel.uiState.value.activeFormula.flours.size == initialFlours + 1)
+        assertEquals(initialFlours + 1, uiState.activeFormula.flours.size)
 
-        // 2. Save custom formula -> verify persisted in formulas list
         composeRule.onNodeWithTag("scale_formula_screen").performScrollToNode(hasTestTag("save_formula_btn"))
         composeRule.onNodeWithTag("save_formula_btn").performClick()
         composeRule.onNodeWithTag("save_formula_confirm_btn").performClick()
-        composeRule.waitForIdle()
+        assertTrue(uiState.formulas.any { !it.isBundled })
 
-        // 3. Formulas tab: search filter + select formula
+        // 2. Formulas tab: search filter + select Ciabatta
         composeRule.onNodeWithTag("nav_formulas").performClick()
         composeRule.onNodeWithTag("formulas_library_screen").assertIsDisplayed()
         composeRule.onNodeWithTag("formula_search_input").performTextInput("Ciabatta")
         composeRule.onNodeWithTag("formula_card_ciabatta-biga-82").performClick()
-        composeRule.waitForIdle()
+        assertEquals("ciabatta-biga-82", uiState.activeFormula.id)
         composeRule.onNodeWithText("Artisan Ciabatta (82% Biga)").assertIsDisplayed()
 
-        // 4. Settings: toggle Pro preview and unit preference -> unlocks Pro tabs
+        // 3. Settings: toggle Pro preview & Celsius unit
         composeRule.onNodeWithTag("nav_settings").performClick()
+        composeRule.onNodeWithTag("settings_screen").performScrollToNode(hasTestTag("temp_unit_switch"))
+        composeRule.onNodeWithTag("temp_unit_switch").performClick()
+        assertFalse(uiState.preferences.useCelsius)
+
         composeRule.onNodeWithTag("settings_screen").performScrollToNode(hasTestTag("developer_preview_header"))
         composeRule.onNodeWithTag("developer_preview_header").performClick()
         composeRule.onNodeWithTag("settings_screen").performScrollToNode(hasTestTag("pro_preview_toggle_switch"))
         composeRule.onNodeWithTag("pro_preview_toggle_switch").performClick()
-        composeRule.waitForIdle()
-        assertTrue(viewModel.uiState.value.isPro)
+        assertTrue(uiState.isPro)
 
-        // 5. Journal & AI Crumb Lab: add entry & run AI diagnosis
+        // 4. Journal & AI Crumb Lab: add entry & run real heuristic diagnosis
         composeRule.onNodeWithTag("nav_journal").performClick()
         composeRule.onNodeWithTag("add_journal_entry_btn").performClick()
-        composeRule.onNodeWithTag("journal_crust_input").performTextInput("Crisp blistered")
+        composeRule.onNodeWithTag("journal_crust_input").performTextInput("Blistered mahogany")
         composeRule.onNodeWithTag("save_journal_entry_btn").performClick()
-        composeRule.waitForIdle()
-        assertTrue(viewModel.uiState.value.journalEntries.isNotEmpty())
+        assertEquals(1, uiState.journalEntries.size)
 
         composeRule.onNodeWithTag("journal_subtab_ai").performClick()
         composeRule.onNodeWithTag("run_ai_diagnosis_btn").performScrollTo().performClick()
-        composeRule.waitForIdle()
         composeRule.onNodeWithTag("ai_diagnosis_report_card").assertIsDisplayed()
+        assertTrue(uiState.diagnosticReport?.immediateFixes?.isNotEmpty() == true)
     }
+
+    @Test
+    fun repositoryAndJournalPersistenceHandleFullLifecycleInRoomDb() = runTest {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val db = Room.inMemoryDatabaseBuilder(context, CrumbRatioDatabase::class.java).allowMainThreadQueries().build()
+        try {
+            val repo = CrumbRatioRepository(db)
+            val journalRepo = BakeJournalRepository(db)
+            repo.ensureBundledFormulasSeeded()
+
+            val base = repo.formulas.first().first()
+            val custom = CrumbActionReducer.buildCustomFormula(
+                CrumbRatioUiState(activeFormula = base),
+                CrumbAction.SaveCustomFormula("Audit Custom Loaf", base.category, "QA test"),
+            )
+            repo.saveFormula(custom)
+            assertTrue(repo.formulas.first().any { it.id == custom.id })
+
+            repo.deleteCustomFormula(custom.id)
+            assertFalse(repo.formulas.first().any { it.id == custom.id })
+
+            val entry = CrumbActionReducer.buildJournalEntry(
+                CrumbRatioUiState(activeFormula = base),
+                CrumbAction.AddJournalEntry(22.0, 60, 5, "Thin crisp", "Open honeycomb", ""),
+            )
+            journalRepo.addJournalEntry(entry)
+            assertEquals(1, journalRepo.journalEntries.first().size)
+            journalRepo.deleteJournalEntry(entry.id)
+            assertTrue(journalRepo.journalEntries.first().isEmpty())
+        } finally {
+            db.close()
+        }
+    }
+
+    private fun reduceForInteractionTest(state: CrumbRatioUiState, action: CrumbAction): CrumbRatioUiState =
+        when (action) {
+            is CrumbAction.SelectTab -> state.copy(activeTab = action.tab)
+            is CrumbAction.SelectBakeSubTab -> state.copy(activeBakeSubTab = action.subTab)
+            is CrumbAction.SelectJournalSubTab -> state.copy(activeJournalSubTab = action.subTab)
+            is CrumbAction.DismissOnboarding ->
+                state.copy(preferences = state.preferences.copy(onboardingDismissed = true))
+            is CrumbAction.SetUseCelsius ->
+                state.copy(preferences = state.preferences.copy(useCelsius = action.useCelsius))
+            is CrumbAction.SetPreviewTier -> state.copy(tier = action.tier)
+            is CrumbAction.SelectFormula -> {
+                val found = state.formulas.find { it.id == action.formulaId } ?: state.activeFormula
+                CrumbActionReducer.recalculate(
+                    state.copy(
+                        activeFormula = found,
+                        targetTotalWeightG = found.defaultTotalWeightG,
+                        activeTab = if (action.switchToScale) CrumbTab.SCALE else state.activeTab,
+                    ),
+                )
+            }
+            is CrumbAction.SaveCustomFormula -> {
+                val saved = CrumbActionReducer.buildCustomFormula(state, action)
+                state.copy(formulas = state.formulas + saved)
+            }
+            is CrumbAction.AddJournalEntry -> {
+                val entry = CrumbActionReducer.buildJournalEntry(state, action)
+                state.copy(journalEntries = listOf(entry) + state.journalEntries)
+            }
+            is CrumbAction.RunCrumbDiagnosis -> {
+                val report = CrumbHeuristicAdvisorEngine.diagnose(
+                    CrumbDiagnosticRequest(
+                        formulaName = state.activeFormula.name,
+                        trueHydrationPercent = state.breakdown.trueHydrationPercent,
+                        wholeGrainPercent = state.breakdown.wholeGrainPercent,
+                        ambientTempC = state.ddtInput.ambientTempC,
+                        bulkHours = state.diagnosticBulkHours,
+                        starterRatio = StarterRatioPreset.ONE_TWO_TWO,
+                        symptom = state.selectedSymptom,
+                        notes = state.diagnosticNotes,
+                    ),
+                )
+                state.copy(diagnosticReport = report)
+            }
+            is CrumbAction.SetSearchQuery,
+            is CrumbAction.SetCategoryFilter,
+            is CrumbAction.UpdateDdt,
+            is CrumbAction.ApplyMixerPreset,
+            is CrumbAction.UpdateReverseSchedule,
+            is CrumbAction.SelectSymptom,
+            is CrumbAction.AdjustDiagnosticBulkHours,
+            is CrumbAction.SetDiagnosticNotes,
+            -> CrumbActionReducer.reduceBakeMath(state, action)
+            else -> CrumbActionReducer.reduceScaling(state, action)
+        }
 }

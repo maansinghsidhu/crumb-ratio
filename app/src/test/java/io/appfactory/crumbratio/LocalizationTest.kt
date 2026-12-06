@@ -58,9 +58,13 @@ class LocalizationTest {
             val appName = localized.getString(R.string.app_name)
             val settingsTitle = localized.getString(R.string.nav_settings)
             val langTitle = localized.getString(R.string.settings_language_title)
+            val prefSummary = localized.getString(R.string.ledger_preferment_summary_format, "Levain", "100.0")
+            val tooLargeMsg = localized.getString(R.string.status_import_too_large)
             assertFalse("Blank app_name for ${locale.languageTag}", appName.isBlank())
             assertFalse("Blank nav_settings for ${locale.languageTag}", settingsTitle.isBlank())
             assertFalse("Blank settings_language_title for ${locale.languageTag}", langTitle.isBlank())
+            assertTrue("Missing 100.0 in prefSummary for ${locale.languageTag}", prefSummary.contains("100.0"))
+            assertFalse("Blank status_import_too_large for ${locale.languageTag}", tooLargeMsg.isBlank())
             assertNotEquals("Untranslated nav_settings for ${locale.languageTag}", enSettings, settingsTitle)
         }
     }

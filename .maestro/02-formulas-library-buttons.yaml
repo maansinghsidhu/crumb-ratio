@@ -1,0 +1,64 @@
+appId: io.appfactory.crumbratio
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "dismiss_onboarding_btn"
+    optional: true
+- tapOn:
+    id: "save_formula_btn"
+- tapOn:
+    id: "save_formula_confirm_btn"
+- tapOn:
+    id: "nav_formulas"
+- assertVisible:
+    id: "formulas_library_screen"
+- takeScreenshot: "10_formulas_library_list"
+- tapOn:
+    id: "category_filter_rustic"
+- scrollUntilVisible:
+    element:
+      id: "formula_card_ciabatta-biga-82"
+    direction: DOWN
+- assertVisible:
+    id: "formula_card_ciabatta-biga-82"
+- takeScreenshot: "11_formulas_category_rustic"
+- scrollUntilVisible:
+    element:
+      id: "category_filter_all"
+    direction: UP
+- tapOn:
+    id: "category_filter_all"
+- tapOn:
+    id: "formula_search_input"
+- inputText: "NonExistentLoaf"
+- hideKeyboard
+- assertVisible:
+    id: "clear_formula_filters_btn"
+- tapOn:
+    id: "clear_formula_filters_btn"
+- assertVisible:
+    id: "formula_card_country-sourdough-boule"
+- takeScreenshot: "12_formulas_search_cleared"
+- scrollUntilVisible:
+    element: "Country Sourdough Boule (Custom)"
+    direction: DOWN
+- tapOn: "Delete custom formula"
+- assertNotVisible: "Country Sourdough Boule (Custom)"
+- scrollUntilVisible:
+    element:
+      id: "favorite_btn_tartine-high-hydration-batard"
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: "favorite_btn_tartine-high-hydration-batard"
+- takeScreenshot: "13_formulas_favorite_toggled"
+- scrollUntilVisible:
+    element:
+      id: "formula_card_ciabatta-biga-82"
+    direction: UP
+    centerElement: true
+- tapOn:
+    id: "formula_card_ciabatta-biga-82"
+- assertVisible: "Artisan Ciabatta (82% Biga)"
+- takeScreenshot: "14_formulas_selected_ciabatta"

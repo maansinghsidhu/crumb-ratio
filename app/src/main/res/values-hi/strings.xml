@@ -165,6 +165,7 @@
     <string name="weights_ledger_title">बेकर वज़न तालिका</string>
     <string name="weights_ledger_subtitle">कुल बेकर %%: %1$s%% · साबुत अनाज: %2$d%%</string>
     <string name="ledger_water_direct">पानी (डायरेक्ट मिक्स)</string>
+    <string name="ledger_preferment_summary_format">%1$s (%2$s%% नमी)</string>
     <string name="ledger_preferment_flour">  ↳ प्री-फ़र्मेंट आटा</string>
     <string name="ledger_preferment_water">  ↳ प्री-फ़र्मेंट पानी</string>
     <string name="ledger_fine_sea_salt">महीन समुद्री नमक</string>
@@ -437,6 +438,7 @@
     <string name="status_logged_starter">%1$s स्टार्टर फ़ीडिंग दर्ज की गई।</string>
     <string name="status_saved_formula">\'%1$s\' लाइब्रेरी में सहेजा गया।</string>
     <string name="status_imported_formulas">%1$d फ़ॉर्मूला(ए) आयात किए गए।</string>
+    <string name="status_import_too_large">JSON पैक 512 KB की सीमा से अधिक है।</string>
     <string name="status_import_failed">आयात विफल: %1$s</string>
     <string name="status_added_journal">क्रम्ब जर्नल में बेक जोड़ा गया।</string>
     <string name="status_pro_restored">क्रम्रेशियो Pro प्लान बहाल हुआ।</string>

@@ -1,0 +1,144 @@
+appId: io.appfactory.crumbratio
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "nav_settings"
+- assertVisible:
+    id: "foss_offline_card"
+- takeScreenshot: "29_settings_top"
+- tapOn:
+    id: "open_subscription_btn"
+- assertVisible:
+    id: "subscription_screen"
+- scrollUntilVisible:
+    element:
+      id: "plan_card_monthly"
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: "plan_card_monthly"
+- scrollUntilVisible:
+    element:
+      id: "subscription_primary_cta"
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: "subscription_primary_cta"
+- scrollUntilVisible:
+    element:
+      id: "subscription_back_btn"
+    direction: UP
+- assertVisible: "ACTIVE PLAN: PRO"
+- takeScreenshot: "30_subscription_pro_preview"
+- scrollUntilVisible:
+    element:
+      id: "restore_purchases_btn"
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: "restore_purchases_btn"
+- scrollUntilVisible:
+    element:
+      id: "subscription_privacy_btn"
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: "subscription_privacy_btn"
+- assertVisible:
+    id: "legal_document_dialog"
+- takeScreenshot: "31_subscription_legal_dialog"
+- tapOn:
+    id: "legal_dialog_close_btn"
+- scrollUntilVisible:
+    element:
+      id: "subscription_back_btn"
+    direction: UP
+- tapOn:
+    id: "subscription_back_btn"
+- scrollUntilVisible:
+    element:
+      id: "temp_unit_switch"
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: "temp_unit_switch"
+- scrollUntilVisible:
+    element:
+      id: "dynamic_color_switch"
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: "dynamic_color_switch"
+- scrollUntilVisible:
+    element:
+      id: "theme_chip_dark"
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: "theme_chip_dark"
+- takeScreenshot: "32_settings_dark_dynamic_fahrenheit"
+- scrollUntilVisible:
+    element:
+      id: "settings_language_card"
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: "settings_language_card"
+- assertVisible:
+    id: "language_picker_dialog"
+- takeScreenshot: "33_settings_language_dialog"
+- tapOn:
+    id: "language_cancel_btn"
+- scrollUntilVisible:
+    element:
+      id: "import_json_btn"
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: "import_json_btn"
+- assertVisible:
+    id: "import_json_dialog"
+- tapOn:
+    id: "cancel_import_json_btn"
+- scrollUntilVisible:
+    element:
+      id: "clear_cache_btn"
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: "clear_cache_btn"
+- assertVisible:
+    id: "clear_cache_dialog"
+- tapOn:
+    id: "confirm_clear_cache_btn"
+- takeScreenshot: "34_settings_import_clear_cache"
+- scrollUntilVisible:
+    element:
+      id: "oss_licenses_btn"
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: "oss_licenses_btn"
+- assertVisible:
+    id: "legal_document_dialog"
+- tapOn:
+    id: "legal_dialog_close_btn"
+- scrollUntilVisible:
+    element:
+      id: "developer_preview_header"
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: "developer_preview_header"
+- scrollUntilVisible:
+    element:
+      id: "pro_preview_toggle_switch"
+    direction: DOWN
+    centerElement: true
+- assertVisible:
+    id: "pro_preview_toggle_switch"
+- tapOn:
+    id: "pro_preview_toggle_switch"
+- assertVisible: "Active Tier: FREE"
+- takeScreenshot: "35_settings_dev_preview_toggled"

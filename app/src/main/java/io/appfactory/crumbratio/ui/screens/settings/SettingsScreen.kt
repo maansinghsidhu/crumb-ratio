@@ -54,6 +54,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.appfactory.crumbratio.BuildConfig
@@ -256,15 +257,27 @@ private fun FossOfflineAccountContent(onExportJson: () -> Unit, onImportJson: ()
     ) {
         OutlinedButton(
             onClick = onExportJson,
-            modifier = Modifier.weight(1f).sizeIn(minHeight = 48.dp),
+            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+            modifier = Modifier.weight(1f).sizeIn(minHeight = 48.dp).testTag("foss_export_backup_btn"),
         ) {
-            Text(stringResource(R.string.action_export_backup), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(
+                text = stringResource(R.string.action_export_backup),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center,
+            )
         }
         OutlinedButton(
             onClick = onImportJson,
-            modifier = Modifier.weight(1f).sizeIn(minHeight = 48.dp),
+            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+            modifier = Modifier.weight(1f).sizeIn(minHeight = 48.dp).testTag("foss_import_backup_btn"),
         ) {
-            Text(stringResource(R.string.action_import_backup), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(
+                text = stringResource(R.string.action_import_backup),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center,
+            )
         }
     }
 }
@@ -546,25 +559,35 @@ private fun DataAndPrivacyCard(
             OutlinedButton(
                 onClick = { onExport("json") },
                 modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("export_json_btn"),
-            ) { Text(stringResource(R.string.action_export_json)) }
+            ) {
+                Text(stringResource(R.string.action_export_json), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
             OutlinedButton(
                 onClick = onImportClick,
                 modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("import_json_btn"),
-            ) { Text(stringResource(R.string.action_import_json)) }
+            ) {
+                Text(stringResource(R.string.action_import_json), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
             if (state.isPro) {
                 Button(
                     onClick = { onExport("pdf") },
                     modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("export_pdf_btn"),
-                ) { Text(stringResource(R.string.action_export_pdf)) }
+                ) {
+                    Text(stringResource(R.string.action_export_pdf), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                }
                 OutlinedButton(
                     onClick = { onExport("png") },
                     modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("export_png_btn"),
-                ) { Text(stringResource(R.string.action_export_png)) }
+                ) {
+                    Text(stringResource(R.string.action_export_png), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                }
             } else {
                 OutlinedButton(
                     onClick = { onAction(CrumbAction.OpenSubscriptionScreen) },
-                    modifier = Modifier.sizeIn(minHeight = 48.dp),
-                ) { Text(stringResource(R.string.action_pdf_png_pro)) }
+                    modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("export_pro_gate_btn"),
+                ) {
+                    Text(stringResource(R.string.action_pdf_png_pro), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                }
             }
         }
         Spacer(modifier = Modifier.height(10.dp))
@@ -637,6 +660,7 @@ private fun PreferencesCard(state: CrumbRatioUiState, onAction: (CrumbAction) ->
                     selected = state.preferences.themeMode == mode,
                     onClick = { onAction(CrumbAction.SetThemeMode(mode)) },
                     label = { Text(stringResource(mode.labelRes), maxLines = 1) },
+                    modifier = Modifier.testTag("theme_chip_${mode.name.lowercase()}"),
                 )
             }
         }
@@ -694,7 +718,7 @@ private fun AboutAndGrowthCard(onOpenLegal: (LegalDocumentType) -> Unit) {
         ) {
             OutlinedButton(
                 onClick = { openRateStore(context) },
-                modifier = Modifier.sizeIn(minHeight = 48.dp),
+                modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("rate_app_btn"),
             ) {
                 Icon(Icons.Rounded.StarRate, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.size(6.dp))
@@ -702,7 +726,7 @@ private fun AboutAndGrowthCard(onOpenLegal: (LegalDocumentType) -> Unit) {
             }
             OutlinedButton(
                 onClick = { shareCrumbRatio(context) },
-                modifier = Modifier.sizeIn(minHeight = 48.dp),
+                modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("share_app_btn"),
             ) {
                 Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.size(6.dp))
@@ -710,7 +734,7 @@ private fun AboutAndGrowthCard(onOpenLegal: (LegalDocumentType) -> Unit) {
             }
             OutlinedButton(
                 onClick = { sendFeedbackEmail(context) },
-                modifier = Modifier.sizeIn(minHeight = 48.dp),
+                modifier = Modifier.sizeIn(minHeight = 48.dp).testTag("feedback_btn"),
             ) {
                 Icon(Icons.Rounded.Feedback, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.size(6.dp))

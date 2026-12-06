@@ -1,0 +1,83 @@
+appId: io.appfactory.crumbratio
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "nav_bake"
+- tapOn:
+    id: "bake_subtab_reverse"
+- assertVisible:
+    id: "pro_preview_gate_card"
+- takeScreenshot: "21_reverse_free_gate"
+- tapOn:
+    id: "unlock_pro_preview_button"
+- assertVisible:
+    id: "reverse_oven_out_value"
+- takeScreenshot: "22_reverse_pro_unlocked"
+- tapOn:
+    id: "reverse_oven_hour_inc"
+- tapOn:
+    id: "reverse_ambient_inc"
+- tapOn:
+    id: "reverse_retard_inc"
+- takeScreenshot: "23_reverse_schedule_updated"
+- scrollUntilVisible:
+    element:
+      id: "log_starter_feed_btn"
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: "starter_ratio_one_three_three"
+- tapOn:
+    id: "log_starter_feed_btn"
+- scrollUntilVisible:
+    element: ".*25g / 75g.*"
+    direction: DOWN
+    centerElement: true
+- assertVisible: ".*25g / 75g.*"
+- takeScreenshot: "24_starter_feed_logged"
+- tapOn:
+    id: "nav_journal"
+- assertVisible:
+    id: "add_journal_entry_btn"
+- takeScreenshot: "25_journal_pro_log"
+- tapOn:
+    id: "compare_chip_a"
+- tapOn:
+    id: "compare_chip_b"
+- takeScreenshot: "26_journal_formula_compared"
+- tapOn:
+    id: "add_journal_entry_btn"
+- assertVisible:
+    id: "add_journal_dialog"
+- tapOn:
+    id: "journal_rating_dec"
+- tapOn:
+    id: "journal_humidity_inc"
+- tapOn:
+    id: "save_journal_entry_btn"
+- scrollUntilVisible:
+    element: ".*60% RH.*"
+    direction: DOWN
+    centerElement: true
+- assertVisible: ".*60% RH.*"
+- takeScreenshot: "27_journal_entry_saved"
+- tapOn:
+    id: "journal_subtab_ai"
+- tapOn:
+    id: "symptom_chip_dense_flat"
+- scrollUntilVisible:
+    element:
+      id: "run_ai_diagnosis_btn"
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: "run_ai_diagnosis_btn"
+- scrollUntilVisible:
+    element:
+      id: "ai_diagnosis_report_card"
+    direction: DOWN
+    centerElement: true
+- assertVisible:
+    id: "ai_diagnosis_report_card"
+- takeScreenshot: "28_ai_crumb_lab_diagnosed"

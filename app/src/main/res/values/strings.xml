@@ -167,6 +167,7 @@
     <string name="weights_ledger_title">Baker\'s Weight Ledger</string>
     <string name="weights_ledger_subtitle">Total Baker\'s %%: %1$s%% · Whole Grain: %2$d%%</string>
     <string name="ledger_water_direct">Water (Direct Mix)</string>
+    <string name="ledger_preferment_summary_format">%1$s (%2$s%% hyd)</string>
     <string name="ledger_preferment_flour">  ↳ Preferment Flour</string>
     <string name="ledger_preferment_water">  ↳ Preferment Water</string>
     <string name="ledger_fine_sea_salt">Fine Sea Salt</string>
@@ -445,6 +446,7 @@
     <string name="status_logged_starter">Logged %1$s starter feeding.</string>
     <string name="status_saved_formula">Saved \'%1$s\' to library.</string>
     <string name="status_imported_formulas">Imported %1$d formula(s).</string>
+    <string name="status_import_too_large">JSON pack exceeds 512 KB limit.</string>
     <string name="status_import_failed">Import failed: %1$s</string>
     <string name="status_added_journal">Added bake to Crumb Journal.</string>
     <string name="status_pro_restored">CrumbRatio Pro plan restored.</string>

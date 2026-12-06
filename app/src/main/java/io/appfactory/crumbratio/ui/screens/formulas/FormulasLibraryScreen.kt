@@ -50,14 +50,18 @@ import io.appfactory.crumbratio.ui.components.HearthCard
 @Composable
 fun FormulasLibraryScreen(state: CrumbRatioUiState, onAction: (CrumbAction) -> Unit, modifier: Modifier = Modifier) {
     val query = state.formulaSearchQuery.trim()
+    val localizedCategoryLabels =
+        FormulaCategory.entries.associateWith { stringResource(it.labelRes) }
     val filtered =
         state.formulas.filter { formula ->
             val matchesCategory = state.selectedCategory == null || formula.category == state.selectedCategory
+            val localizedCat = localizedCategoryLabels[formula.category].orEmpty()
             val matchesQuery =
                 query.isBlank() ||
                     formula.name.contains(query, ignoreCase = true) ||
                     formula.description.contains(query, ignoreCase = true) ||
-                    formula.category.label.contains(query, ignoreCase = true)
+                    formula.category.label.contains(query, ignoreCase = true) ||
+                    localizedCat.contains(query, ignoreCase = true)
             matchesCategory && matchesQuery
         }
 
@@ -138,6 +142,7 @@ private fun FormulaSearchAndFilterBar(state: CrumbRatioUiState, onAction: (Crumb
                 selected = state.selectedCategory == null,
                 onClick = { onAction(CrumbAction.SetCategoryFilter(null)) },
                 label = { Text(stringResource(R.string.filter_all), maxLines = 1) },
+                modifier = Modifier.testTag("category_filter_all"),
             )
             FormulaCategory.entries.forEach { category ->
                 FilterChip(
@@ -153,6 +158,7 @@ private fun FormulaSearchAndFilterBar(state: CrumbRatioUiState, onAction: (Crumb
                             overflow = TextOverflow.Ellipsis,
                         )
                     },
+                    modifier = Modifier.testTag("category_filter_${category.name.lowercase()}"),
                 )
             }
         }
@@ -247,7 +253,7 @@ private fun FormulaCardHeader(
         Row {
             IconButton(
                 onClick = onToggleFav,
-                modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp),
+                modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).testTag("favorite_btn_${formula.id}"),
             ) {
                 Icon(
                     imageVector = if (formula.isFavorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
@@ -263,7 +269,10 @@ private fun FormulaCardHeader(
             if (!formula.isBundled) {
                 IconButton(
                     onClick = onDelete,
-                    modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp),
+                    modifier =
+                    Modifier
+                        .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                        .testTag("delete_formula_btn_${formula.id}"),
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.DeleteOutline,

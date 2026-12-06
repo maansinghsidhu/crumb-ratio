@@ -165,6 +165,7 @@
     <string name="weights_ledger_title">Pesée du boulanger</string>
     <string name="weights_ledger_subtitle">%% Boulanger total : %1$s%% · Complète : %2$d%%</string>
     <string name="ledger_water_direct">Eau (pétrissage direct)</string>
+    <string name="ledger_preferment_summary_format">%1$s (%2$s%% hyd.)</string>
     <string name="ledger_preferment_flour">  ↳ Farine du pré-ferment</string>
     <string name="ledger_preferment_water">  ↳ Eau du pré-ferment</string>
     <string name="ledger_fine_sea_salt">Sel marin fin</string>
@@ -437,6 +438,7 @@
     <string name="status_logged_starter">Rafraîchi %1$s enregistré.</string>
     <string name="status_saved_formula">\'%1$s\' enregistrée dans la bibliothèque.</string>
     <string name="status_imported_formulas">%1$d recette(s) importée(s).</string>
+    <string name="status_import_too_large">Le pack JSON dépasse la limite de 512 Ko.</string>
     <string name="status_import_failed">Échec de l\'import : %1$s</string>
     <string name="status_added_journal">Fournée ajoutée au journal de mie.</string>
     <string name="status_pro_restored">Offre CrumbRatio Pro restaurée.</string>

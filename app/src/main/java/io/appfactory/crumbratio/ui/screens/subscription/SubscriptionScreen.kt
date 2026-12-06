@@ -268,7 +268,7 @@ private fun FeatureComparisonCard() {
             Text(
                 stringResource(R.string.subscription_col_feature),
                 style = MaterialTheme.typography.labelLarge,
-                modifier = Modifier.weight(0.54f),
+                modifier = Modifier.weight(0.50f),
             )
             Text(
                 text = stringResource(R.string.subscription_col_free),
@@ -277,7 +277,7 @@ private fun FeatureComparisonCard() {
                 textAlign = TextAlign.End,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(0.26f).padding(horizontal = 4.dp),
+                modifier = Modifier.weight(0.30f).padding(horizontal = 4.dp),
             )
             Text(
                 text = proCol,
@@ -305,23 +305,23 @@ private fun FeatureComparisonRow(feature: String, freeCol: String, proText: Stri
         Text(
             text = feature,
             style = MaterialTheme.typography.bodySmall,
-            modifier = Modifier.weight(0.54f).padding(end = 8.dp),
+            modifier = Modifier.weight(0.50f).padding(end = 8.dp),
         )
         Text(
             text = freeCol,
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.End,
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(0.26f).padding(horizontal = 4.dp),
+            modifier = Modifier.weight(0.30f).padding(horizontal = 4.dp),
         )
         Text(
             text = proText,
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.secondary,
             textAlign = TextAlign.End,
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(0.20f),
         )
@@ -518,13 +518,20 @@ private fun SubscriptionActionsSection(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.Center,
         ) {
-            TextButton(onClick = { onOpenLegal(LegalDocumentType.TERMS) }) {
+            TextButton(
+                onClick = { onOpenLegal(LegalDocumentType.TERMS) },
+                modifier = Modifier.testTag("subscription_terms_btn"),
+            ) {
                 Text(stringResource(R.string.action_terms_of_service))
             }
-            TextButton(onClick = { onOpenLegal(LegalDocumentType.PRIVACY) }) {
+            TextButton(
+                onClick = { onOpenLegal(LegalDocumentType.PRIVACY) },
+                modifier = Modifier.testTag("subscription_privacy_btn"),
+            ) {
                 Text(stringResource(R.string.action_privacy_policy))
             }
         }
+        Spacer(modifier = Modifier.height(24.dp))
     }
 }
 

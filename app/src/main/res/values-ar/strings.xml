@@ -165,6 +165,7 @@
     <string name="weights_ledger_title">جدول أوزان الخباز</string>
     <string name="weights_ledger_subtitle">إجمالي نسبة الخباز: %1$s%% · حبوب كاملة: %2$d%%</string>
     <string name="ledger_water_direct">الماء (العجن المباشر)</string>
+    <string name="ledger_preferment_summary_format">%1$s (%2$s%% ترطيب)</string>
     <string name="ledger_preferment_flour">  ↳ دقيق الخميرة المسبقة</string>
     <string name="ledger_preferment_water">  ↳ ماء الخميرة المسبقة</string>
     <string name="ledger_fine_sea_salt">ملح بحري ناعم</string>
@@ -437,6 +438,7 @@
     <string name="status_logged_starter">تم تسجيل تغذية البادئ %1$s.</string>
     <string name="status_saved_formula">تم حفظ \'%1$s\' في المكتبة.</string>
     <string name="status_imported_formulas">تم استيراد %1$d وصفة.</string>
+    <string name="status_import_too_large">تتجاوز حزمة JSON حد 512 كيلوبايت.</string>
     <string name="status_import_failed">فشل الاستيراد: %1$s</string>
     <string name="status_added_journal">تمت إضافة الخَبزة إلى سجل اللُّب.</string>
     <string name="status_pro_restored">تمت استعادة خطة كرمب ريشيو Pro.</string>

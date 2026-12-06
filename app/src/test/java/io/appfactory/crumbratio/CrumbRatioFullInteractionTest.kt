@@ -119,7 +119,8 @@ class CrumbRatioFullInteractionTest {
         composeRule.onNodeWithTag("compare_chip_a").performClick()
         composeRule.onNodeWithTag("compare_chip_b").performClick()
         assertEquals("tartine-high-hydration-batard", uiState.compareFormulaIdA)
-        assertTrue(uiState.compareFormulaIdB.isNotBlank() && uiState.compareFormulaIdB != "tartine-high-hydration-batard")
+        assertTrue(uiState.compareFormulaIdB.isNotBlank())
+        assertTrue(uiState.compareFormulaIdB != "tartine-high-hydration-batard")
 
         composeRule.onNodeWithTag("journal_subtab_ai").assertIsDisplayed().assertHasClickAction()
         composeRule.onNodeWithTag("journal_subtab_ai").performSemanticsAction(SemanticsActions.OnClick)

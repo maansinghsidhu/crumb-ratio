@@ -114,9 +114,10 @@ class CrumbRatioFullInteractionTest {
 
         composeRule.onNodeWithTag("nav_journal").performClick()
         composeRule.onNodeWithTag("add_journal_entry_btn").performClick()
-        composeRule.onNodeWithTag("journal_crust_input").performTextInput("Blistered mahogany")
+        composeRule.onNodeWithTag("journal_rating_dec").performClick()
         composeRule.onNodeWithTag("save_journal_entry_btn").performClick()
         assertEquals(1, uiState.journalEntries.size)
+        assertEquals(4, uiState.journalEntries.first().crumbRating)
 
         composeRule.onNodeWithTag("journal_subtab_ai").performClick()
         composeRule.onNodeWithTag("run_ai_diagnosis_btn").performScrollTo().performClick()
